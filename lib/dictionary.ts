@@ -1,4 +1,5 @@
 import starterWords from "../data/starter-words.json";
+import { createNewCard, todayInMinsk } from "./schedule";
 import { loadState, saveState } from "./storage";
 import type { Word } from "./types";
 
@@ -93,7 +94,15 @@ export function loadDictionaryWords(): Word[] {
   const words = ensureStarterWords(state.words);
 
   if (state.words.length === 0 && words.length > 0) {
-    saveState({ ...state, words });
+    const today = todayInMinsk();
+    const cards = [...state.cards];
+    const known = new Set(cards.map((card) => card.wordId));
+    for (const word of words) {
+      if (!known.has(word.id)) {
+        cards.push(createNewCard(word.id, today));
+      }
+    }
+    saveState({ ...state, words, cards });
   }
 
   return words;
@@ -101,7 +110,17 @@ export function loadDictionaryWords(): Word[] {
 
 export function saveDictionaryWords(words: Word[]): void {
   const state = loadState();
-  saveState({ ...state, words });
+  const today = todayInMinsk();
+  const cards = [...state.cards];
+  const known = new Set(cards.map((card) => card.wordId));
+
+  for (const word of words) {
+    if (!known.has(word.id)) {
+      cards.push(createNewCard(word.id, today));
+    }
+  }
+
+  saveState({ ...state, words, cards });
   publishDictionary(words);
 }
 

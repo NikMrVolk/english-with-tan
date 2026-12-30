@@ -5,14 +5,22 @@ import { useRouter } from "next/navigation";
 import { useQuota } from "@/lib/quota";
 
 export function QuotaGuard({ children }: { children: ReactNode }) {
-  const { completed } = useQuota();
+  const { ready, completed } = useQuota();
   const router = useRouter();
 
   useEffect(() => {
-    if (!completed) {
+    if (ready && !completed) {
       router.replace("/session");
     }
-  }, [completed, router]);
+  }, [ready, completed, router]);
+
+  if (!ready) {
+    return (
+      <p className="p-6 text-sm text-zinc-600 dark:text-zinc-400">
+        Загружаем норму дня.
+      </p>
+    );
+  }
 
   if (!completed) {
     return (

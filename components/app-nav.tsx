@@ -12,12 +12,12 @@ const LINKS = [
 
 export function AppNav() {
   const pathname = usePathname();
-  const { completed } = useQuota();
+  const { ready, completed } = useQuota();
 
   return (
     <nav className="flex flex-wrap gap-2 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
       {LINKS.map((link) => {
-        const locked = !completed && link.href !== "/session";
+        const locked = (!ready || !completed) && link.href !== "/session";
         const active = pathname === link.href;
         const className = [
           "rounded-md px-3 py-1.5 text-sm",
@@ -29,14 +29,24 @@ export function AppNav() {
 
         if (locked) {
           return (
-            <span key={link.href} className={className} aria-disabled="true">
+            <span
+              key={link.href}
+              className={className}
+              aria-disabled="true"
+              data-testid={`nav-${link.href.slice(1)}-locked`}
+            >
               {link.label}
             </span>
           );
         }
 
         return (
-          <Link key={link.href} href={link.href} className={className}>
+          <Link
+            key={link.href}
+            href={link.href}
+            className={className}
+            data-testid={`nav-${link.href.slice(1)}`}
+          >
             {link.label}
           </Link>
         );
