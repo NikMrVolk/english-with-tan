@@ -43,6 +43,10 @@ export const COURSES: Course[] = [
   },
 ];
 
+export function findCourse(id: string): Course | undefined {
+  return COURSES.find((course) => course.id === id);
+}
+
 export function searchCourses(query: string): Course[] {
   const needle = query.trim().toLowerCase();
   if (!needle) {

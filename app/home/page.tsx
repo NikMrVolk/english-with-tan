@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
+import { CourseCardLink } from "@/components/course-card-link";
 import { EmptyState } from "@/components/empty-state";
 import { searchCourses } from "@/lib/courses";
 import { useLearnEStore } from "@/lib/learn-e-store";
@@ -62,13 +63,7 @@ export default function HomePage() {
               </h2>
               <div className="course-list">
                 {courses.map((course) => (
-                  <article key={course.id} className="course-card">
-                    <h2>{course.title}</h2>
-                    <p>{course.summary}</p>
-                    <p className="course-meta">
-                      {course.level} · {course.lessons} уроков
-                    </p>
-                  </article>
+                  <CourseCardLink key={course.id} course={course} />
                 ))}
               </div>
               <Link href="/courses" className="btn-secondary">

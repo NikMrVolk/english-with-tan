@@ -385,11 +385,21 @@ a {
   gap: 12px;
 }
 
+.course-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
 .course-card h2,
 .stub-card h2,
 .home-card h2 {
   margin: 0 0 8px;
   font-size: 18px;
+}
+
+.course-card p {
+  margin: 0 0 8px;
 }
 
 .course-meta,
