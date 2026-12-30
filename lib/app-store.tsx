@@ -4,7 +4,6 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useSyncExternalStore,
   type ReactNode,
@@ -50,10 +49,53 @@ function emit(): void {
   listeners.forEach((listener) => listener());
 }
 
+let dayWatchers = 0;
+let dayTimer: number | null = null;
+
+function refreshDay(): void {
+  const before = snapshot.session?.date;
+  const next = hydrateClientState();
+  if (next.session?.date !== before) {
+    emit();
+  }
+}
+
+function onVisibilityChange(): void {
+  if (document.visibilityState === "visible") {
+    refreshDay();
+  }
+}
+
+function startDayWatch(): void {
+  if (dayWatchers === 0) {
+    refreshDay();
+    window.addEventListener("focus", refreshDay);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    dayTimer = window.setInterval(refreshDay, 30_000);
+  }
+  dayWatchers += 1;
+}
+
+function stopDayWatch(): void {
+  dayWatchers -= 1;
+  if (dayWatchers > 0) {
+    return;
+  }
+
+  window.removeEventListener("focus", refreshDay);
+  document.removeEventListener("visibilitychange", onVisibilityChange);
+  if (dayTimer !== null) {
+    window.clearInterval(dayTimer);
+    dayTimer = null;
+  }
+}
+
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
+  startDayWatch();
   return () => {
     listeners.delete(listener);
+    stopDayWatch();
   };
 }
 
@@ -87,27 +129,6 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const ready = state.session !== null;
   const today = state.session?.date ?? "";
-
-  useEffect(() => {
-    function refreshDay() {
-      const before = snapshot.session?.date;
-      const next = hydrateClientState();
-      if (next.session?.date !== before) {
-        emit();
-      }
-    }
-
-    refreshDay();
-    window.addEventListener("focus", refreshDay);
-    document.addEventListener("visibilitychange", refreshDay);
-    const timer = window.setInterval(refreshDay, 30_000);
-
-    return () => {
-      window.removeEventListener("focus", refreshDay);
-      document.removeEventListener("visibilitychange", refreshDay);
-      window.clearInterval(timer);
-    };
-  }, []);
 
   const introduceWord = useCallback(() => {
     publish(introduceCurrentNewWord(hydrateClientState(), currentToday()));

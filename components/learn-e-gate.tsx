@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useEffect, type ReactNode } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { Suspense, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { requiredPath } from "@/lib/learn-e-gate";
 import { useLearnEStore } from "@/lib/learn-e-store";
+import { useReplacePath } from "@/lib/use-replace-path";
 
 function LearnELoading() {
   return (
@@ -16,15 +17,10 @@ function LearnELoading() {
 function LearnEGateInner({ children }: { children: ReactNode }) {
   const { ready, state } = useLearnEStore();
   const pathname = usePathname();
-  const router = useRouter();
   const redirectTo = ready ? requiredPath(state, pathname) : null;
   const blocked = !ready || Boolean(redirectTo);
 
-  useEffect(() => {
-    if (redirectTo) {
-      router.replace(redirectTo);
-    }
-  }, [redirectTo, router]);
+  useReplacePath(redirectTo);
 
   return (
     <>
