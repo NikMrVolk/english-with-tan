@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 const LINKS = [
   { href: "/home", label: "Главная", icon: "home" },
@@ -66,7 +66,7 @@ function NavIcon({ name }: { name: (typeof LINKS)[number]["icon"] }) {
   );
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+function AppShellInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   return (
@@ -108,5 +108,19 @@ export function AppShell({ children }: { children: ReactNode }) {
         })}
       </nav>
     </div>
+  );
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="learn-loading" data-testid="learn-loading">
+          Загружаем Learn E.
+        </div>
+      }
+    >
+      <AppShellInner>{children}</AppShellInner>
+    </Suspense>
   );
 }
