@@ -52,8 +52,8 @@ export default function HomePage() {
             <section className="home-card">
               <h2>Сегодняшний план</h2>
               <p>
-                Минуты из опроса: {state.survey.minutes ?? "—"}. Уроки появятся
-                в следующей волне, сейчас это заглушка.
+                Минуты из опроса: {state.survey.minutes ?? "—"}. Выбери курс
+                ниже и начни с короткого урока.
               </p>
             </section>
             <section className="page-stack">
