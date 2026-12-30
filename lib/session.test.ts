@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { checkAnswer, formatCorrectAnswer } from "./check-answer";
+import {
+  checkAnswer,
+  firstLetterHint,
+  formatCorrectAnswer,
+} from "./check-answer";
 import {
   applySessionAnswer,
   createSessionQueue,
@@ -27,6 +31,11 @@ describe("checkAnswer", () => {
 
   it("shows every allowed translation", () => {
     assert.equal(formatCorrectAnswer(["книга", "книжка"]), "книга, книжка");
+  });
+
+  it("hint shows the first letter of the first translation", () => {
+    assert.equal(firstLetterHint(["яблоко"]), "я");
+    assert.equal(firstLetterHint(["книга", "книжка"]), "к");
   });
 });
 

@@ -131,6 +131,7 @@ export function commitSessionAnswer(
   state: AppState,
   correct: boolean,
   today: string,
+  usedHint = false,
 ): AppState {
   const session = state.session;
   const wordId = currentSessionWordId(state);
@@ -138,14 +139,15 @@ export function commitSessionAnswer(
     return state;
   }
 
+  const passed = correct && !usedHint;
   const cards = state.cards.map((card) =>
     card.wordId === wordId
-      ? applyAnswer(card, { correct, usedHint: false }, today)
+      ? applyAnswer(card, { correct, usedHint }, today)
       : card,
   );
   const nextQueue = applySessionAnswer(
     { queue: session.queue, done: session.done },
-    correct,
+    passed,
   );
 
   return {

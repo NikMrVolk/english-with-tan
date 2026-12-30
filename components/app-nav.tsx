@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { useQuota } from "@/lib/quota";
 
 const LINKS = [
@@ -10,9 +11,12 @@ const LINKS = [
   { href: "/progress", label: "Прогресс" },
 ] as const;
 
-export function AppNav() {
+function AppNavLinks() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { ready, completed } = useQuota();
+  const query = searchParams.toString();
+  const suffix = query ? `?${query}` : "";
 
   return (
     <nav className="flex flex-wrap gap-2 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
@@ -43,7 +47,7 @@ export function AppNav() {
         return (
           <Link
             key={link.href}
-            href={link.href}
+            href={`${link.href}${suffix}`}
             className={className}
             data-testid={`nav-${link.href.slice(1)}`}
           >
@@ -52,5 +56,17 @@ export function AppNav() {
         );
       })}
     </nav>
+  );
+}
+
+export function AppNav() {
+  return (
+    <Suspense
+      fallback={
+        <nav className="flex flex-wrap gap-2 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800" />
+      }
+    >
+      <AppNavLinks />
+    </Suspense>
   );
 }

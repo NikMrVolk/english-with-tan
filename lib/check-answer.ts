@@ -16,3 +16,8 @@ export function checkAnswer(input: string, translations: string[]): boolean {
 export function formatCorrectAnswer(translations: string[]): string {
   return translations.join(", ");
 }
+
+export function firstLetterHint(translations: string[]): string {
+  const first = translations[0]?.trim() ?? "";
+  return first.charAt(0);
+}

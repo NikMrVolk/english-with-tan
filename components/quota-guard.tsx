@@ -10,7 +10,7 @@ export function QuotaGuard({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (ready && !completed) {
-      router.replace("/session");
+      router.replace(`/session${window.location.search}`);
     }
   }, [ready, completed, router]);
 

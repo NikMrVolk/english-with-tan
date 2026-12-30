@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "npx --yes tsx --test lib/app-state.test.ts lib/schedule.test.ts lib/dictionary.test.ts lib/session.test.ts lib/today.test.ts"
   },
   "dependencies": {
     "next": "16.5.3",

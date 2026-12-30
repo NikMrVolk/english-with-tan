@@ -9,6 +9,7 @@ import {
   isQuotaClosed,
 } from "./app-state";
 import { getStarterWords } from "./dictionary";
+import { addCalendarDays } from "./schedule";
 import { emptyState } from "./storage";
 import type { AppState } from "./types";
 
@@ -62,6 +63,12 @@ describe("hydrateState", () => {
     assert.equal(nextDay.session?.date, "2026-12-31");
     assert.equal(nextDay.session?.completed, false);
     assert.ok((nextDay.session?.queue.length ?? 0) > 0);
+    assert.equal(nextDay.session?.queue.includes("starter-apple"), true);
+    assert.equal(
+      nextDay.cards.find((card) => card.wordId === "starter-apple")?.dueDate,
+      "2026-12-31",
+    );
+    assert.equal(nextDay.session?.queue.includes("starter-child"), true);
   });
 });
 
@@ -125,6 +132,32 @@ describe("session answers", () => {
     );
   });
 
+  it("hint counts as a schedule error and returns the word later in the session", () => {
+    let state = readyState();
+    while (state.cards.find((card) => card.wordId === state.session?.queue[0])?.state === "new") {
+      state = introduceCurrentNewWord(state, TODAY);
+    }
+
+    const current = state.session?.queue[0];
+    assert.ok(current);
+    const afterHint = commitSessionAnswer(state, true, TODAY, true);
+
+    assert.equal(afterHint.session?.queue.at(-1), current);
+    assert.equal(afterHint.session?.done.includes(current ?? ""), false);
+    assert.equal(
+      afterHint.cards.find((card) => card.wordId === current)?.lastResult,
+      "incorrect",
+    );
+    assert.equal(
+      afterHint.cards.find((card) => card.wordId === current)?.step,
+      0,
+    );
+    assert.equal(
+      afterHint.cards.find((card) => card.wordId === current)?.dueDate,
+      TODAY,
+    );
+  });
+
   it("closes the quota after every queued word is answered correctly", () => {
     let state = readyState();
 
@@ -163,5 +196,55 @@ describe("addWordToState", () => {
         true,
       );
     }
+  });
+
+  it("puts an added word into a later daily session", () => {
+    let state = readyState();
+
+    while (state.session && !state.session.completed) {
+      const wordId = state.session.queue[0];
+      const card = state.cards.find((item) => item.wordId === wordId);
+      if (card?.state === "new") {
+        state = introduceCurrentNewWord(state, TODAY);
+        continue;
+      }
+      state = commitSessionAnswer(state, true, TODAY);
+    }
+
+    const added = addWordToState(state, "river", "река", TODAY);
+    assert.equal(added.ok, true);
+    if (!added.ok) {
+      return;
+    }
+
+    state = added.state;
+    assert.equal(
+      state.words.some((word) => word.english === "river"),
+      true,
+    );
+    assert.equal(state.session?.queue.includes(added.word.id), false);
+
+    let day = TODAY;
+    let appeared = false;
+    for (let step = 0; step < 10; step += 1) {
+      day = addCalendarDays(day, 1);
+      state = hydrateState(state, day);
+      if (state.session?.queue.includes(added.word.id)) {
+        appeared = true;
+        break;
+      }
+
+      while (state.session && !state.session.completed) {
+        const wordId = state.session.queue[0];
+        const card = state.cards.find((item) => item.wordId === wordId);
+        if (card?.state === "new") {
+          state = introduceCurrentNewWord(state, day);
+          continue;
+        }
+        state = commitSessionAnswer(state, true, day);
+      }
+    }
+
+    assert.equal(appeared, true);
   });
 });

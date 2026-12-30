@@ -3,11 +3,16 @@
 import { FormEvent, useState } from "react";
 import { ScreenShell } from "@/components/screen-shell";
 import { useAppStore } from "@/lib/app-store";
-import { checkAnswer, formatCorrectAnswer } from "@/lib/check-answer";
+import {
+  checkAnswer,
+  firstLetterHint,
+  formatCorrectAnswer,
+} from "@/lib/check-answer";
 
 type Feedback = {
   correct: boolean;
   expected: string;
+  usedHint: boolean;
 };
 
 export default function SessionPage() {
@@ -22,9 +27,16 @@ export default function SessionPage() {
   } = useAppStore();
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [hintLetter, setHintLetter] = useState<string | null>(null);
 
   const queueLength = state.session?.queue.length ?? 0;
   const showingIntro = Boolean(currentCard && currentCard.state === "new");
+
+  function resetCardUi() {
+    setAnswer("");
+    setFeedback(null);
+    setHintLetter(null);
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,6 +48,20 @@ export default function SessionPage() {
     setFeedback({
       correct,
       expected: formatCorrectAnswer(currentWord.translations),
+      usedHint: false,
+    });
+  }
+
+  function handleHint() {
+    if (!currentWord || feedback || showingIntro) {
+      return;
+    }
+
+    setHintLetter(firstLetterHint(currentWord.translations));
+    setFeedback({
+      correct: false,
+      expected: formatCorrectAnswer(currentWord.translations),
+      usedHint: true,
     });
   }
 
@@ -44,15 +70,13 @@ export default function SessionPage() {
       return;
     }
 
-    submitAnswer(feedback.correct);
-    setAnswer("");
-    setFeedback(null);
+    submitAnswer(feedback.correct, feedback.usedHint);
+    resetCardUi();
   }
 
   function handleIntroNext() {
     introduceWord();
-    setAnswer("");
-    setFeedback(null);
+    resetCardUi();
   }
 
   if (!ready) {
@@ -117,20 +141,41 @@ export default function SessionPage() {
                 className="rounded-md border border-zinc-300 bg-transparent px-3 py-2 text-base dark:border-zinc-700"
               />
             </label>
-            <button
-              type="submit"
-              data-testid="session-check"
-              disabled={Boolean(feedback)}
-              className="w-fit rounded-md bg-zinc-900 px-4 py-2 text-sm text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
-            >
-              Проверить
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="submit"
+                data-testid="session-check"
+                disabled={Boolean(feedback)}
+                className="w-fit rounded-md bg-zinc-900 px-4 py-2 text-sm text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
+              >
+                Проверить
+              </button>
+              <button
+                type="button"
+                data-testid="session-hint"
+                onClick={handleHint}
+                disabled={Boolean(feedback)}
+                className="w-fit rounded-md border border-zinc-300 px-4 py-2 text-sm disabled:opacity-50 dark:border-zinc-700"
+              >
+                Подсказка
+              </button>
+            </div>
           </form>
+
+          {hintLetter ? (
+            <p data-testid="session-hint-letter" className="text-sm">
+              Первая буква перевода: {hintLetter}
+            </p>
+          ) : null}
 
           {feedback ? (
             <div className="flex flex-col gap-3" data-testid="session-feedback">
               <p data-testid="session-result">
-                {feedback.correct ? "Верно" : "Неверно"}
+                {feedback.usedHint
+                  ? "Подсказка засчитана как ошибка"
+                  : feedback.correct
+                    ? "Верно"
+                    : "Неверно"}
               </p>
               <p data-testid="session-correct-answer">
                 Правильный перевод: {feedback.expected}

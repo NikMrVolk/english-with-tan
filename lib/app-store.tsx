@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useSyncExternalStore,
   type ReactNode,
@@ -21,7 +22,7 @@ import {
   type ProgressStats,
 } from "./app-state";
 import type { AddWordResult } from "./dictionary";
-import { todayInMinsk } from "./schedule";
+import { currentToday } from "./today";
 import { emptyState, loadState, saveState } from "./storage";
 import type { AppState, Card, Word } from "./types";
 
@@ -34,7 +35,7 @@ type AppStoreValue = {
   currentCard: Card | null;
   progress: ProgressStats;
   introduceWord: () => void;
-  submitAnswer: (correct: boolean) => void;
+  submitAnswer: (correct: boolean, usedHint?: boolean) => void;
   addWord: (english: string, translations: string) => AddWordResult;
 };
 
@@ -57,8 +58,10 @@ function subscribe(listener: () => void): () => void {
 }
 
 function hydrateClientState(): AppState {
-  if (!hydrated) {
-    snapshot = hydrateState(loadState(), todayInMinsk());
+  const today = currentToday();
+
+  if (!hydrated || snapshot.session?.date !== today) {
+    snapshot = hydrateState(hydrated ? snapshot : loadState(), today);
     saveState(snapshot);
     hydrated = true;
   }
@@ -85,12 +88,35 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const ready = state.session !== null;
   const today = state.session?.date ?? "";
 
-  const introduceWord = useCallback(() => {
-    publish(introduceCurrentNewWord(hydrateClientState(), todayInMinsk()));
+  useEffect(() => {
+    function refreshDay() {
+      const before = snapshot.session?.date;
+      const next = hydrateClientState();
+      if (next.session?.date !== before) {
+        emit();
+      }
+    }
+
+    refreshDay();
+    window.addEventListener("focus", refreshDay);
+    document.addEventListener("visibilitychange", refreshDay);
+    const timer = window.setInterval(refreshDay, 30_000);
+
+    return () => {
+      window.removeEventListener("focus", refreshDay);
+      document.removeEventListener("visibilitychange", refreshDay);
+      window.clearInterval(timer);
+    };
   }, []);
 
-  const submitAnswer = useCallback((correct: boolean) => {
-    publish(commitSessionAnswer(hydrateClientState(), correct, todayInMinsk()));
+  const introduceWord = useCallback(() => {
+    publish(introduceCurrentNewWord(hydrateClientState(), currentToday()));
+  }, []);
+
+  const submitAnswer = useCallback((correct: boolean, usedHint = false) => {
+    publish(
+      commitSessionAnswer(hydrateClientState(), correct, currentToday(), usedHint),
+    );
   }, []);
 
   const addWord = useCallback((english: string, translations: string) => {
@@ -99,7 +125,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       current,
       english,
       translations,
-      todayInMinsk(),
+      currentToday(),
     );
     if (result.ok) {
       publish(result.state);
