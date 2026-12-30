@@ -14,8 +14,8 @@ export default function CoursesPage() {
       <div className="page-stack" data-testid="courses-screen">
         <h1 className="page-title">Курсы</h1>
         <p className="page-lead">
-          Несколько своих маршрутов. Выбери курс и посмотри, сколько в нём
-          уроков.
+          Несколько своих маршрутов. Выбери курс из списка и прочитай его
+          описание.
         </p>
         <label className="search-field">
           Поиск по каталогу

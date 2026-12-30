@@ -53,7 +53,7 @@ export default function HomePage() {
               <h2>Сегодняшний план</h2>
               <p>
                 Минуты из опроса: {state.survey.minutes ?? "—"}. Выбери курс
-                ниже и начни с короткого урока.
+                из списка ниже и прочитай его описание.
               </p>
             </section>
             <section className="page-stack">
