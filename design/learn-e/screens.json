@@ -1,0 +1,118 @@
+{
+  "fileKey": "gH8mlTJl7186XMRDRvk4wc",
+  "fileName": "Leaning English Education App (Community)",
+  "page": "Ui design",
+  "pageId": "1:1865",
+  "geometry": "paths",
+  "checkWidth": 375,
+  "pngScale": 2,
+  "screens": [
+    {
+      "id": "onboarding-1",
+      "route": "/onboarding",
+      "step": 1,
+      "group": "Onboarding",
+      "layer": "Onboarding 1",
+      "nodeId": "1:13149",
+      "png": "frames/onboarding-1.png",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "id": "onboarding-2",
+      "route": "/onboarding",
+      "step": 2,
+      "group": "Onboarding",
+      "layer": "Onboarding 2",
+      "nodeId": "1:14845",
+      "png": "frames/onboarding-2.png",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "id": "onboarding-3",
+      "route": "/onboarding",
+      "step": 3,
+      "group": "Onboarding",
+      "layer": "Onboarding 3",
+      "nodeId": "1:14759",
+      "png": "frames/onboarding-3.png",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "id": "signin",
+      "route": "/signin",
+      "group": "Sign in/ sign up",
+      "layer": "Đăng nhập",
+      "nodeId": "1:15435",
+      "png": "frames/signin.png",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "id": "signup",
+      "route": "/signup",
+      "group": "Sign in/ sign up",
+      "layer": "Đăng ký",
+      "nodeId": "1:15394",
+      "png": "frames/signup.png",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "id": "survey-1",
+      "route": "/survey",
+      "step": 1,
+      "group": "Sign in/ sign up",
+      "layer": "Survey/1",
+      "nodeId": "1:15054",
+      "png": "frames/survey-1.png",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "id": "survey-2",
+      "route": "/survey",
+      "step": 2,
+      "group": "Sign in/ sign up",
+      "layer": "Survey/2",
+      "nodeId": "1:15137",
+      "png": "frames/survey-2.png",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "id": "survey-3",
+      "route": "/survey",
+      "step": 3,
+      "group": "Sign in/ sign up",
+      "layer": "Survey 3",
+      "nodeId": "1:15212",
+      "png": "frames/survey-3.png",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "id": "survey-4",
+      "route": "/survey",
+      "step": 4,
+      "group": "Sign in/ sign up",
+      "layer": "Survey 4",
+      "nodeId": "1:15281",
+      "png": "frames/survey-4.png",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "id": "home",
+      "route": "/home",
+      "group": "Home",
+      "layer": "iPhone 13 mini - 58",
+      "nodeId": "1:6976",
+      "png": "frames/home.png",
+      "width": 375,
+      "height": 812
+    }
+  ]
+}
