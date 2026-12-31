@@ -1,5 +1,11 @@
+import { Suspense } from "react";
+import { Loading } from "@/components/ui";
 import { ProfileScreen } from "./(components)/profile-screen";
 
 export default function ProfilePage() {
-  return <ProfileScreen />;
+  return (
+    <Suspense fallback={<Loading />}>
+      <ProfileScreen />
+    </Suspense>
+  );
 }

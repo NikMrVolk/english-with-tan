@@ -1,9 +1,10 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useState, useSyncExternalStore } from "react";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
+import { LearnESaveBanner } from "@/components/learn-e-save-banner";
 import {
   AppLink,
   Button,
@@ -29,10 +30,29 @@ import {
   setDeckIndex,
   useLearnECards,
 } from "@/lib/learn-e-cards-storage";
+import { cardMistakeId } from "@/lib/learn-e-mistakes";
+import {
+  recordCardMistake,
+  resolveMistake,
+  useLearnEMistakes,
+} from "@/lib/learn-e-mistakes-storage";
+import {
+  getLearnEProfileServerSnapshot,
+  getLearnEProfileSnapshot,
+  markStudyDay,
+  minskCalendarDate,
+  subscribeLearnEProfile,
+} from "@/lib/learn-e-profile";
 
 export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
   const { id: deckId } = use(params);
   const { ready, state, saveFailed } = useLearnECards();
+  const mistakes = useLearnEMistakes();
+  const profile = useSyncExternalStore(
+    subscribeLearnEProfile,
+    getLearnEProfileSnapshot,
+    getLearnEProfileServerSnapshot,
+  );
   const deck = findDeck(state, deckId);
   const progress = deck ? deckProgress(state, deck.id) : null;
   const index = deck && progress ? clampCardIndex(deck, progress.index) : 0;
@@ -101,15 +121,30 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
 
   function markKnown() {
     markCardKnown(currentDeck.id, currentCard.id);
+    markStudyDay(minskCalendarDate());
   }
 
   function chooseTranslation(choice: string) {
-    recordCardCheck(
+    const correct = checkTranslation(choice, currentCard.definition);
+    const checkSaved = recordCardCheck(
       currentDeck.id,
       currentCard.id,
       choice,
-      checkTranslation(choice, currentCard.definition),
+      correct,
     );
+    const mistakeSaved = correct
+      ? resolveMistake(cardMistakeId(currentDeck.id, currentCard.id))
+      : recordCardMistake({
+          deckId: currentDeck.id,
+          cardId: currentCard.id,
+          term: currentCard.term,
+          expected: currentCard.definition,
+          given: choice,
+        });
+    markStudyDay(minskCalendarDate());
+    if (!checkSaved || !mistakeSaved) {
+      return;
+    }
   }
 
   return (
@@ -123,6 +158,15 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
         </Typography>
         <Typography variant="lead">{deck.description}</Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
+        <LearnESaveBanner
+          visible={mistakes.saveFailed}
+          testId="deck-mistakes-save-error"
+        />
+        <LearnESaveBanner
+          visible={profile.saveFailed}
+          testId="deck-day-save-error"
+          text="Браузер не сохранил учебный день. Серия не записана."
+        />
         <Typography variant="deckMeta" testId="deck-progress">
           Карточка {index + 1} из {deck.cards.length} · выучено{" "}
           {learnedCount(deck, progress)} из {deck.cards.length}

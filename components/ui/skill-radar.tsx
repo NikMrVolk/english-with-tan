@@ -1,0 +1,107 @@
+type SkillAxis = {
+  id: string;
+  label: string;
+  value: number;
+};
+
+function pointOnAxis(
+  index: number,
+  total: number,
+  radius: number,
+  cx: number,
+  cy: number,
+): { x: number; y: number } {
+  const angle = -Math.PI / 2 + (index * 2 * Math.PI) / total;
+  return {
+    x: cx + Math.cos(angle) * radius,
+    y: cy + Math.sin(angle) * radius,
+  };
+}
+
+function polygonPoints(
+  axes: SkillAxis[],
+  radius: number,
+  cx: number,
+  cy: number,
+  scale: (axis: SkillAxis) => number,
+): string {
+  return axes
+    .map((axis, index) => {
+      const point = pointOnAxis(
+        index,
+        axes.length,
+        radius * scale(axis),
+        cx,
+        cy,
+      );
+      return `${point.x},${point.y}`;
+    })
+    .join(" ");
+}
+
+export function SkillRadar({
+  axes,
+  testId,
+}: {
+  axes: SkillAxis[];
+  testId?: string;
+}) {
+  const size = 240;
+  const cx = 120;
+  const cy = 120;
+  const radius = 78;
+  const rings = [0.25, 0.5, 0.75, 1];
+
+  return (
+    <div className="skill-radar" data-testid={testId}>
+      <svg
+        className="skill-radar-chart"
+        viewBox={`0 0 ${size} ${size}`}
+        role="img"
+        aria-label="Радар навыков"
+      >
+        {rings.map((ring) => (
+          <polygon
+            key={ring}
+            className="skill-radar-ring"
+            points={polygonPoints(axes, radius, cx, cy, () => ring)}
+          />
+        ))}
+        {axes.map((axis, index) => {
+          const edge = pointOnAxis(index, axes.length, radius, cx, cy);
+          return (
+            <line
+              key={axis.id}
+              className="skill-radar-axis"
+              x1={cx}
+              y1={cy}
+              x2={edge.x}
+              y2={edge.y}
+            />
+          );
+        })}
+        <polygon
+          className="skill-radar-value"
+          points={polygonPoints(axes, radius, cx, cy, (axis) =>
+            Math.max(0, Math.min(100, axis.value)) / 100,
+          )}
+        />
+        {axes.map((axis, index) => {
+          const label = pointOnAxis(index, axes.length, radius + 22, cx, cy);
+          return (
+            <text
+              key={`${axis.id}-label`}
+              className="skill-radar-label"
+              x={label.x}
+              y={label.y}
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {axis.label}
+            </text>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}

@@ -1,5 +1,11 @@
+import { Suspense } from "react";
+import { Loading } from "@/components/ui";
 import { MistakesScreen } from "./(components)/mistakes-screen";
 
 export default function MistakesPage() {
-  return <MistakesScreen />;
+  return (
+    <Suspense fallback={<Loading />}>
+      <MistakesScreen />
+    </Suspense>
+  );
 }

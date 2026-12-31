@@ -12,6 +12,7 @@ export { Page } from "./page";
 export { Progress } from "./progress";
 export { Row } from "./row";
 export { Main, Nav, Shell, Sidebar } from "./shell";
+export { SkillRadar } from "./skill-radar";
 export { Stack } from "./stack";
 export { Textarea } from "./textarea";
 export { Typography } from "./typography";

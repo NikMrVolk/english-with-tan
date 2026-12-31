@@ -424,6 +424,42 @@ a {
   margin: 0;
 }
 
+.save-banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff4e5;
+  color: #8a4b08;
+}
+
+.skill-radar {
+  display: flex;
+  justify-content: center;
+}
+
+.skill-radar-chart {
+  width: min(100%, 280px);
+  height: auto;
+}
+
+.skill-radar-ring,
+.skill-radar-axis {
+  fill: none;
+  stroke: #d5e3da;
+  stroke-width: 1;
+}
+
+.skill-radar-value {
+  fill: rgba(62, 207, 106, 0.28);
+  stroke: var(--green-dark);
+  stroke-width: 2;
+}
+
+.skill-radar-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
 @media (min-width: 900px) {
   .onboarding-screen,
   .survey-screen {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
+import { LearnESaveBanner } from "@/components/learn-e-save-banner";
 import {
   AppLink,
   Button,
@@ -37,38 +38,52 @@ import type {
   LessonAnswerKind,
   LessonTask,
 } from "@/lib/learn-e-lessons-types";
+import { lessonMistakeId } from "@/lib/learn-e-mistakes";
+import {
+  recordLessonMistake,
+  resolveMistake,
+  useLearnEMistakes,
+} from "@/lib/learn-e-mistakes-storage";
+import {
+  getLearnEProfileServerSnapshot,
+  getLearnEProfileSnapshot,
+  markStudyDay,
+  minskCalendarDate,
+  subscribeLearnEProfile,
+} from "@/lib/learn-e-profile";
+import {
+  VOICE_FAILED_TEXT,
+  VOICE_NOT_ALLOWED_TEXT,
+  VOICE_START_FAILED_TEXT,
+  VOICE_UNAVAILABLE_TEXT,
+  decideVoiceAvailability,
+  decideVoiceRecognitionError,
+  decideVoiceStartException,
+  speechRecognitionConstructor,
+} from "@/lib/learn-e-voice";
 import { LearnELessonArt } from "./learn-e-lesson-art";
 
-type SpeechRecognitionLike = {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  start: () => void;
-  stop: () => void;
-  onresult:
-    | ((event: {
-        results: ArrayLike<ArrayLike<{ transcript: string }>>;
-      }) => void)
-    | null;
-  onerror: ((event: { error: string }) => void) | null;
-  onend: (() => void) | null;
-};
-
-function recognitionCtor(): (new () => SpeechRecognitionLike) | null {
-  if (typeof window === "undefined") {
-    return null;
+async function confirmMicrophoneAccess(): Promise<boolean> {
+  if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+    return false;
   }
 
-  const speechWindow = window as Window & {
-    SpeechRecognition?: new () => SpeechRecognitionLike;
-    webkitSpeechRecognition?: new () => SpeechRecognitionLike;
-  };
-
-  return (
-    speechWindow.SpeechRecognition ??
-    speechWindow.webkitSpeechRecognition ??
-    null
-  );
+  try {
+    const stream = await Promise.race([
+      navigator.mediaDevices.getUserMedia({ audio: true }),
+      new Promise<never>((_, reject) => {
+        window.setTimeout(() => {
+          reject(new Error("timeout"));
+        }, 2500);
+      }),
+    ]);
+    stream.getTracks().forEach((track) => {
+      track.stop();
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function speakEnglish(text: string): boolean {
@@ -157,38 +172,59 @@ function TaskForm({
     onSubmit(voiceText, "voice");
   }
 
-  function startVoice() {
-    const Ctor = recognitionCtor();
-    if (!Ctor) {
-      onMicError(
-        "Микрофон недоступен в этом браузере. Можно ответить печатью, выбором или сборкой слова.",
-      );
-      setFallbackKind("type");
+  function refuseVoice(message: string) {
+    onMicError(message);
+    setFallbackKind("type");
+  }
+
+  async function startVoice() {
+    const Ctor = speechRecognitionConstructor();
+    const available = decideVoiceAvailability(Boolean(Ctor));
+    if (!available.ok || !Ctor) {
+      refuseVoice(available.message ?? VOICE_UNAVAILABLE_TEXT);
+      return;
+    }
+
+    const accessConfirmed = await confirmMicrophoneAccess();
+    if (!accessConfirmed) {
+      refuseVoice(VOICE_NOT_ALLOWED_TEXT);
       return;
     }
 
     try {
       const recognition = new Ctor();
+      let settled = false;
       recognition.lang = "en-US";
       recognition.interimResults = false;
       recognition.maxAlternatives = 1;
       recognition.onresult = (event) => {
         const transcript = event.results[0]?.[0]?.transcript ?? "";
+        settled = true;
+        if (!transcript) {
+          refuseVoice(VOICE_FAILED_TEXT);
+          return;
+        }
         setVoiceText(transcript);
       };
-      recognition.onerror = () => {
-        onMicError(
-          "Микрофон не сработал. Можно ответить печатью, выбором или сборкой слова.",
-        );
-        setFallbackKind("type");
+      recognition.onerror = (event) => {
+        settled = true;
+        const failed = decideVoiceRecognitionError(event.error);
+        refuseVoice(failed.message ?? VOICE_FAILED_TEXT);
       };
-      recognition.onend = null;
+      recognition.onend = () => {
+        if (!settled) {
+          refuseVoice(VOICE_FAILED_TEXT);
+        }
+      };
       recognition.start();
+      window.setTimeout(() => {
+        if (!settled) {
+          refuseVoice(VOICE_FAILED_TEXT);
+        }
+      }, 4000);
     } catch {
-      onMicError(
-        "Микрофон не удалось включить. Можно ответить печатью, выбором или сборкой слова.",
-      );
-      setFallbackKind("type");
+      const failed = decideVoiceStartException();
+      refuseVoice(failed.message ?? VOICE_START_FAILED_TEXT);
     }
   }
 
@@ -354,8 +390,15 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
     getLessonsServerSnapshot,
   );
   const progress = readLessonProgress(state, lesson.courseId, lesson.id);
+  const mistakes = useLearnEMistakes();
+  const profile = useSyncExternalStore(
+    subscribeLearnEProfile,
+    getLearnEProfileSnapshot,
+    getLearnEProfileServerSnapshot,
+  );
   const [micError, setMicError] = useState("");
   const [audioError, setAudioError] = useState("");
+  const [saveError, setSaveError] = useState(false);
   const task = lesson.tasks[progress.currentIndex];
   const showingFeedback = progress.lastCorrect !== null && !progress.completed;
   const total = lesson.tasks.length;
@@ -443,6 +486,30 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
 
   function submitAnswer(value: string, kind: LessonAnswerKind) {
     const correct = checkWithKind(currentTask, kind, value);
+    const mistakeId = lessonMistakeId(
+      lesson.courseId,
+      lesson.id,
+      currentTask.id,
+    );
+    const mistakeSaved = correct
+      ? resolveMistake(mistakeId)
+      : recordLessonMistake({
+          courseId: lesson.courseId,
+          lessonId: lesson.id,
+          taskId: currentTask.id,
+          prompt: currentTask.promptEn,
+          expected: expectedWithKind(currentTask, kind),
+          given: value,
+          kind: currentTask.kind,
+        });
+    const daySaved = markStudyDay(minskCalendarDate());
+
+    if (!mistakeSaved || !daySaved) {
+      setSaveError(true);
+      return;
+    }
+
+    setSaveError(false);
     writeLessonProgress({
       ...progress,
       correctCount: progress.correctCount + (correct ? 1 : 0),
@@ -471,6 +538,10 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
         </Typography>
       </Row>
       <Progress look="lesson" value={width} />
+      <LearnESaveBanner
+        visible={saveError || mistakes.saveFailed || profile.saveFailed}
+        testId="lesson-save-error"
+      />
       <LearnELessonArt art={lesson.art} title={lesson.title} />
       <Card look="lesson">
         <Typography variant="kicker">{lesson.title}</Typography>
