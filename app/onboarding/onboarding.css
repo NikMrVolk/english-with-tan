@@ -1,62 +1,103 @@
 .onboarding-screen {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: white;
-  padding: 24px 20px 28px;
-}
-
-.onboarding-art {
-  flex: 1;
-  display: grid;
-  place-items: center;
-}
-
-.onboarding-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.onboarding-copy h1 {
-  margin: 0;
-  font-size: 28px;
-  letter-spacing: -0.04em;
-}
-
-.onboarding-copy p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.5;
+  padding: 28px 24px 32px;
 }
 
 .onboarding-dots {
   display: flex;
   gap: 8px;
   justify-content: center;
-  margin: 20px 0;
+  align-items: center;
+  min-height: 8px;
+  margin: 8px 0 4px;
 }
 
 .onboarding-dots span {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #d5e3da;
+  background: #d5d5d8;
 }
 
 .onboarding-dots span.is-active {
-  width: 22px;
+  width: 36px;
   background: var(--green);
+}
+
+.onboarding-art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  padding: 12px 0 8px;
+}
+
+.onboarding-art svg {
+  width: min(320px, 86vw);
+  height: auto;
+}
+
+.onboarding-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.onboarding-copy h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.onboarding-copy h1 span {
+  display: block;
+}
+
+.onboarding-copy h1 span:first-child {
+  color: var(--foreground);
+}
+
+.onboarding-copy h1 span:last-child {
+  color: var(--green-dark);
+}
+
+.onboarding-copy p {
+  margin: 0;
+  max-width: 320px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .onboarding-actions {
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.onboarding-actions .text-link {
+  align-self: center;
+  min-height: 32px;
 }
 
 @media (min-width: 900px) {
   .onboarding-screen {
-    max-width: 560px;
+    max-width: 480px;
     margin: 0 auto;
+    padding-top: 48px;
+  }
+
+  .onboarding-art {
+    min-height: 320px;
   }
 }
