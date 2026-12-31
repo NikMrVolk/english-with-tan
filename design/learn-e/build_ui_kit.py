@@ -155,7 +155,34 @@ class Kit:
         fill: str,
         radius: float = 0,
         stroke: str | None = None,
+        stroke_weight: float = 1,
     ) -> dict:
+        if stroke:
+            # Просмотрщик заливает strokeGeometry цветом рамки, поэтому рамка —
+            # внешняя плашка, а фон лежит внутри с отступом в толщину рамки.
+            inset = stroke_weight
+            inner_w = max(w - inset * 2, 0)
+            inner_h = max(h - inset * 2, 0)
+            inner_r = max(radius - inset, 0)
+            return self.frame(
+                name,
+                x,
+                y,
+                w,
+                h,
+                children=[
+                    self.rect(f"{name} / край", x, y, w, h, stroke, radius),
+                    self.rect(
+                        f"{name} / заливка",
+                        x + inset,
+                        y + inset,
+                        inner_w,
+                        inner_h,
+                        fill,
+                        inner_r,
+                    ),
+                ],
+            )
         node = {
             "id": self.nid("rect"),
             "name": name,
@@ -165,19 +192,14 @@ class Kit:
             "size": {"x": w, "y": h},
             "relativeTransform": [[1, 0, x], [0, 1, y]],
             "fills": solid(fill),
-            "strokes": solid(stroke) if stroke else [],
-            "strokeWeight": 1 if stroke else 0,
-            "strokeAlign": "INSIDE",
+            "strokes": [],
+            "strokeWeight": 0,
             "fillGeometry": [
                 {"path": rounded_path(w, h, radius), "windingRule": "NONZERO"}
             ],
         }
         if radius:
             node["cornerRadius"] = radius
-        if stroke:
-            node["strokeGeometry"] = [
-                {"path": rounded_path(w, h, radius), "windingRule": "NONZERO"}
-            ]
         return node
 
     def ellipse(self, name: str, x: float, y: float, w: float, h: float, fill: str) -> dict:
@@ -388,6 +410,15 @@ def draw_button(kit: Kit, name: str, kind: str, state: str, label: str, x: float
 
     color = button_label_color(kind, state)
     children = []
+    frame_x, frame_y, frame_w, frame_h = x, y, w, h
+    if kind == "secondary":
+        # В онбординге «Назад» стоит на белом фоне, иначе #E7F8EE сливается с холстом.
+        pad = 12
+        frame_x, frame_y = x - pad, y - pad
+        frame_w, frame_h = w + pad * 2, h + pad * 2
+        children.append(
+            kit.rect(f"{name} / подложка", frame_x, frame_y, frame_w, frame_h, WHITE, 16)
+        )
     if fill or stroke:
         children.append(
             kit.rect(f"{name} / фон", x, y, w, h, fill or WHITE, radius, stroke)
@@ -398,7 +429,7 @@ def draw_button(kit: Kit, name: str, kind: str, state: str, label: str, x: float
     children.append(
         kit.text(f"{name} / подпись", tx, ty, tw, size * 1.3, label, size, weight, color, align)
     )
-    kit.add(kit.frame(name, x, y, w, h, children=children))
+    kit.add(kit.frame(name, frame_x, frame_y, frame_w, frame_h, children=children))
     return h
 
 
@@ -466,8 +497,12 @@ def section_buttons(kit: Kit) -> None:
     ]
     for name, kind, state, label, width in items:
         kit.caption(name)
+        if kind == "secondary":
+            kit.y += 12
         h = draw_button(kit, name, kind, state, label, PAD, kit.y, width)
         kit.y += h + 20
+        if kind == "secondary":
+            kit.y += 12
 
 
 def section_links(kit: Kit) -> None:
