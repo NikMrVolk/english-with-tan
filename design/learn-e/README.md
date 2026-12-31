@@ -12,14 +12,18 @@
 | `images.json`, `images/` | Локальные image fills после `core-design images` |
 | `frames/*.png` | PNG кадров оболочки, `scale=2`, 750×1624 |
 | `screens.json` | Карта маршрутов приложения, имён слоёв и node id |
+| `build_ui_kit.py` | Собирает страницу `UI kit` в `document.json` из текущих компонентов кода |
 
 `variables.json` нет. `GET /v1/files/:key/variables/local` ответил 403: нужен scope `file_variables:read`.
+
+Страница `UI kit` в `document.json` показывает экспорты `components/ui`, их варианты и уже существующие состояния. Подписи русские. Ширина одна. Пересобрать страницу: `python3 design/learn-e/build_ui_kit.py`.
 
 В секции Onboarding три кадра, не четыре. Главная — слой `iPhone 13 mini - 58`, node `1:6976`, с нижней навигацией.
 
 ## Проверка
 
 ```bash
+npx core-design ui design/learn-e
 npm run validate:design
 ```
 
