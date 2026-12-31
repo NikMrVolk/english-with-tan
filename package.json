@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "npx --yes tsx --test lib/learn-e-gate.test.ts lib/learn-e-cards.test.ts lib/learn-e-lessons.test.ts"
+    "test": "npx --yes tsx --test lib/learn-e-gate.test.ts lib/learn-e-cards.test.ts lib/learn-e-lessons.test.ts lib/learn-e-mistakes.test.ts lib/learn-e-profile.test.ts lib/learn-e-voice.test.ts"
   },
   "dependencies": {
     "next": "16.5.3",
