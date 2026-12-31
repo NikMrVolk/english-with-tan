@@ -2,6 +2,15 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import {
+  Button,
+  Card,
+  Page,
+  Progress,
+  Row,
+  Stack,
+  Typography,
+} from "@/components/ui";
 import { useLearnEStore } from "@/lib/learn-e-store";
 import type {
   SurveyGoal,
@@ -63,6 +72,14 @@ export function SurveyScreen() {
     (step === 2 && Boolean(state.survey.minutes)) ||
     (step === 3 && state.survey.topics.length > 0);
 
+  function goBack() {
+    if (step === 0) {
+      router.replace("/signin");
+      return;
+    }
+    setStep((current) => current - 1);
+  }
+
   function goNext() {
     if (!canContinue) {
       return;
@@ -77,115 +94,85 @@ export function SurveyScreen() {
   }
 
   return (
-    <div className="survey-screen" data-testid="survey-screen">
-      <div className="survey-top">
-        <button
-          type="button"
-          className="survey-back"
-          data-testid="survey-back"
-          onClick={() => {
-            if (step === 0) {
-              router.replace("/signin");
-              return;
-            }
-            setStep((current) => current - 1);
-          }}
-        >
+    <Page look="survey" testId="survey-screen">
+      <Row look="survey">
+        <Button variant="back" testId="survey-back" onClick={goBack}>
           ←
-        </button>
-        <div className="survey-progress" aria-hidden="true">
-          <span style={{ width: `${((step + 1) / 4) * 100}%` }} />
-        </div>
-      </div>
-      <div className="survey-card">
-        <p className="survey-lead">Шаг {step + 1} из 4</p>
-        <h1>{TITLES[step]}</h1>
+        </Button>
+        <Progress value={((step + 1) / 4) * 100} />
+      </Row>
+      <Card look="survey">
+        <Typography variant="surveyLead">Шаг {step + 1} из 4</Typography>
+        <Typography as="h1">{TITLES[step]}</Typography>
         {step === 0 ? (
-          <div className="choice-list">
+          <Stack look="choices">
             {LEVELS.map((item) => (
-              <button
+              <Button
                 key={item.id}
-                type="button"
-                className={
-                  state.survey.level === item.id
-                    ? "choice-chip is-selected"
-                    : "choice-chip"
-                }
-                data-testid={`survey-level-${item.id}`}
+                variant="chip"
+                selected={state.survey.level === item.id}
+                testId={`survey-level-${item.id}`}
                 onClick={() => setLevel(item.id)}
               >
                 {item.label}
-              </button>
+              </Button>
             ))}
-          </div>
+          </Stack>
         ) : null}
         {step === 1 ? (
-          <div className="choice-list">
+          <Stack look="choices">
             {GOALS.map((item) => (
-              <button
+              <Button
                 key={item.id}
-                type="button"
-                className={
-                  state.survey.goal === item.id
-                    ? "choice-chip is-selected"
-                    : "choice-chip"
-                }
-                data-testid={`survey-goal-${item.id}`}
+                variant="chip"
+                selected={state.survey.goal === item.id}
+                testId={`survey-goal-${item.id}`}
                 onClick={() => setGoal(item.id)}
               >
                 {item.label}
-              </button>
+              </Button>
             ))}
-          </div>
+          </Stack>
         ) : null}
         {step === 2 ? (
-          <div className="choice-list">
+          <Stack look="choices">
             {MINUTES.map((item) => (
-              <button
+              <Button
                 key={item.id}
-                type="button"
-                className={
-                  state.survey.minutes === item.id
-                    ? "choice-chip is-selected"
-                    : "choice-chip"
-                }
-                data-testid={`survey-minutes-${item.id}`}
+                variant="chip"
+                selected={state.survey.minutes === item.id}
+                testId={`survey-minutes-${item.id}`}
                 onClick={() => setMinutes(item.id)}
               >
                 {item.label}
-              </button>
+              </Button>
             ))}
-          </div>
+          </Stack>
         ) : null}
         {step === 3 ? (
-          <div className="topic-grid">
+          <Stack look="topics">
             {TOPICS.map((item) => (
-              <button
+              <Button
                 key={item.id}
-                type="button"
-                className={
-                  state.survey.topics.includes(item.id)
-                    ? "choice-chip is-selected"
-                    : "choice-chip"
-                }
-                data-testid={`survey-topic-${item.id}`}
+                variant="chip"
+                selected={state.survey.topics.includes(item.id)}
+                testId={`survey-topic-${item.id}`}
                 onClick={() => toggleTopic(item.id)}
               >
                 {item.label}
-              </button>
+              </Button>
             ))}
-          </div>
+          </Stack>
         ) : null}
-        <button
-          type="button"
-          className="btn-primary"
-          data-testid="survey-next"
+        <Button
+          variant="primary"
+          testId="survey-next"
           disabled={!canContinue}
           onClick={goNext}
         >
           {step === 3 ? "Готово" : "Продолжить"}
-        </button>
-      </div>
-    </div>
+        </Button>
+      </Card>
+    </Page>
   );
 }

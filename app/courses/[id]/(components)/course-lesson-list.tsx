@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { AppLink, Card, Stack, Typography } from "@/components/ui";
 import { lessonsForCourse } from "@/lib/learn-e-lessons";
 import {
   getLessonsReadyServerSnapshot,
@@ -29,38 +29,41 @@ export function CourseLessonList({ courseId }: { courseId: string }) {
   const lessons = lessonsForCourse(courseId);
   const first = lessons[0];
 
+  function restartIfCompleted(lessonId: string, completed: boolean) {
+    if (completed) {
+      writeLessonProgress(emptyLessonProgress(courseId, lessonId));
+    }
+  }
+
   if (!ready) {
     return (
-      <p className="course-meta" data-testid="course-lessons-loading">
+      <Typography variant="meta" testId="course-lessons-loading">
         Загружаем уроки.
-      </p>
+      </Typography>
     );
   }
 
   if (!first) {
     return (
-      <p className="course-meta" data-testid="course-lessons-empty">
+      <Typography variant="meta" testId="course-lessons-empty">
         Уроки этого курса появятся позже.
-      </p>
+      </Typography>
     );
   }
 
+  const firstProgress = readLessonProgress(state, courseId, first.id);
+
   return (
-    <section className="page-stack" data-testid="course-lessons">
-      <Link
+    <Stack as="section" testId="course-lessons">
+      <AppLink
         href={`/courses/${courseId}/lessons/${first.id}`}
-        className="btn-primary"
-        data-testid="course-start-lesson"
-        onClick={() => {
-          const progress = readLessonProgress(state, courseId, first.id);
-          if (progress.completed) {
-            writeLessonProgress(emptyLessonProgress(courseId, first.id));
-          }
-        }}
+        variant="primary"
+        testId="course-start-lesson"
+        onClick={() => restartIfCompleted(first.id, firstProgress.completed)}
       >
         Начать урок
-      </Link>
-      <div className="course-lesson-list">
+      </AppLink>
+      <Stack look="lessons">
         {lessons.map((lesson) => {
           const progress = readLessonProgress(state, courseId, lesson.id);
           const status = progress.completed
@@ -70,30 +73,29 @@ export function CourseLessonList({ courseId }: { courseId: string }) {
               : "Открыть";
 
           return (
-            <article
+            <Card
               key={lesson.id}
-              className="course-lesson-card"
-              data-testid={`course-lesson-${lesson.id}`}
+              look="lessonItem"
+              as="article"
+              testId={`course-lesson-${lesson.id}`}
             >
-              <h2>{lesson.title}</h2>
-              <p className="course-meta">{lesson.summary}</p>
-              <p className="course-meta">{status}</p>
-              <Link
+              <Typography as="h2">{lesson.title}</Typography>
+              <Typography variant="meta">{lesson.summary}</Typography>
+              <Typography variant="meta">{status}</Typography>
+              <AppLink
                 href={`/courses/${courseId}/lessons/${lesson.id}`}
-                className="btn-secondary"
-                data-testid={`course-open-lesson-${lesson.id}`}
-                onClick={() => {
-                  if (progress.completed) {
-                    writeLessonProgress(emptyLessonProgress(courseId, lesson.id));
-                  }
-                }}
+                variant="secondary"
+                testId={`course-open-lesson-${lesson.id}`}
+                onClick={() =>
+                  restartIfCompleted(lesson.id, progress.completed)
+                }
               >
                 {status === "Пройден" ? "Пройти ещё раз" : status}
-              </Link>
-            </article>
+              </AppLink>
+            </Card>
           );
         })}
-      </div>
-    </section>
+      </Stack>
+    </Stack>
   );
 }

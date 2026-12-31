@@ -1,8 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import {
+  AppLink,
+  Loading,
+  Main,
+  Nav,
+  Shell,
+  Sidebar,
+  Typography,
+} from "@/components/ui";
 
 const LINKS = [
   { href: "/home", label: "Главная", icon: "home" },
@@ -70,56 +78,54 @@ function AppShellInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="app-shell">
-      <aside className="app-sidebar" data-testid="nav-desktop">
-        <p className="brand-mark">Learn E</p>
-        <nav className="sidebar-nav">
+    <Shell>
+      <Sidebar testId="nav-desktop">
+        <Typography variant="brand">Learn E</Typography>
+        <Nav look="sidebar">
           {LINKS.map((link) => {
             const active = pathname === link.href;
             return (
-              <Link
+              <AppLink
                 key={link.href}
                 href={link.href}
-                className={active ? "nav-link is-active" : "nav-link"}
-                data-testid={`nav-${link.href.slice(1)}`}
+                variant="nav"
+                navPlace="sidebar"
+                active={active}
+                testId={`nav-${link.href.slice(1)}`}
               >
                 <NavIcon name={link.icon} />
                 {link.label}
-              </Link>
+              </AppLink>
             );
           })}
-        </nav>
-      </aside>
-      <div className="app-main">{children}</div>
-      <nav className="app-bottom-nav" data-testid="nav-mobile">
+        </Nav>
+      </Sidebar>
+      <Main>{children}</Main>
+      <Nav look="bottom" testId="nav-mobile">
         {LINKS.map((link) => {
           const active = pathname === link.href;
           return (
-            <Link
+            <AppLink
               key={link.href}
               href={link.href}
-              className={active ? "bottom-link is-active" : "bottom-link"}
-              data-testid={`nav-mobile-${link.href.slice(1)}`}
+              variant="nav"
+              navPlace="bottom"
+              active={active}
+              testId={`nav-mobile-${link.href.slice(1)}`}
             >
               <NavIcon name={link.icon} />
               <span>{link.label}</span>
-            </Link>
+            </AppLink>
           );
         })}
-      </nav>
-    </div>
+      </Nav>
+    </Shell>
   );
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <Suspense
-      fallback={
-        <div className="learn-loading" data-testid="learn-loading">
-          Загружаем Learn E.
-        </div>
-      }
-    >
+    <Suspense fallback={<Loading />}>
       <AppShellInner>{children}</AppShellInner>
     </Suspense>
   );

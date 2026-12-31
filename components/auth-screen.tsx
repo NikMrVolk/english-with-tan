@@ -1,7 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { FormEvent } from "react";
+import {
+  AppLink,
+  Button,
+  Card,
+  Input,
+  Label,
+  Page,
+  Typography,
+} from "@/components/ui";
 
 function ignoreAuthAction(event?: FormEvent) {
   event?.preventDefault();
@@ -11,71 +19,74 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
   const isSignIn = mode === "signin";
 
   return (
-    <div className="auth-screen" data-testid={isSignIn ? "signin-screen" : "signup-screen"}>
-      <div className="auth-hero">
-        <p className="brand-mark brand-mark-light">Learn E</p>
-        <h1>{isSignIn ? "Вход" : "Регистрация"}</h1>
-        <p>
+    <Page look="auth" testId={isSignIn ? "signin-screen" : "signup-screen"}>
+      <Card look="hero">
+        <Typography variant="brandLight">Learn E</Typography>
+        <Typography as="h1">{isSignIn ? "Вход" : "Регистрация"}</Typography>
+        <Typography>
           {isSignIn
             ? "Прототип локальный: кнопки входа пока ничего не делают."
             : "Аккаунт не создаётся. Можно продолжить без регистрации."}
-        </p>
-      </div>
-      <form className="auth-card" onSubmit={ignoreAuthAction}>
+        </Typography>
+      </Card>
+      <Card look="auth" as="form" onSubmit={ignoreAuthAction}>
         {isSignIn ? null : (
-          <label>
+          <Label>
             Имя
-            <input name="name" autoComplete="off" />
-          </label>
+            <Input name="name" autoComplete="off" />
+          </Label>
         )}
-        <label>
+        <Label>
           Почта или телефон
-          <input name="login" autoComplete="off" />
-        </label>
-        <label>
+          <Input name="login" autoComplete="off" />
+        </Label>
+        <Label>
           Пароль
-          <input name="password" type="password" autoComplete="off" />
-        </label>
+          <Input name="password" type="password" autoComplete="off" />
+        </Label>
         {isSignIn ? (
-          <button
-            type="button"
-            className="text-link"
-            data-testid="forgot-password"
+          <Button
+            variant="text"
+            testId="forgot-password"
             onClick={() => ignoreAuthAction()}
           >
             Забыли пароль?
-          </button>
+          </Button>
         ) : null}
-        <button
+        <Button
           type="submit"
-          className="btn-primary"
-          data-testid={isSignIn ? "signin-submit" : "signup-submit"}
+          variant="primary"
+          testId={isSignIn ? "signin-submit" : "signup-submit"}
         >
           {isSignIn ? "Войти" : "Зарегистрироваться"}
-        </button>
-        <button
-          type="button"
-          className="btn-google"
-          data-testid="google-continue"
+        </Button>
+        <Button
+          variant="google"
+          testId="google-continue"
           onClick={() => ignoreAuthAction()}
         >
           Продолжить с Google
-        </button>
-        <p className="auth-switch">
+        </Button>
+        <Typography variant="switch">
           {isSignIn ? (
             <>
-              Нет аккаунта? <Link href="/signup">Зарегистрироваться</Link>
+              Нет аккаунта?{" "}
+              <AppLink href="/signup">Зарегистрироваться</AppLink>
             </>
           ) : (
             <>
-              Уже есть аккаунт? <Link href="/signin">Войти</Link>
+              Уже есть аккаунт? <AppLink href="/signin">Войти</AppLink>
             </>
           )}
-        </p>
-        <Link href="/survey" className="btn-secondary" data-testid="continue-without-account">
+        </Typography>
+        <AppLink
+          href="/survey"
+          variant="secondary"
+          testId="continue-without-account"
+        >
           Продолжить без аккаунта
-        </Link>
-      </form>
-    </div>
+        </AppLink>
+      </Card>
+    </Page>
   );
 }

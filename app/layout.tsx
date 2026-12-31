@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LearnEGate } from "@/components/learn-e-gate";
+import { Document } from "@/components/ui";
 import { LearnEStoreProvider } from "@/lib/learn-e-store";
 import "./globals.css";
 
@@ -21,15 +22,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
+    <Document
       lang="ru"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      fontClassName={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-full flex flex-col">
-        <LearnEStoreProvider>
-          <LearnEGate>{children}</LearnEGate>
-        </LearnEStoreProvider>
-      </body>
-    </html>
+      <LearnEStoreProvider>
+        <LearnEGate>{children}</LearnEGate>
+      </LearnEStoreProvider>
+    </Document>
   );
 }

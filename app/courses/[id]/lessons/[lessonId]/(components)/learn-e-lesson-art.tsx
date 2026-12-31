@@ -1,3 +1,4 @@
+import { Illustration } from "@/components/ui";
 import type { LessonArtId } from "@/lib/learn-e-lessons-types";
 
 const FILLS: Record<LessonArtId, string> = {
@@ -18,13 +19,7 @@ export function LearnELessonArt({
   title: string;
 }) {
   return (
-    <svg
-      className="lesson-art"
-      viewBox="0 0 320 180"
-      role="img"
-      aria-label={title}
-      data-testid="lesson-image"
-    >
+    <Illustration label={title} testId="lesson-image">
       <rect width="320" height="180" rx="24" fill={FILLS[art]} />
       <rect x="28" y="108" width="264" height="18" rx="9" fill="#ffffff" />
       {art === "counter" || art === "menu" || art === "pay" || art === "receipt" ? (
@@ -58,6 +53,6 @@ export function LearnELessonArt({
           <rect x="108" y="70" width="104" height="10" rx="5" fill="#ffffff" />
         </>
       ) : null}
-    </svg>
+    </Illustration>
   );
 }

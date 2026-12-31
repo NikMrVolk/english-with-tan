@@ -1,10 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
+import {
+  AppLink,
+  Button,
+  Card,
+  Input,
+  Label,
+  List,
+  Stack,
+  Textarea,
+  Typography,
+} from "@/components/ui";
 import { validateCardDraft, validateDeckDraft } from "@/lib/learn-e-cards";
 import { createOwnDeck, useLearnECards } from "@/lib/learn-e-cards-storage";
 import type { LearnECardDraft } from "@/lib/learn-e-cards-types";
@@ -47,87 +57,83 @@ export function CreateDeckScreen() {
     router.push(`/cards/${deckId}`);
   }
 
+  function handleSubmit(event: { preventDefault: () => void }) {
+    event.preventDefault();
+    saveDeck();
+  }
+
   return (
     <AppShell>
-      <div className="page-stack" data-testid="create-deck-screen">
-        <Link href="/cards" className="text-link" data-testid="create-deck-back">
+      <Stack testId="create-deck-screen">
+        <AppLink href="/cards" variant="text" testId="create-deck-back">
           К наборам
-        </Link>
-        <h1 className="page-title">Новый набор</h1>
-        <p className="page-lead">
+        </AppLink>
+        <Typography as="h1" variant="title">
+          Новый набор
+        </Typography>
+        <Typography variant="lead">
           Название и описание можно писать по-русски. Термин — на английском,
           определение — перевод на русский.
-        </p>
+        </Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
-        <form
-          className="cards-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            saveDeck();
-          }}
-        >
-          <label>
+        <Card look="form" as="form" onSubmit={handleSubmit}>
+          <Label>
             Название
-            <input
-              data-testid="deck-title"
+            <Input
+              testId="deck-title"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
             />
-          </label>
-          <label>
+          </Label>
+          <Label>
             Описание
-            <textarea
-              data-testid="deck-description"
+            <Textarea
+              testId="deck-description"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
             />
-          </label>
-          <label>
+          </Label>
+          <Label>
             Термин
-            <input
-              data-testid="card-term-input"
+            <Input
+              testId="card-term-input"
               value={term}
               onChange={(event) => setTerm(event.target.value)}
             />
-          </label>
-          <label>
+          </Label>
+          <Label>
             Определение
-            <input
-              data-testid="card-definition-input"
+            <Input
+              testId="card-definition-input"
               value={definition}
               onChange={(event) => setDefinition(event.target.value)}
             />
-          </label>
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="add-card"
-            onClick={addCard}
-          >
+          </Label>
+          <Button variant="secondary" testId="add-card" onClick={addCard}>
             Добавить карточку
-          </button>
+          </Button>
           {cards.length > 0 ? (
-            <ul className="draft-list" data-testid="draft-card-list">
+            <List testId="draft-card-list">
               {cards.map((card, index) => (
                 <li key={`${card.term}-${index}`}>
                   <strong>{card.term}</strong>
                   <span>{card.definition}</span>
                 </li>
               ))}
-            </ul>
+            </List>
           ) : (
-            <p className="cards-note">Карточек пока нет.</p>
+            <Typography variant="note">Карточек пока нет.</Typography>
           )}
           {error ? (
-            <p className="cards-error" data-testid="create-deck-error">
+            <Typography variant="error" testId="create-deck-error">
               {error}
-            </p>
+            </Typography>
           ) : null}
-          <button type="submit" className="btn-primary" data-testid="save-deck">
+          <Button type="submit" variant="primary" testId="save-deck">
             Сохранить
-          </button>
-        </form>
-      </div>
+          </Button>
+        </Card>
+      </Stack>
     </AppShell>
   );
 }

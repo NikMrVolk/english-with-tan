@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Card, Typography } from "@/components/ui";
 
 export function EmptyState({
   title,
@@ -10,10 +11,10 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="empty-state" data-testid="empty-state">
-      <h2>{title}</h2>
-      <p>{text}</p>
+    <Card look="empty" testId="empty-state">
+      <Typography as="h2">{title}</Typography>
+      <Typography>{text}</Typography>
       {action}
-    </div>
+    </Card>
   );
 }

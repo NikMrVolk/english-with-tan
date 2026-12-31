@@ -1,7 +1,19 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import {
+  AppLink,
+  Button,
+  Card,
+  Input,
+  Label,
+  Loading,
+  Page,
+  Progress,
+  Row,
+  Stack,
+  Typography,
+} from "@/components/ui";
 import {
   checkAssembledWord,
   checkChoiceAnswer,
@@ -180,154 +192,153 @@ function TaskForm({
     }
   }
 
+  function dropBuiltLetter(index: number) {
+    setPicked((current) =>
+      current.filter((_, itemIndex) => itemIndex !== index),
+    );
+  }
+
+  function pickLetter(index: number) {
+    setPicked((current) => [...current, index]);
+  }
+
   return (
-    <div className="lesson-card">
+    <Card look="lesson">
       {task.kind === "type" || activeKind === "type" ? (
-        <label className="search-field">
+        <Label look="search">
           Перевод на русский
-          <input
-            className="lesson-input"
-            data-testid="lesson-type-input"
+          <Input
+            look="lesson"
+            testId="lesson-type-input"
             value={typed}
             disabled={locked}
             onChange={(event) => setTyped(event.target.value)}
             placeholder="Напиши перевод"
           />
-        </label>
+        </Label>
       ) : null}
 
       {activeKind === "choice" ? (
-        <div className="lesson-choices">
+        <Stack look="lessonChoices">
           {task.choicesRu.map((item, index) => (
-            <button
+            <Button
               key={item}
-              type="button"
-              className={
-                choice === item ? "choice-chip is-selected" : "choice-chip"
-              }
-              data-testid={`lesson-choice-${index}`}
+              variant="chip"
+              selected={choice === item}
+              testId={`lesson-choice-${index}`}
               disabled={locked}
               onClick={() => setChoice(item)}
             >
               {item}
-            </button>
+            </Button>
           ))}
-        </div>
+        </Stack>
       ) : null}
 
       {activeKind === "assemble" ? (
         <>
-          <p className="lesson-hint">Собери английское слово</p>
-          <div className="lesson-built" data-testid="lesson-built">
+          <Typography variant="hint">Собери английское слово</Typography>
+          <Stack look="built" testId="lesson-built">
             {built.map((letter, index) => (
-              <button
+              <Button
                 key={`${letter}-${index}`}
-                type="button"
-                className="lesson-built-letter"
-                data-testid={`lesson-built-${index}`}
+                variant="builtLetter"
+                testId={`lesson-built-${index}`}
                 disabled={locked}
-                onClick={() =>
-                  setPicked((current) =>
-                    current.filter((_, itemIndex) => itemIndex !== index),
-                  )
-                }
+                onClick={() => dropBuiltLetter(index)}
               >
                 {letter}
-              </button>
+              </Button>
             ))}
-          </div>
-          <div className="lesson-letters">
+          </Stack>
+          <Stack look="letters">
             {letters.map((letter, index) => {
               const taken = picked.includes(index);
               return (
-                <button
+                <Button
                   key={`${letter}-${index}`}
-                  type="button"
-                  className="lesson-letter"
-                  data-testid={`lesson-letter-${index}`}
+                  variant="letter"
+                  testId={`lesson-letter-${index}`}
                   disabled={locked || taken}
-                  onClick={() => setPicked((current) => [...current, index])}
+                  onClick={() => pickLetter(index)}
                 >
                   {letter}
-                </button>
+                </Button>
               );
             })}
-          </div>
-          <p className="lesson-status" data-testid="lesson-assemble-count">
+          </Stack>
+          <Typography variant="status" testId="lesson-assemble-count">
             Собрано букв: {used}
-          </p>
+          </Typography>
         </>
       ) : null}
 
       {task.kind === "voice" && activeKind === "voice" ? (
         <>
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="lesson-voice-start"
+          <Button
+            variant="secondary"
+            testId="lesson-voice-start"
             disabled={locked}
             onClick={startVoice}
           >
             Сказать по-английски
-          </button>
+          </Button>
           {voiceText ? (
-            <p className="lesson-status" data-testid="lesson-voice-text">
+            <Typography variant="status" testId="lesson-voice-text">
               Услышано: {voiceText}
-            </p>
+            </Typography>
           ) : (
-            <p className="lesson-hint">Нажми кнопку и произнеси фразу.</p>
+            <Typography variant="hint">
+              Нажми кнопку и произнеси фразу.
+            </Typography>
           )}
         </>
       ) : null}
 
       {micError ? (
-        <p className="lesson-mic-error" data-testid="lesson-mic-error">
+        <Typography variant="mic" testId="lesson-mic-error">
           {micError}
-        </p>
+        </Typography>
       ) : null}
 
       {task.kind === "voice" ? (
-        <div className="lesson-fallback">
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="lesson-fallback-type"
+        <Stack look="fallback">
+          <Button
+            variant="secondary"
+            testId="lesson-fallback-type"
             disabled={locked}
             onClick={() => setFallbackKind("type")}
           >
             Ответить печатью
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="lesson-fallback-choice"
+          </Button>
+          <Button
+            variant="secondary"
+            testId="lesson-fallback-choice"
             disabled={locked}
             onClick={() => setFallbackKind("choice")}
           >
             Выбрать вариант
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="lesson-fallback-assemble"
+          </Button>
+          <Button
+            variant="secondary"
+            testId="lesson-fallback-assemble"
             disabled={locked}
             onClick={() => setFallbackKind("assemble")}
           >
             Собрать слово
-          </button>
-        </div>
+          </Button>
+        </Stack>
       ) : null}
 
-      <button
-        type="button"
-        className="btn-primary"
-        data-testid="lesson-submit"
+      <Button
+        variant="primary"
+        testId="lesson-submit"
         disabled={locked}
         onClick={submitCurrent}
       >
         Проверить
-      </button>
-    </div>
+      </Button>
+    </Card>
   );
 }
 
@@ -348,144 +359,153 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
   const task = lesson.tasks[progress.currentIndex];
   const showingFeedback = progress.lastCorrect !== null && !progress.completed;
   const total = lesson.tasks.length;
-  const width = `${Math.min(100, ((progress.completed ? total : progress.currentIndex) / total) * 100)}%`;
+  const width = Math.min(
+    100,
+    ((progress.completed ? total : progress.currentIndex) / total) * 100,
+  );
 
   if (!ready) {
-    return (
-      <div className="learn-loading" data-testid="learn-loading">
-        Загружаем Learn E.
-      </div>
-    );
+    return <Loading />;
   }
 
   if (progress.completed) {
     return (
-      <div className="lesson-complete" data-testid="lesson-complete">
-        <h1 className="page-title">Урок завершён</h1>
-        <div className="lesson-complete-card">
-          <p className="page-lead">{lesson.title}</p>
-          <div className="lesson-counts">
-            <div className="lesson-count">
+      <Page look="complete" testId="lesson-complete">
+        <Typography as="h1" variant="title">
+          Урок завершён
+        </Typography>
+        <Card look="complete">
+          <Typography variant="lead">{lesson.title}</Typography>
+          <Stack look="counts">
+            <Card look="count">
               Верно
               <strong data-testid="lesson-correct-count">
                 {progress.correctCount}
               </strong>
-            </div>
-            <div className="lesson-count">
+            </Card>
+            <Card look="count">
               Неверно
               <strong data-testid="lesson-wrong-count">
                 {progress.wrongCount}
               </strong>
-            </div>
-          </div>
-          <Link
+            </Card>
+          </Stack>
+          <AppLink
             href={`/courses/${lesson.courseId}`}
-            className="btn-primary"
-            data-testid="lesson-back-course"
+            variant="primary"
+            testId="lesson-back-course"
           >
             К курсу
-          </Link>
-          <Link
+          </AppLink>
+          <AppLink
             href="/courses"
-            className="btn-secondary"
-            data-testid="lesson-back-catalog"
+            variant="secondary"
+            testId="lesson-back-catalog"
           >
             В каталог
-          </Link>
-        </div>
-      </div>
+          </AppLink>
+        </Card>
+      </Page>
     );
   }
 
   if (!task) {
     return (
-      <div className="lesson-complete" data-testid="lesson-complete">
-        <h1 className="page-title">Урок завершён</h1>
-        <Link href="/courses" className="btn-primary" data-testid="lesson-back-catalog">
+      <Page look="complete" testId="lesson-complete">
+        <Typography as="h1" variant="title">
+          Урок завершён
+        </Typography>
+        <AppLink href="/courses" variant="primary" testId="lesson-back-catalog">
           В каталог
-        </Link>
-      </div>
+        </AppLink>
+      </Page>
     );
   }
 
+  const currentTask = task;
+
+  function playAudio() {
+    const played = speakEnglish(currentTask.speakEn);
+    setAudioError(played ? "" : "Звук в этом браузере недоступен.");
+  }
+
+  function goNextTask() {
+    const nextIndex = progress.currentIndex + 1;
+    const finished = nextIndex >= lesson.tasks.length;
+    writeLessonProgress({
+      ...progress,
+      currentIndex: finished ? progress.currentIndex : nextIndex,
+      completed: finished,
+      lastCorrect: null,
+      lastExpected: "",
+    });
+  }
+
+  function submitAnswer(value: string, kind: LessonAnswerKind) {
+    const correct = checkWithKind(currentTask, kind, value);
+    writeLessonProgress({
+      ...progress,
+      correctCount: progress.correctCount + (correct ? 1 : 0),
+      wrongCount: progress.wrongCount + (correct ? 0 : 1),
+      lastCorrect: correct,
+      lastExpected: expectedWithKind(currentTask, kind),
+      attempts: [
+        ...progress.attempts,
+        { taskId: currentTask.id, correct, given: value },
+      ],
+    });
+  }
+
   return (
-    <div className="lesson-screen" data-testid="lesson-screen">
-      <div className="lesson-top">
-        <Link
+    <Page look="lesson" testId="lesson-screen">
+      <Row look="lesson">
+        <AppLink
           href={`/courses/${lesson.courseId}`}
-          className="text-link"
-          data-testid="lesson-back"
+          variant="text"
+          testId="lesson-back"
         >
           К курсу
-        </Link>
-        <p className="lesson-kicker">
+        </AppLink>
+        <Typography variant="kicker">
           Задание {progress.currentIndex + 1} из {total}
-        </p>
-      </div>
-      <div className="lesson-progress" aria-hidden="true">
-        <span style={{ width }} />
-      </div>
+        </Typography>
+      </Row>
+      <Progress look="lesson" value={width} />
       <LearnELessonArt art={lesson.art} title={lesson.title} />
-      <div className="lesson-card">
-        <p className="lesson-kicker">{lesson.title}</p>
-        <p className="lesson-prompt" data-testid="lesson-prompt">
+      <Card look="lesson">
+        <Typography variant="kicker">{lesson.title}</Typography>
+        <Typography variant="prompt" testId="lesson-prompt">
           {task.promptEn}
-        </p>
-        <p className="lesson-hint">Перевод: ответь по заданию ниже.</p>
-        <button
-          type="button"
-          className="lesson-audio"
-          data-testid="lesson-play-audio"
-          onClick={() => {
-            const played = speakEnglish(task.speakEn);
-            setAudioError(played ? "" : "Звук в этом браузере недоступен.");
-          }}
-        >
+        </Typography>
+        <Typography variant="hint">Перевод: ответь по заданию ниже.</Typography>
+        <Button variant="audio" testId="lesson-play-audio" onClick={playAudio}>
           Прослушать
-        </button>
+        </Button>
         {audioError ? (
-          <p className="lesson-status" data-testid="lesson-audio-error">
+          <Typography variant="status" testId="lesson-audio-error">
             {audioError}
-          </p>
+          </Typography>
         ) : null}
-      </div>
+      </Card>
 
       {showingFeedback ? (
-        <div
-          className={
-            progress.lastCorrect
-              ? "lesson-feedback is-correct"
-              : "lesson-feedback is-wrong"
-          }
-          data-testid="lesson-feedback"
+        <Card
+          look="feedback"
+          tone={progress.lastCorrect ? "correct" : "wrong"}
+          testId="lesson-feedback"
         >
-          <p data-testid="lesson-feedback-status">
+          <Typography testId="lesson-feedback-status">
             {progress.lastCorrect ? "Верно" : "Неверно"}
-          </p>
-          <p data-testid="lesson-correct-text">
+          </Typography>
+          <Typography testId="lesson-correct-text">
             Правильный текст: {progress.lastExpected}
-          </p>
-          <button
-            type="button"
-            className="btn-primary"
-            data-testid="lesson-next"
-            onClick={() => {
-              const nextIndex = progress.currentIndex + 1;
-              const finished = nextIndex >= lesson.tasks.length;
-              writeLessonProgress({
-                ...progress,
-                currentIndex: finished ? progress.currentIndex : nextIndex,
-                completed: finished,
-                lastCorrect: null,
-                lastExpected: "",
-              });
-            }}
-          >
+          </Typography>
+          <Button variant="primary" testId="lesson-next" onClick={goNextTask}>
             {progress.currentIndex + 1 >= lesson.tasks.length
               ? "Завершить урок"
               : "Дальше"}
-          </button>
-        </div>
+          </Button>
+        </Card>
       ) : (
         <TaskForm
           key={task.id}
@@ -493,22 +513,9 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
           locked={false}
           micError={micError}
           onMicError={setMicError}
-          onSubmit={(value, kind) => {
-            const correct = checkWithKind(task, kind, value);
-            writeLessonProgress({
-              ...progress,
-              correctCount: progress.correctCount + (correct ? 1 : 0),
-              wrongCount: progress.wrongCount + (correct ? 0 : 1),
-              lastCorrect: correct,
-              lastExpected: expectedWithKind(task, kind),
-              attempts: [
-                ...progress.attempts,
-                { taskId: task.id, correct, given: value },
-              ],
-            });
-          }}
+          onSubmit={submitAnswer}
         />
       )}
-    </div>
+    </Page>
   );
 }

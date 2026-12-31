@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Loading } from "@/components/ui";
 import { DeckResultScreen } from "./(components)/deck-result-screen";
 import "../../cards.css";
 
@@ -8,13 +9,7 @@ export default function DeckResultPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="learn-loading" data-testid="learn-loading">
-          Загружаем Learn E.
-        </div>
-      }
-    >
+    <Suspense fallback={<Loading />}>
       <DeckResultScreen params={params} />
     </Suspense>
   );

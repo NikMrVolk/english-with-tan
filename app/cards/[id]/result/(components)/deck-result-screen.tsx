@@ -1,11 +1,11 @@
 "use client";
 
 import { use } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
+import { AppLink, Button, Card, Stack, Typography } from "@/components/ui";
 import {
   deckProgress,
   findDeck,
@@ -31,9 +31,9 @@ export function DeckResultScreen({
   if (!ready) {
     return (
       <AppShell>
-        <div className="page-stack" data-testid="deck-result-screen">
-          <p className="cards-note">Загружаем итог.</p>
-        </div>
+        <Stack testId="deck-result-screen">
+          <Typography variant="note">Загружаем итог.</Typography>
+        </Stack>
       </AppShell>
     );
   }
@@ -41,17 +41,17 @@ export function DeckResultScreen({
   if (!deck) {
     return (
       <AppShell>
-        <div className="page-stack" data-testid="deck-missing-screen">
+        <Stack testId="deck-missing-screen">
           <EmptyState
             title="Набор не найден"
             text="Этой колоды нет в этом браузере. Вернись к списку наборов."
             action={
-              <Link href="/cards" className="btn-primary">
+              <AppLink href="/cards" variant="primary">
                 К наборам
-              </Link>
+              </AppLink>
             }
           />
-        </div>
+        </Stack>
       </AppShell>
     );
   }
@@ -64,63 +64,64 @@ export function DeckResultScreen({
     router.push(`/cards/${currentDeck.id}`);
   }
 
+  function repeatDeck() {
+    if (setDeckIndex(currentDeck.id, 0)) {
+      openDeck();
+    }
+  }
+
+  function continueDeck() {
+    if (setDeckIndex(currentDeck.id, continueDeckIndex(currentDeck.id))) {
+      openDeck();
+    }
+  }
+
+  function restartDeck() {
+    if (resetDeckProgress(currentDeck.id)) {
+      openDeck();
+    }
+  }
+
   return (
     <AppShell>
-      <div className="page-stack" data-testid="deck-result-screen">
-        <Link
+      <Stack testId="deck-result-screen">
+        <AppLink
           href={`/cards/${deck.id}`}
-          className="text-link"
-          data-testid="result-back"
+          variant="text"
+          testId="result-back"
         >
           К набору
-        </Link>
-        <h1 className="page-title">Итог набора</h1>
+        </AppLink>
+        <Typography as="h1" variant="title">
+          Итог набора
+        </Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
-        <section className="result-card">
-          <h2>{deck.title}</h2>
-          <p data-testid="result-learned">
+        <Card look="result" as="section">
+          <Typography as="h2">{deck.title}</Typography>
+          <Typography testId="result-learned">
             Выучено {learned} из {deck.cards.length}
-          </p>
-        </section>
-        <div className="cards-actions">
-          <button
-            type="button"
-            className="btn-primary"
-            data-testid="result-repeat"
-            onClick={() => {
-              if (setDeckIndex(deck.id, 0)) {
-                openDeck();
-              }
-            }}
-          >
+          </Typography>
+        </Card>
+        <Stack look="actions">
+          <Button variant="primary" testId="result-repeat" onClick={repeatDeck}>
             Повторить
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="result-continue"
-            onClick={() => {
-              if (setDeckIndex(deck.id, continueDeckIndex(deck.id))) {
-                openDeck();
-              }
-            }}
+          </Button>
+          <Button
+            variant="secondary"
+            testId="result-continue"
+            onClick={continueDeck}
           >
             Продолжить
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="result-restart"
-            onClick={() => {
-              if (resetDeckProgress(deck.id)) {
-                openDeck();
-              }
-            }}
+          </Button>
+          <Button
+            variant="secondary"
+            testId="result-restart"
+            onClick={restartDeck}
           >
             Начать сначала
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Stack>
     </AppShell>
   );
 }

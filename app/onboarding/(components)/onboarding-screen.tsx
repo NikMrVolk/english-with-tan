@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button, Dots, Page, Row, Stack, Typography } from "@/components/ui";
 import { useLearnEStore } from "@/lib/learn-e-store";
 
 const SLIDES = [
@@ -53,40 +54,30 @@ export function OnboardingScreen() {
   }
 
   return (
-    <div className="onboarding-screen" data-testid="onboarding-screen">
-      <p className="brand-mark">Learn E</p>
-      <div className="onboarding-art">
+    <Page look="onboarding" testId="onboarding-screen">
+      <Typography variant="brand">Learn E</Typography>
+      <Stack look="art">
         <SlideArt index={step} />
-      </div>
-      <div className="onboarding-copy">
-        <h1>{slide.title}</h1>
-        <p>{slide.text}</p>
-      </div>
-      <div className="onboarding-dots" aria-hidden="true">
-        {SLIDES.map((item, index) => (
-          <span key={item.title} className={index === step ? "is-active" : ""} />
-        ))}
-      </div>
-      <div className="onboarding-actions">
+      </Stack>
+      <Stack look="copy">
+        <Typography as="h1">{slide.title}</Typography>
+        <Typography>{slide.text}</Typography>
+      </Stack>
+      <Dots count={SLIDES.length} active={step} />
+      <Row look="onboarding">
         {step > 0 ? (
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="onboarding-back"
+          <Button
+            variant="secondary"
+            testId="onboarding-back"
             onClick={() => setStep((current) => current - 1)}
           >
             Назад
-          </button>
+          </Button>
         ) : null}
-        <button
-          type="button"
-          className="btn-primary"
-          data-testid="onboarding-next"
-          onClick={goNext}
-        >
+        <Button variant="primary" testId="onboarding-next" onClick={goNext}>
           {last ? "Начать" : "Дальше"}
-        </button>
-      </div>
-    </div>
+        </Button>
+      </Row>
+    </Page>
   );
 }

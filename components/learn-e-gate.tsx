@@ -2,17 +2,10 @@
 
 import { Suspense, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { Loading } from "@/components/ui";
 import { requiredPath } from "@/lib/learn-e-gate";
 import { useLearnEStore } from "@/lib/learn-e-store";
 import { useReplacePath } from "@/lib/use-replace-path";
-
-function LearnELoading() {
-  return (
-    <div className="learn-loading" data-testid="learn-loading">
-      Загружаем Learn E.
-    </div>
-  );
-}
 
 function LearnEGateInner({ children }: { children: ReactNode }) {
   const { ready, state } = useLearnEStore();
@@ -24,7 +17,7 @@ function LearnEGateInner({ children }: { children: ReactNode }) {
 
   return (
     <>
-      {blocked ? <LearnELoading /> : null}
+      {blocked ? <Loading /> : null}
       <div hidden={blocked}>{children}</div>
     </>
   );
@@ -35,7 +28,7 @@ export function LearnEGate({ children }: { children: ReactNode }) {
     <Suspense
       fallback={
         <>
-          <LearnELoading />
+          <Loading />
           <div hidden>{children}</div>
         </>
       }

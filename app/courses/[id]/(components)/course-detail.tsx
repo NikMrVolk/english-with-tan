@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AppLink, Card, Stack, Typography } from "@/components/ui";
 import { findCourse } from "@/lib/courses";
 import { lessonsForCourse } from "@/lib/learn-e-lessons";
 import { CourseLessonList } from "./course-lesson-list";
@@ -19,20 +19,24 @@ export async function CourseDetail({
   const lessonCount = lessonsForCourse(course.id).length;
 
   return (
-    <div className="page-stack" data-testid="course-detail-screen">
-      <Link href="/courses" className="text-link" data-testid="course-back">
+    <Stack testId="course-detail-screen">
+      <AppLink href="/courses" variant="text" testId="course-back">
         К каталогу
-      </Link>
-      <h1 className="page-title">{course.title}</h1>
-      <section className="course-card">
-        <p className="course-meta">Уровень: {course.level}</p>
-        <p>{course.summary}</p>
-        <p className="course-meta">Уроков: {course.lessons}</p>
+      </AppLink>
+      <Typography as="h1" variant="title">
+        {course.title}
+      </Typography>
+      <Card look="course" as="section">
+        <Typography variant="meta">Уровень: {course.level}</Typography>
+        <Typography>{course.summary}</Typography>
+        <Typography variant="meta">Уроков: {course.lessons}</Typography>
         {lessonCount > 0 ? (
-          <p className="course-meta">Можно начать урок с этой страницы.</p>
+          <Typography variant="meta">
+            Можно начать урок с этой страницы.
+          </Typography>
         ) : null}
-      </section>
+      </Card>
       <CourseLessonList courseId={course.id} />
-    </div>
+    </Stack>
   );
 }

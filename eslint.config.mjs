@@ -5,6 +5,11 @@ import {
   colocatePageComponents,
   noComments,
   noEnglishForceImports,
+  noNextLink,
+  noRawClassName,
+  noRawControls,
+  noRawTypography,
+  simpleEventHandlers,
 } from "./eslint-rules/guardrails.mjs";
 
 const productFiles = [
@@ -13,21 +18,30 @@ const productFiles = [
   "lib/**/*.{ts,tsx}",
 ];
 
+const uiLayerFiles = ["components/ui/**/*.{ts,tsx}"];
+
+const guardrailsPlugin = {
+  guardrails: {
+    rules: {
+      "no-comments": noComments,
+      "colocate-page-components": colocatePageComponents,
+      "no-english-force-imports": noEnglishForceImports,
+      "no-raw-class-name": noRawClassName,
+      "no-raw-controls": noRawControls,
+      "no-next-link": noNextLink,
+      "simple-event-handlers": simpleEventHandlers,
+      "no-raw-typography": noRawTypography,
+    },
+  },
+};
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
     files: productFiles,
-    ignores: ["lib/use-replace-path.ts"],
-    plugins: {
-      guardrails: {
-        rules: {
-          "no-comments": noComments,
-          "colocate-page-components": colocatePageComponents,
-          "no-english-force-imports": noEnglishForceImports,
-        },
-      },
-    },
+    ignores: ["lib/use-replace-path.ts", ...uiLayerFiles],
+    plugins: guardrailsPlugin,
     rules: {
       "no-restricted-imports": [
         "error",
@@ -45,19 +59,39 @@ const eslintConfig = defineConfig([
       "guardrails/no-comments": "error",
       "guardrails/colocate-page-components": "error",
       "guardrails/no-english-force-imports": "error",
+      "guardrails/no-raw-class-name": "error",
+      "guardrails/no-raw-controls": "error",
+      "guardrails/no-next-link": "error",
+      "guardrails/simple-event-handlers": "error",
+      "guardrails/no-raw-typography": "error",
+    },
+  },
+  {
+    files: uiLayerFiles,
+    plugins: guardrailsPlugin,
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "react",
+              importNames: ["useEffect", "useLayoutEffect"],
+              message:
+                "useEffect и useLayoutEffect запрещены в продуктовом коде. Считай значение во время рендера или вынеси синхронизацию в lib/use-replace-path.ts.",
+            },
+          ],
+        },
+      ],
+      "guardrails/no-comments": "error",
+      "guardrails/colocate-page-components": "error",
+      "guardrails/no-english-force-imports": "error",
+      "guardrails/simple-event-handlers": "error",
     },
   },
   {
     files: ["lib/use-replace-path.ts"],
-    plugins: {
-      guardrails: {
-        rules: {
-          "no-comments": noComments,
-          "colocate-page-components": colocatePageComponents,
-          "no-english-force-imports": noEnglishForceImports,
-        },
-      },
-    },
+    plugins: guardrailsPlugin,
     rules: {
       "guardrails/no-comments": "error",
       "guardrails/colocate-page-components": "error",

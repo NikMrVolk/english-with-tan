@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { AppShell } from "@/components/app-shell";
+import { Loading } from "@/components/ui";
 import { CourseDetail } from "./(components)/course-detail";
 import "./lessons/lesson.css";
 
@@ -10,13 +11,7 @@ export default function CourseDetailPage({
 }) {
   return (
     <AppShell>
-      <Suspense
-        fallback={
-          <div className="learn-loading" data-testid="learn-loading">
-            Загружаем Learn E.
-          </div>
-        }
-      >
+      <Suspense fallback={<Loading />}>
         <CourseDetail params={params} />
       </Suspense>
     </AppShell>

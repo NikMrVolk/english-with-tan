@@ -148,6 +148,188 @@ export const noEnglishForceImports = {
   },
 };
 
+function isUiLayer(filename) {
+  return normalize(filename).includes("/components/ui/");
+}
+
+function jsxName(node) {
+  if (!node || node.type !== "JSXIdentifier") {
+    return null;
+  }
+  return node.name;
+}
+
+function isEventHandlerName(name) {
+  return typeof name === "string" && /^on[A-Z]/.test(name);
+}
+
+function isMultiStatementHandler(node) {
+  if (!node) {
+    return false;
+  }
+  if (
+    node.type !== "ArrowFunctionExpression" &&
+    node.type !== "FunctionExpression"
+  ) {
+    return false;
+  }
+  if (node.body.type === "BlockStatement") {
+    return node.body.body.length > 1;
+  }
+  return node.body.type === "SequenceExpression";
+}
+
+const RAW_CONTROLS = new Set(["button", "input", "textarea", "select", "label"]);
+const RAW_TYPOGRAPHY = new Set(["h1", "h2", "h3", "h4", "h5", "h6", "p"]);
+
+export const noRawClassName = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Ban className and style outside the UI layer",
+    },
+    messages: {
+      banned:
+        "className и style можно писать только в components/ui. Собери экран из UI-компонентов.",
+    },
+    schema: [],
+  },
+  create(context) {
+    if (isUiLayer(context.filename)) {
+      return {};
+    }
+    return {
+      JSXAttribute(node) {
+        const name = node.name?.name;
+        if (name === "className" || name === "style" || name === "class") {
+          context.report({ node, messageId: "banned" });
+        }
+      },
+    };
+  },
+};
+
+export const noRawControls = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Ban raw form controls outside the UI layer",
+    },
+    messages: {
+      banned:
+        "Сырые button, input, textarea, select и label можно писать только в components/ui. Используй Button, Input, Textarea или Label.",
+    },
+    schema: [],
+  },
+  create(context) {
+    if (isUiLayer(context.filename)) {
+      return {};
+    }
+    return {
+      JSXOpeningElement(node) {
+        const name = jsxName(node.name);
+        if (name && RAW_CONTROLS.has(name)) {
+          context.report({ node, messageId: "banned" });
+        }
+      },
+    };
+  },
+};
+
+export const noNextLink = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Ban next/link outside the UI layer",
+    },
+    messages: {
+      banned:
+        "Link из next/link можно импортировать только в components/ui. Для переходов используй AppLink.",
+    },
+    schema: [],
+  },
+  create(context) {
+    if (isUiLayer(context.filename)) {
+      return {};
+    }
+    const localLinkNames = new Set();
+    return {
+      ImportDeclaration(node) {
+        if (node.source.value !== "next/link") {
+          return;
+        }
+        context.report({ node, messageId: "banned" });
+        for (const specifier of node.specifiers) {
+          localLinkNames.add(specifier.local.name);
+        }
+      },
+      JSXOpeningElement(node) {
+        const name = jsxName(node.name);
+        if (name === "Link" || (name && localLinkNames.has(name))) {
+          context.report({ node, messageId: "banned" });
+        }
+      },
+    };
+  },
+};
+
+export const simpleEventHandlers = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Ban multi-statement JSX event handlers",
+    },
+    messages: {
+      banned:
+        "В обработчике события оставь одно короткое действие или вынеси логику в именованную функцию.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      JSXAttribute(node) {
+        const name = node.name?.name;
+        if (!isEventHandlerName(name)) {
+          return;
+        }
+        if (node.value?.type !== "JSXExpressionContainer") {
+          return;
+        }
+        if (isMultiStatementHandler(node.value.expression)) {
+          context.report({ node, messageId: "banned" });
+        }
+      },
+    };
+  },
+};
+
+export const noRawTypography = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Ban raw headings and paragraphs outside the UI layer",
+    },
+    messages: {
+      banned:
+        "Сырые h1–h6 и p можно писать только в components/ui. Используй Typography.",
+    },
+    schema: [],
+  },
+  create(context) {
+    if (isUiLayer(context.filename)) {
+      return {};
+    }
+    return {
+      JSXOpeningElement(node) {
+        const name = jsxName(node.name);
+        if (name && RAW_TYPOGRAPHY.has(name)) {
+          context.report({ node, messageId: "banned" });
+        }
+      },
+    };
+  },
+};
+
 export const colocatePageComponents = {
   meta: {
     type: "problem",

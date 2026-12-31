@@ -1,11 +1,11 @@
 "use client";
 
 import { use } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
+import { AppLink, Button, Card, Stack, Typography } from "@/components/ui";
 import { canDeleteDeck, findDeck } from "@/lib/learn-e-cards";
 import { deleteOwnDeck, useLearnECards } from "@/lib/learn-e-cards-storage";
 
@@ -22,9 +22,9 @@ export function DeleteDeckScreen({
   if (!ready) {
     return (
       <AppShell>
-        <div className="page-stack" data-testid="delete-deck-screen">
-          <p className="cards-note">Загружаем набор.</p>
-        </div>
+        <Stack testId="delete-deck-screen">
+          <Typography variant="note">Загружаем набор.</Typography>
+        </Stack>
       </AppShell>
     );
   }
@@ -32,17 +32,17 @@ export function DeleteDeckScreen({
   if (!deck) {
     return (
       <AppShell>
-        <div className="page-stack" data-testid="deck-missing-screen">
+        <Stack testId="deck-missing-screen">
           <EmptyState
             title="Набор не найден"
             text="Этой колоды нет в этом браузере. Вернись к списку наборов."
             action={
-              <Link href="/cards" className="btn-primary">
+              <AppLink href="/cards" variant="primary">
                 К наборам
-              </Link>
+              </AppLink>
             }
           />
-        </div>
+        </Stack>
       </AppShell>
     );
   }
@@ -50,55 +50,58 @@ export function DeleteDeckScreen({
   if (!canDeleteDeck(deck)) {
     return (
       <AppShell>
-        <div className="page-stack" data-testid="delete-deck-screen">
+        <Stack testId="delete-deck-screen">
           <EmptyState
             title="Готовый набор нельзя удалить"
             text="Удалить можно только свой набор, и только в этом браузере."
             action={
-              <Link href={`/cards/${deck.id}`} className="btn-primary">
+              <AppLink href={`/cards/${deck.id}`} variant="primary">
                 К набору
-              </Link>
+              </AppLink>
             }
           />
-        </div>
+        </Stack>
       </AppShell>
     );
   }
 
+  function confirmDelete() {
+    if (deleteOwnDeck(deckId)) {
+      router.push("/cards");
+    }
+  }
+
   return (
     <AppShell>
-      <div className="page-stack" data-testid="delete-deck-screen">
-        <h1 className="page-title">Удалить набор?</h1>
+      <Stack testId="delete-deck-screen">
+        <Typography as="h1" variant="title">
+          Удалить набор?
+        </Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
-        <section className="confirm-card">
-          <h2>{deck.title}</h2>
-          <p>
+        <Card look="confirm" as="section">
+          <Typography as="h2">{deck.title}</Typography>
+          <Typography>
             Набор хранится только в этом браузере. Вместе с ним удалится его
             прогресс. Курсы и другие наборы останутся.
-          </p>
-        </section>
-        <div className="cards-actions">
-          <button
-            type="button"
-            className="btn-primary"
-            data-testid="delete-deck-confirm"
-            onClick={() => {
-              if (deleteOwnDeck(deck.id)) {
-                router.push("/cards");
-              }
-            }}
+          </Typography>
+        </Card>
+        <Stack look="actions">
+          <Button
+            variant="primary"
+            testId="delete-deck-confirm"
+            onClick={confirmDelete}
           >
             Удалить набор
-          </button>
-          <Link
+          </Button>
+          <AppLink
             href={`/cards/${deck.id}`}
-            className="btn-secondary"
-            data-testid="delete-deck-cancel"
+            variant="secondary"
+            testId="delete-deck-cancel"
           >
             Отмена
-          </Link>
-        </div>
-      </div>
+          </AppLink>
+        </Stack>
+      </Stack>
     </AppShell>
   );
 }

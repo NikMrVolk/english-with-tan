@@ -1,10 +1,18 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
+import {
+  AppLink,
+  Button,
+  Input,
+  Label,
+  Row,
+  Stack,
+  Typography,
+} from "@/components/ui";
 import {
   deckProgress,
   learnedCount,
@@ -23,18 +31,18 @@ function DeckLink({
   total: number;
 }) {
   return (
-    <Link
+    <AppLink
       href={`/cards/${deck.id}`}
-      className="deck-card"
-      data-testid={`deck-${deck.id}`}
+      variant="deck"
+      testId={`deck-${deck.id}`}
     >
-      <h3>{deck.title}</h3>
-      <p>{deck.description}</p>
-      <p className="deck-meta">
+      <Typography as="h3">{deck.title}</Typography>
+      <Typography>{deck.description}</Typography>
+      <Typography variant="deckMeta">
         {deck.origin === "ready" ? "Готовый набор" : "Свой набор"} · выучено{" "}
         {learned} из {total}
-      </p>
-    </Link>
+      </Typography>
+    </AppLink>
   );
 }
 
@@ -48,49 +56,50 @@ export function CardsScreen() {
 
   return (
     <AppShell>
-      <div className="page-stack" data-testid="cards-screen">
-        <h1 className="page-title">Карточки</h1>
-        <p className="page-lead">
+      <Stack testId="cards-screen">
+        <Typography as="h1" variant="title">
+          Карточки
+        </Typography>
+        <Typography variant="lead">
           Готовые наборы и свои колоды. Прогресс хранится только в этом браузере.
-        </p>
+        </Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
-        <div className="cards-toolbar">
-          <label className="search-field">
+        <Row look="toolbar">
+          <Label look="search">
             Поиск по наборам
-            <input
-              data-testid="cards-search"
+            <Input
+              testId="cards-search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Название или описание"
             />
-          </label>
-          <Link href="/cards/new" className="btn-primary" data-testid="cards-create">
+          </Label>
+          <AppLink href="/cards/new" variant="primary" testId="cards-create">
             Создать набор
-          </Link>
-        </div>
+          </AppLink>
+        </Row>
         {!ready ? (
-          <p className="cards-note">Загружаем наборы.</p>
+          <Typography variant="note">Загружаем наборы.</Typography>
         ) : searching && decks.length === 0 ? (
           <EmptyState
             title="Ничего не нашлось"
             text="По этому запросу наборов нет. Сбрось поиск и посмотри список целиком."
             action={
-              <button
-                type="button"
-                className="btn-primary"
-                data-testid="cards-search-reset"
+              <Button
+                variant="primary"
+                testId="cards-search-reset"
                 onClick={() => setQuery("")}
               >
                 Сбросить поиск
-              </button>
+              </Button>
             }
           />
         ) : (
           <>
             {readyDecks.length > 0 ? (
-              <section className="cards-section">
-                <h2>Готовые наборы</h2>
-                <div className="cards-grid">
+              <Stack look="section" as="section">
+                <Typography as="h2">Готовые наборы</Typography>
+                <Stack look="grid">
                   {readyDecks.map((deck) => (
                     <DeckLink
                       key={deck.id}
@@ -99,19 +108,19 @@ export function CardsScreen() {
                       total={deck.cards.length}
                     />
                   ))}
-                </div>
-              </section>
+                </Stack>
+              </Stack>
             ) : null}
             {ownDecks.length > 0 || !searching ? (
-              <section className="cards-section">
-                <h2>Свои наборы</h2>
+              <Stack look="section" as="section">
+                <Typography as="h2">Свои наборы</Typography>
                 {ownDecks.length === 0 ? (
                   <EmptyState
                     title="Своих наборов пока нет"
                     text="Собери колоду из своих терминов и определений."
                   />
                 ) : (
-                  <div className="cards-grid">
+                  <Stack look="grid">
                     {ownDecks.map((deck) => (
                       <DeckLink
                         key={deck.id}
@@ -123,13 +132,13 @@ export function CardsScreen() {
                         total={deck.cards.length}
                       />
                     ))}
-                  </div>
+                  </Stack>
                 )}
-              </section>
+              </Stack>
             ) : null}
           </>
         )}
-      </div>
+      </Stack>
     </AppShell>
   );
 }

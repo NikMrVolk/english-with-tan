@@ -1,18 +1,18 @@
-import Link from "next/link";
+import { AppLink, Typography } from "@/components/ui";
 import type { Course } from "@/lib/learn-e-types";
 
 export function CourseCardLink({ course }: { course: Course }) {
   return (
-    <Link
+    <AppLink
       href={`/courses/${course.id}`}
-      className="course-card"
-      data-testid={`course-${course.id}`}
+      variant="course"
+      testId={`course-${course.id}`}
     >
-      <h2>{course.title}</h2>
-      <p>{course.summary}</p>
-      <p className="course-meta">
+      <Typography as="h2">{course.title}</Typography>
+      <Typography>{course.summary}</Typography>
+      <Typography variant="meta">
         {course.level} · {course.lessons} уроков
-      </p>
-    </Link>
+      </Typography>
+    </AppLink>
   );
 }

@@ -1,10 +1,17 @@
 "use client";
 
 import { use, useState } from "react";
-import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
+import {
+  AppLink,
+  Button,
+  Card,
+  Row,
+  Stack,
+  Typography,
+} from "@/components/ui";
 import {
   canDeleteDeck,
   checkTranslation,
@@ -45,9 +52,9 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
   if (!ready) {
     return (
       <AppShell>
-        <div className="page-stack" data-testid="deck-screen">
-          <p className="cards-note">Загружаем набор.</p>
-        </div>
+        <Stack testId="deck-screen">
+          <Typography variant="note">Загружаем набор.</Typography>
+        </Stack>
       </AppShell>
     );
   }
@@ -55,17 +62,17 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
   if (!deck || !card || !progress) {
     return (
       <AppShell>
-        <div className="page-stack" data-testid="deck-missing-screen">
+        <Stack testId="deck-missing-screen">
           <EmptyState
             title="Набор не найден"
             text="Этой колоды нет в этом браузере. Вернись к списку наборов."
             action={
-              <Link href="/cards" className="btn-primary">
+              <AppLink href="/cards" variant="primary">
                 К наборам
-              </Link>
+              </AppLink>
             }
           />
-        </div>
+        </Stack>
       </AppShell>
     );
   }
@@ -84,155 +91,152 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
     setSoundError(!speakEnglishTerm(currentCard.term));
   }
 
+  function toggleFlip() {
+    setFlippedId(flipped ? null : currentCard.id);
+  }
+
+  function openQuiz() {
+    setQuizCardId(currentCard.id);
+  }
+
+  function markKnown() {
+    markCardKnown(currentDeck.id, currentCard.id);
+  }
+
+  function chooseTranslation(choice: string) {
+    recordCardCheck(
+      currentDeck.id,
+      currentCard.id,
+      choice,
+      checkTranslation(choice, currentCard.definition),
+    );
+  }
+
   return (
     <AppShell>
-      <div className="page-stack" data-testid="deck-screen">
-        <Link href="/cards" className="text-link" data-testid="deck-back">
+      <Stack testId="deck-screen">
+        <AppLink href="/cards" variant="text" testId="deck-back">
           К наборам
-        </Link>
-        <h1 className="page-title">{deck.title}</h1>
-        <p className="page-lead">{deck.description}</p>
+        </AppLink>
+        <Typography as="h1" variant="title">
+          {deck.title}
+        </Typography>
+        <Typography variant="lead">{deck.description}</Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
-        <p className="deck-meta" data-testid="deck-progress">
+        <Typography variant="deckMeta" testId="deck-progress">
           Карточка {index + 1} из {deck.cards.length} · выучено{" "}
           {learnedCount(deck, progress)} из {deck.cards.length}
-        </p>
-        <section className="flash-card">
-          <p className="flash-term" data-testid="card-term">
+        </Typography>
+        <Card look="flash" as="section">
+          <Typography variant="term" testId="card-term">
             {card.term}
-          </p>
+          </Typography>
           {flipped ? (
-            <p className="flash-definition" data-testid="card-definition">
+            <Typography variant="definition" testId="card-definition">
               {card.definition}
-            </p>
+            </Typography>
           ) : (
-            <p className="flash-hint">Нажми, чтобы увидеть перевод.</p>
+            <Typography variant="flashHint">
+              Нажми, чтобы увидеть перевод.
+            </Typography>
           )}
-          <button
-            type="button"
-            className="btn-secondary sound-button"
-            data-testid="card-sound"
-            onClick={playSound}
-          >
+          <Button variant="sound" testId="card-sound" onClick={playSound}>
             Слушать слово
-          </button>
+          </Button>
           {soundError ? (
-            <p className="cards-error" data-testid="card-sound-error">
+            <Typography variant="error" testId="card-sound-error">
               Браузер не смог произнести слово.
-            </p>
+            </Typography>
           ) : null}
-        </section>
-        <div className="cards-actions">
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="card-flip"
-            onClick={() => setFlippedId(flipped ? null : card.id)}
-          >
+        </Card>
+        <Stack look="actions">
+          <Button variant="secondary" testId="card-flip" onClick={toggleFlip}>
             {flipped ? "Скрыть перевод" : "Показать перевод"}
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="card-know"
-            onClick={() => markCardKnown(deck.id, card.id)}
-          >
+          </Button>
+          <Button variant="secondary" testId="card-know" onClick={markKnown}>
             Знаю
-          </button>
-          <button
-            type="button"
-            className="btn-primary"
-            data-testid="card-check"
-            onClick={() => setQuizCardId(card.id)}
-          >
+          </Button>
+          <Button variant="primary" testId="card-check" onClick={openQuiz}>
             Проверить перевод
-          </button>
-        </div>
+          </Button>
+        </Stack>
         {quizOpen ? (
-          <section className="cards-panel" data-testid="quiz-panel">
-            <p className="cards-note">Выбери перевод слова {card.term}.</p>
-            <div className="quiz-list">
+          <Card look="panel" as="section" testId="quiz-panel">
+            <Typography variant="note">
+              Выбери перевод слова {card.term}.
+            </Typography>
+            <Stack look="quiz">
               {choices.map((choice) => {
                 const selected = lastCheck?.choice === choice;
                 const correct = checkTranslation(choice, card.definition);
-                const className = [
-                  "quiz-choice",
-                  lastCheck && correct ? "is-correct" : "",
-                  lastCheck && selected && !correct ? "is-wrong" : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ");
+                const tone =
+                  lastCheck && correct
+                    ? "correct"
+                    : lastCheck && selected && !correct
+                      ? "wrong"
+                      : undefined;
                 return (
-                  <button
+                  <Button
                     key={choice}
-                    type="button"
-                    className={className}
-                    data-testid={`quiz-choice-${choice}`}
+                    variant="quiz"
+                    tone={tone}
+                    testId={`quiz-choice-${choice}`}
                     disabled={Boolean(lastCheck)}
-                    onClick={() =>
-                      recordCardCheck(
-                        deck.id,
-                        card.id,
-                        choice,
-                        checkTranslation(choice, card.definition),
-                      )
-                    }
+                    onClick={() => chooseTranslation(choice)}
                   >
                     {choice}
-                  </button>
+                  </Button>
                 );
               })}
-            </div>
+            </Stack>
             {lastCheck ? (
-              <p className="quiz-result" data-testid="quiz-result">
+              <Typography variant="quiz" testId="quiz-result">
                 {lastCheck.correct ? "Верно." : "Неверно."} Правильный ответ:{" "}
                 {card.definition}
-              </p>
+              </Typography>
             ) : null}
-          </section>
+          </Card>
         ) : null}
-        <div className="cards-row">
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="card-prev"
+        <Row look="cards">
+          <Button
+            variant="secondary"
+            testId="card-prev"
             disabled={index === 0}
             onClick={() => goTo(index - 1)}
           >
             Назад
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="card-next"
+          </Button>
+          <Button
+            variant="secondary"
+            testId="card-next"
             disabled={index === deck.cards.length - 1}
             onClick={() => goTo(index + 1)}
           >
             Дальше
-          </button>
-        </div>
-        <Link
+          </Button>
+        </Row>
+        <AppLink
           href={`/cards/${deck.id}/result`}
-          className="btn-primary"
-          data-testid="deck-result-link"
+          variant="primary"
+          testId="deck-result-link"
         >
           Итог набора
-        </Link>
+        </AppLink>
         {canDeleteDeck(deck) ? (
-          <Link
+          <AppLink
             href={`/cards/${deck.id}/delete`}
-            className="btn-secondary"
-            data-testid="deck-delete-link"
+            variant="secondary"
+            testId="deck-delete-link"
           >
             Удалить набор
-          </Link>
+          </AppLink>
         ) : (
-          <p className="cards-note">
+          <Typography variant="note">
             Готовый набор нельзя удалить. Свои наборы удаляются только в этом
             браузере.
-          </p>
+          </Typography>
         )}
-      </div>
+      </Stack>
     </AppShell>
   );
 }

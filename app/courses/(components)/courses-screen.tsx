@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { CourseCardLink } from "@/components/course-card-link";
 import { EmptyState } from "@/components/empty-state";
+import { Button, Input, Label, Stack, Typography } from "@/components/ui";
 import { searchCourses } from "@/lib/courses";
 
 export function CoursesScreen() {
@@ -12,44 +13,45 @@ export function CoursesScreen() {
 
   return (
     <AppShell>
-      <div className="page-stack" data-testid="courses-screen">
-        <h1 className="page-title">Курсы</h1>
-        <p className="page-lead">
+      <Stack testId="courses-screen">
+        <Typography as="h1" variant="title">
+          Курсы
+        </Typography>
+        <Typography variant="lead">
           Несколько своих маршрутов. Выбери курс из списка и прочитай его
           описание.
-        </p>
-        <label className="search-field">
+        </Typography>
+        <Label look="search">
           Поиск по каталогу
-          <input
-            data-testid="courses-search"
+          <Input
+            testId="courses-search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Название или тема"
           />
-        </label>
+        </Label>
         {courses.length === 0 ? (
           <EmptyState
             title="Ничего не нашлось"
             text="По этому запросу курсов нет. Сбрось поиск и посмотри каталог целиком."
             action={
-              <button
-                type="button"
-                className="btn-primary"
-                data-testid="courses-search-reset"
+              <Button
+                variant="primary"
+                testId="courses-search-reset"
                 onClick={() => setQuery("")}
               >
                 Сбросить поиск
-              </button>
+              </Button>
             }
           />
         ) : (
-          <div className="course-list">
+          <Stack look="courses">
             {courses.map((course) => (
               <CourseCardLink key={course.id} course={course} />
             ))}
-          </div>
+          </Stack>
         )}
-      </div>
+      </Stack>
     </AppShell>
   );
 }
