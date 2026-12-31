@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Loading } from "@/components/ui";
 import { CourseDetail } from "./(components)/course-detail";
-import "./lessons/lesson.css";
+import "./course-detail.css";
 
 export default function CourseDetailPage({
   params,

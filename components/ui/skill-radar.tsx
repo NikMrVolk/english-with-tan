@@ -46,10 +46,10 @@ export function SkillRadar({
   axes: SkillAxis[];
   testId?: string;
 }) {
-  const size = 240;
-  const cx = 120;
-  const cy = 120;
-  const radius = 78;
+  const size = 280;
+  const cx = 140;
+  const cy = 140;
+  const radius = 88;
   const rings = [0.25, 0.5, 0.75, 1];
 
   return (
@@ -87,7 +87,7 @@ export function SkillRadar({
           )}
         />
         {axes.map((axis, index) => {
-          const label = pointOnAxis(index, axes.length, radius + 22, cx, cy);
+          const label = pointOnAxis(index, axes.length, radius + 28, cx, cy);
           return (
             <text
               key={`${axis.id}-label`}

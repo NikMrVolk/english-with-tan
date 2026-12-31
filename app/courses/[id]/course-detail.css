@@ -1,0 +1,26 @@
+.course-lesson-list {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 24px;
+}
+
+.course-lesson-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: white;
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.course-lesson-card h2,
+.course-lesson-card p {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .course-lesson-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

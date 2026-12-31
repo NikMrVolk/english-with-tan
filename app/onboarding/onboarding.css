@@ -1,0 +1,62 @@
+.onboarding-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding: 24px 20px 28px;
+}
+
+.onboarding-art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.onboarding-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.onboarding-copy h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+.onboarding-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.onboarding-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.onboarding-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #d5e3da;
+}
+
+.onboarding-dots span.is-active {
+  width: 22px;
+  background: var(--green);
+}
+
+.onboarding-actions {
+  display: flex;
+  gap: 12px;
+}
+
+@media (min-width: 900px) {
+  .onboarding-screen {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}

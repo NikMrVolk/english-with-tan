@@ -1,0 +1,9 @@
+.skill-radar {
+  display: flex;
+  justify-content: center;
+}
+
+.skill-radar-chart {
+  width: min(100%, 280px);
+  height: auto;
+}
