@@ -1,18 +1,12 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 import { useQuota } from "@/lib/quota";
+import { useReplacePath } from "@/lib/use-replace-path";
 
 export function QuotaGuard({ children }: { children: ReactNode }) {
   const { ready, completed } = useQuota();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (ready && !completed) {
-      router.replace(`/session${window.location.search}`);
-    }
-  }, [ready, completed, router]);
+  useReplacePath(ready && !completed ? "/session" : null);
 
   if (!ready) {
     return (

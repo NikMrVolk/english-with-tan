@@ -2,7 +2,6 @@ import type { Card, Settings, Word } from "./types";
 
 export const SCHEDULE_TIME_ZONE = "Europe/Minsk";
 
-/** Days until the next review after a correct answer at this step. */
 export const INTERVAL_DAYS = [0, 1, 3, 7, 14] as const;
 
 export const LAST_STEP = INTERVAL_DAYS.length - 1;
