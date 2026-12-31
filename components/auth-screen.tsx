@@ -22,27 +22,40 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
     <Page look="auth" testId={isSignIn ? "signin-screen" : "signup-screen"}>
       <Card look="hero">
         <Typography variant="brandLight">Learn E</Typography>
+      </Card>
+      <Card look="auth" as="form" onSubmit={ignoreAuthAction}>
         <Typography as="h1">{isSignIn ? "Вход" : "Регистрация"}</Typography>
         <Typography>
           {isSignIn
-            ? "Прототип локальный: кнопки входа пока ничего не делают."
-            : "Аккаунт не создаётся. Можно продолжить без регистрации."}
+            ? "Откройте уроки и продолжите с сохранённого места."
+            : "Соберите локальный профиль и перейдите к короткому опросу."}
         </Typography>
-      </Card>
-      <Card look="auth" as="form" onSubmit={ignoreAuthAction}>
         {isSignIn ? null : (
           <Label>
             Имя
-            <Input name="name" autoComplete="off" />
+            <Input
+              name="name"
+              autoComplete="off"
+              placeholder="Как к вам обращаться"
+            />
           </Label>
         )}
         <Label>
-          Почта или телефон
-          <Input name="login" autoComplete="off" />
+          {isSignIn ? "Почта или телефон" : "Почта"}
+          <Input
+            name="login"
+            autoComplete="off"
+            placeholder={isSignIn ? "Почта или телефон" : "Почта"}
+          />
         </Label>
         <Label>
           Пароль
-          <Input name="password" type="password" autoComplete="off" />
+          <Input
+            name="password"
+            type="password"
+            autoComplete="off"
+            placeholder="Пароль"
+          />
         </Label>
         {isSignIn ? (
           <Button
@@ -53,13 +66,14 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
             Забыли пароль?
           </Button>
         ) : null}
-        <Button
-          type="submit"
-          variant="primary"
-          testId={isSignIn ? "signin-submit" : "signup-submit"}
-        >
-          {isSignIn ? "Войти" : "Зарегистрироваться"}
-        </Button>
+        {isSignIn ? (
+          <Button type="submit" variant="primary" testId="signin-submit">
+            Войти
+          </Button>
+        ) : null}
+        <Typography variant="note">
+          {isSignIn ? "или продолжить с" : "Связать с"}
+        </Typography>
         <Button
           variant="google"
           testId="google-continue"
@@ -67,6 +81,11 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
         >
           Продолжить с Google
         </Button>
+        {isSignIn ? null : (
+          <Button type="submit" variant="primary" testId="signup-submit">
+            Зарегистрироваться
+          </Button>
+        )}
         <Typography variant="switch">
           {isSignIn ? (
             <>
@@ -81,7 +100,7 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
         </Typography>
         <AppLink
           href="/survey"
-          variant="secondary"
+          variant="text"
           testId="continue-without-account"
         >
           Продолжить без аккаунта
