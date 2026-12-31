@@ -1,7 +1,14 @@
 import type { ReactNode } from "react";
+import { cx } from "./cx";
 
-export function Shell({ children }: { children: ReactNode }) {
-  return <div className="app-shell">{children}</div>;
+export function Shell({
+  children,
+  focus,
+}: {
+  children: ReactNode;
+  focus?: boolean;
+}) {
+  return <div className={cx("app-shell", focus && "is-focus")}>{children}</div>;
 }
 
 export function Sidebar({

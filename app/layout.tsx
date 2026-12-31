@@ -4,6 +4,13 @@ import { LearnEGate } from "@/components/learn-e-gate";
 import { Document } from "@/components/ui";
 import { LearnEStoreProvider } from "@/lib/learn-e-store";
 import "./globals.css";
+import "./onboarding/onboarding.css";
+import "./survey/survey.css";
+import "./home/home.css";
+import "./courses/courses.css";
+import "./mistakes/mistakes.css";
+import "./profile/profile.css";
+import "../components/auth-screen.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

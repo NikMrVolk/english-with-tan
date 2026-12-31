@@ -20,6 +20,22 @@ const LINKS = [
   { href: "/profile", label: "Профиль", icon: "profile" },
 ] as const;
 
+function hidesBottomNav(pathname: string) {
+  if (/^\/courses\/[^/]+\/lessons\/[^/]+/.test(pathname)) {
+    return true;
+  }
+  if (pathname === "/cards/new") {
+    return true;
+  }
+  if (/^\/cards\/[^/]+$/.test(pathname)) {
+    return true;
+  }
+  if (/^\/cards\/[^/]+\/(result|delete)$/.test(pathname)) {
+    return true;
+  }
+  return false;
+}
+
 function NavIcon({ name }: { name: (typeof LINKS)[number]["icon"] }) {
   const common = {
     width: 22,
@@ -76,14 +92,16 @@ function NavIcon({ name }: { name: (typeof LINKS)[number]["icon"] }) {
 
 function AppShellInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const hideBottom = hidesBottomNav(pathname);
 
   return (
-    <Shell>
+    <Shell focus={hideBottom}>
       <Sidebar testId="nav-desktop">
         <Typography variant="brand">Learn E</Typography>
         <Nav look="sidebar">
           {LINKS.map((link) => {
-            const active = pathname === link.href;
+            const active =
+              pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <AppLink
                 key={link.href}
@@ -101,24 +119,27 @@ function AppShellInner({ children }: { children: ReactNode }) {
         </Nav>
       </Sidebar>
       <Main>{children}</Main>
-      <Nav look="bottom" testId="nav-mobile">
-        {LINKS.map((link) => {
-          const active = pathname === link.href;
-          return (
-            <AppLink
-              key={link.href}
-              href={link.href}
-              variant="nav"
-              navPlace="bottom"
-              active={active}
-              testId={`nav-mobile-${link.href.slice(1)}`}
-            >
-              <NavIcon name={link.icon} />
-              <span>{link.label}</span>
-            </AppLink>
-          );
-        })}
-      </Nav>
+      {hideBottom ? null : (
+        <Nav look="bottom" testId="nav-mobile">
+          {LINKS.map((link) => {
+            const active =
+              pathname === link.href || pathname.startsWith(`${link.href}/`);
+            return (
+              <AppLink
+                key={link.href}
+                href={link.href}
+                variant="nav"
+                navPlace="bottom"
+                active={active}
+                testId={`nav-mobile-${link.href.slice(1)}`}
+              >
+                <NavIcon name={link.icon} />
+                <span>{link.label}</span>
+              </AppLink>
+            );
+          })}
+        </Nav>
+      )}
     </Shell>
   );
 }
