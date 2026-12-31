@@ -9,6 +9,24 @@ export type LessonArtId =
   | "bus"
   | "ticket";
 
+export type LessonRelatedWord = {
+  wordEn: string;
+  translationRu: string;
+  exampleEn: string;
+};
+
+export type LessonWordPreview = {
+  wordEn: string;
+  transcription: string;
+  syllables: string;
+  translationRu: string;
+  exampleEn: string;
+  exampleRu: string;
+  relatedWords: LessonRelatedWord[];
+  level: string;
+  partOfSpeechRu: string;
+};
+
 export type LessonTask = {
   id: string;
   kind: LessonAnswerKind;
@@ -19,6 +37,7 @@ export type LessonTask = {
   acceptedEn: string[];
   choicesRu: string[];
   assembleWord: string;
+  preview: LessonWordPreview;
 };
 
 export type Lesson = {

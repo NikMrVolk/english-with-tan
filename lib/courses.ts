@@ -1,4 +1,5 @@
 import type { Course } from "./learn-e-types";
+import { lessonsForCourse } from "./learn-e-lessons";
 
 export const COURSES: Course[] = [
   {
@@ -6,7 +7,7 @@ export const COURSES: Course[] = [
     title: "Разговор у стойки",
     summary: "Короткие реплики для кафе, кассы и стойки информации.",
     level: "Начальный",
-    lessons: 8,
+    lessons: lessonsForCourse("desk-talk").length,
     topic: "travel",
   },
   {
@@ -14,7 +15,7 @@ export const COURSES: Course[] = [
     title: "Письма без черновика",
     summary: "Рабочие письма, статусы и короткие созвоны.",
     level: "Средний",
-    lessons: 10,
+    lessons: lessonsForCourse("work-mail").length,
     topic: "work",
   },
   {
@@ -22,7 +23,7 @@ export const COURSES: Course[] = [
     title: "Город за выходные",
     summary: "Маршрут, транспорт и вопросы на улице.",
     level: "Начальный",
-    lessons: 7,
+    lessons: lessonsForCourse("city-walk").length,
     topic: "travel",
   },
   {
@@ -30,7 +31,7 @@ export const COURSES: Course[] = [
     title: "Собеседование спокойно",
     summary: "Рассказ об опыте, вопросы работодателю и ответы без спешки.",
     level: "Выше среднего",
-    lessons: 9,
+    lessons: lessonsForCourse("quiet-interview").length,
     topic: "work",
   },
   {
@@ -38,7 +39,7 @@ export const COURSES: Course[] = [
     title: "Сериал без паузы",
     summary: "Понимание живой речи на бытовых сценах.",
     level: "Средний",
-    lessons: 12,
+    lessons: lessonsForCourse("series-ear").length,
     topic: "film",
   },
 ];

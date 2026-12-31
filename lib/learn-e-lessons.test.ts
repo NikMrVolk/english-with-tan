@@ -10,6 +10,7 @@ import {
   fallbackKindsForVoice,
   normalizeLessonText,
 } from "./learn-e-answer";
+import { COURSES } from "./courses";
 import {
   findLesson,
   firstLessonForCourse,
@@ -21,7 +22,25 @@ import {
   lessonProgressKey,
   parseLessonsState,
 } from "./learn-e-lessons-storage";
-import type { LessonTask } from "./learn-e-lessons-types";
+import type { LessonTask, LessonWordPreview } from "./learn-e-lessons-types";
+
+const preview: LessonWordPreview = {
+  wordEn: "tea",
+  transcription: "/tiː/",
+  syllables: "[tea]",
+  translationRu: "чай",
+  exampleEn: "Can I get a tea, please?",
+  exampleRu: "Можно мне чай, пожалуйста?",
+  relatedWords: [
+    {
+      wordEn: "cup",
+      translationRu: "чашка",
+      exampleEn: "A small cup is enough.",
+    },
+  ],
+  level: "A1",
+  partOfSpeechRu: "существительное",
+};
 
 const typeTask: LessonTask = {
   id: "t1",
@@ -33,6 +52,7 @@ const typeTask: LessonTask = {
   acceptedEn: ["Can I get a tea, please?"],
   choicesRu: ["Можно мне чай, пожалуйста?"],
   assembleWord: "tea",
+  preview,
 };
 
 test("normalizeLessonText ignores case, spaces and punctuation", () => {
@@ -129,21 +149,43 @@ test("voice fallback keeps other answer kinds", () => {
   assert.deepEqual(fallbackKindsForVoice(), ["type", "choice", "assemble"]);
 });
 
-test("desk-talk and city-walk have lessons with every answer kind", () => {
-  const desk = lessonsForCourse("desk-talk");
-  const city = lessonsForCourse("city-walk");
-  assert.ok(desk.length >= 1);
-  assert.ok(city.length >= 1);
+test("every catalog course has lessons and an honest lesson count", () => {
+  assert.equal(COURSES.length, 5);
   assert.equal(firstLessonForCourse("desk-talk")?.id, "desk-order");
   assert.equal(findLesson("desk-talk", "desk-order")?.courseId, "desk-talk");
   assert.equal(findLesson("desk-talk", "missing"), undefined);
 
-  for (const lesson of [...desk, ...city]) {
-    const kinds = new Set(lesson.tasks.map((item) => item.kind));
-    assert.equal(kinds.has("type"), true);
-    assert.equal(kinds.has("choice"), true);
-    assert.equal(kinds.has("assemble"), true);
-    assert.equal(kinds.has("voice"), true);
+  for (const course of COURSES) {
+    const lessons = lessonsForCourse(course.id);
+    assert.ok(lessons.length >= 1, course.id);
+    assert.equal(course.lessons, lessons.length, course.id);
+    assert.equal(firstLessonForCourse(course.id)?.courseId, course.id);
+
+    for (const lesson of lessons) {
+      const kinds = new Set(lesson.tasks.map((item) => item.kind));
+      assert.equal(kinds.has("type"), true, lesson.id);
+      assert.equal(kinds.has("choice"), true, lesson.id);
+      assert.equal(kinds.has("assemble"), true, lesson.id);
+      assert.equal(kinds.has("voice"), true, lesson.id);
+
+      for (const item of lesson.tasks) {
+        const word = item.preview;
+        assert.ok(word.wordEn.trim().length > 0, item.id);
+        assert.match(word.transcription, /^\/.+\/$/);
+        assert.match(word.syllables, /^\[.+\]$/);
+        assert.ok(word.translationRu.trim().length > 0, item.id);
+        assert.ok(word.exampleEn.trim().length > 0, item.id);
+        assert.ok(word.exampleRu.trim().length > 0, item.id);
+        assert.ok(word.relatedWords.length >= 1, item.id);
+        assert.ok(word.level.trim().length > 0, item.id);
+        assert.ok(word.partOfSpeechRu.trim().length > 0, item.id);
+        for (const related of word.relatedWords) {
+          assert.ok(related.wordEn.trim().length > 0, item.id);
+          assert.ok(related.translationRu.trim().length > 0, item.id);
+          assert.ok(related.exampleEn.trim().length > 0, item.id);
+        }
+      }
+    }
   }
 });
 
