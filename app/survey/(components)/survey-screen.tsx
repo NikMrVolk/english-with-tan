@@ -53,11 +53,11 @@ const TOPICS: { id: SurveyTopic; label: string }[] = [
   { id: "film", label: "Кино" },
 ];
 
-const TITLES = [
-  "Какой у тебя уровень?",
-  "Зачем тебе английский?",
-  "Сколько минут в день?",
-  "Какие темы интересны?",
+const PROMPTS = [
+  "С какого уровня тебе удобно начать?",
+  "Зачем тебе английский сейчас?",
+  "Сколько минут в день готов заниматься?",
+  "Какие темы хочешь учить в первую очередь? Можно выбрать несколько.",
 ];
 
 export function SurveyScreen() {
@@ -97,13 +97,13 @@ export function SurveyScreen() {
     <Page look="survey" testId="survey-screen">
       <Row look="survey">
         <Button variant="back" testId="survey-back" onClick={goBack}>
-          ←
+          ‹
         </Button>
         <Progress value={((step + 1) / 4) * 100} />
       </Row>
       <Card look="survey">
-        <Typography variant="surveyLead">Шаг {step + 1} из 4</Typography>
-        <Typography as="h1">{TITLES[step]}</Typography>
+        <Typography variant="surveyLead">{step + 1}</Typography>
+        <Typography as="h1">{PROMPTS[step]}</Typography>
         {step === 0 ? (
           <Stack look="choices">
             {LEVELS.map((item) => (
@@ -150,7 +150,7 @@ export function SurveyScreen() {
           </Stack>
         ) : null}
         {step === 3 ? (
-          <Stack look="topics">
+          <Stack look="choices">
             {TOPICS.map((item) => (
               <Button
                 key={item.id}
