@@ -4,6 +4,7 @@ import nextTs from "eslint-config-next/typescript";
 import {
   colocatePageComponents,
   noComments,
+  noEnglishForceImports,
 } from "./eslint-rules/guardrails.mjs";
 
 const productFiles = [
@@ -23,6 +24,7 @@ const eslintConfig = defineConfig([
         rules: {
           "no-comments": noComments,
           "colocate-page-components": colocatePageComponents,
+          "no-english-force-imports": noEnglishForceImports,
         },
       },
     },
@@ -42,6 +44,7 @@ const eslintConfig = defineConfig([
       ],
       "guardrails/no-comments": "error",
       "guardrails/colocate-page-components": "error",
+      "guardrails/no-english-force-imports": "error",
     },
   },
   {
@@ -51,12 +54,14 @@ const eslintConfig = defineConfig([
         rules: {
           "no-comments": noComments,
           "colocate-page-components": colocatePageComponents,
+          "no-english-force-imports": noEnglishForceImports,
         },
       },
     },
     rules: {
       "guardrails/no-comments": "error",
       "guardrails/colocate-page-components": "error",
+      "guardrails/no-english-force-imports": "error",
     },
   },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),

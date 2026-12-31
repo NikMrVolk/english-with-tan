@@ -68,6 +68,86 @@ export const noComments = {
   },
 };
 
+const BANNED_ENGLISH_FORCE_MODULES = [
+  "app/session",
+  "app/dictionary",
+  "app/progress",
+  "components/app-nav",
+  "components/screen-shell",
+  "components/quota-guard",
+  "lib/app-store",
+  "lib/app-state",
+  "lib/dictionary",
+  "lib/schedule",
+  "lib/session-queue",
+  "lib/check-answer",
+  "lib/storage",
+  "lib/today",
+  "lib/types",
+  "lib/quota",
+  "data/starter-words",
+];
+
+function stripModuleExtension(value) {
+  return value.replace(/\.(tsx?|jsx?|mjs|cjs|json)$/, "");
+}
+
+function isBannedEnglishForceModule(resolved) {
+  const normalized = stripModuleExtension(normalize(resolved));
+  return BANNED_ENGLISH_FORCE_MODULES.some(
+    (modulePath) =>
+      normalized === modulePath ||
+      normalized.endsWith(`/${modulePath}`) ||
+      normalized.includes(`/${modulePath}/`),
+  );
+}
+
+function reportBannedImport(context, node, specifier) {
+  if (typeof specifier !== "string") {
+    return;
+  }
+  const resolved = resolveImport(context.filename, specifier);
+  const candidate = resolved ?? specifier;
+  if (!isBannedEnglishForceModule(candidate) && !isBannedEnglishForceModule(specifier)) {
+    return;
+  }
+  context.report({ node, messageId: "banned" });
+}
+
+export const noEnglishForceImports = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Ban imports of removed English Force modules",
+    },
+    messages: {
+      banned:
+        "Модули English Force удалены. Не импортируй старую сессию, словарь, прогресс и хранилище english-force:v1.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      ImportDeclaration(node) {
+        reportBannedImport(context, node, node.source.value);
+      },
+      ExportNamedDeclaration(node) {
+        if (node.source) {
+          reportBannedImport(context, node, node.source.value);
+        }
+      },
+      ExportAllDeclaration(node) {
+        reportBannedImport(context, node, node.source.value);
+      },
+      ImportExpression(node) {
+        if (node.source.type === "Literal") {
+          reportBannedImport(context, node, node.source.value);
+        }
+      },
+    };
+  },
+};
+
 export const colocatePageComponents = {
   meta: {
     type: "problem",
