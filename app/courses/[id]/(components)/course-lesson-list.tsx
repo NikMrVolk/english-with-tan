@@ -1,7 +1,10 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { AppLink, Card, Stack, Typography } from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Card } from "@/components/ui/card";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import { lessonsForCourse } from "@/lib/learn-e-lessons";
 import {
   getLessonsReadyServerSnapshot,

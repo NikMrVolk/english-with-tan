@@ -4,17 +4,15 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
-import {
-  AppLink,
-  Button,
-  Card,
-  Input,
-  Label,
-  List,
-  Stack,
-  Textarea,
-  Typography,
-} from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { List } from "@/components/ui/list";
+import { Stack } from "@/components/ui/stack";
+import { Textarea } from "@/components/ui/textarea";
+import { Typography } from "@/components/ui/typography";
 import { validateCardDraft, validateDeckDraft } from "@/lib/learn-e-cards";
 import { createOwnDeck, useLearnECards } from "@/lib/learn-e-cards-storage";
 import type { LearnECardDraft } from "@/lib/learn-e-cards-types";

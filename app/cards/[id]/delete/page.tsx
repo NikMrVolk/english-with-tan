@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { Loading, Scope } from "@/components/ui";
+import { Loading } from "@/components/ui/loading";
+import { Scope } from "@/components/ui/scope";
 import { DeleteDeckScreen } from "./(components)/delete-deck-screen";
 
 export default function DeleteDeckPage({

@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Dots, Page, Row, Stack, Typography } from "@/components/ui";
+import { Button } from "@/components/ui/button";
+import { Dots } from "@/components/ui/dots";
+import { Page } from "@/components/ui/page";
+import { Row } from "@/components/ui/row";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import { useLearnEStore } from "@/lib/learn-e-store";
 
 const SLIDES = [

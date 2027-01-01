@@ -5,6 +5,7 @@ import {
   colocatePageComponents,
   noComments,
   noEnglishForceImports,
+  noBarrelReexport,
   noNestedTernary,
   noNextLink,
   noRawClassName,
@@ -33,6 +34,7 @@ const guardrailsPlugin = {
       "simple-event-handlers": simpleEventHandlers,
       "no-raw-typography": noRawTypography,
       "no-nested-ternary": noNestedTernary,
+      "no-barrel-reexport": noBarrelReexport,
     },
   },
 };
@@ -44,6 +46,7 @@ const eslintConfig = defineConfig([
     plugins: guardrailsPlugin,
     rules: {
       "guardrails/no-nested-ternary": "error",
+      "guardrails/no-barrel-reexport": "error",
     },
   },
   {

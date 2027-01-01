@@ -2,15 +2,10 @@
 
 import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
-import {
-  AppLink,
-  Loading,
-  Main,
-  Nav,
-  Shell,
-  Sidebar,
-  Typography,
-} from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Loading } from "@/components/ui/loading";
+import { Main, Nav, Shell, Sidebar } from "@/components/ui/shell";
+import { Typography } from "@/components/ui/typography";
 
 const LINKS = [
   { href: "/home", label: "Главная", icon: "home" },

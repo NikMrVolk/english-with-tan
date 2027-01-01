@@ -1,4 +1,4 @@
-import { Typography } from "@/components/ui";
+import { Typography } from "@/components/ui/typography";
 
 export function LearnESaveBanner({
   visible,

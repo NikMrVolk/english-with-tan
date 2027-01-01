@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Card, Typography } from "@/components/ui";
+import { Card } from "@/components/ui/card";
+import { Typography } from "@/components/ui/typography";
 
 export function EmptyState({
   title,

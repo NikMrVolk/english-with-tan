@@ -2,7 +2,7 @@
 
 import { Suspense, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Loading } from "@/components/ui";
+import { Loading } from "@/components/ui/loading";
 import { requiredPath } from "@/lib/learn-e-gate";
 import { useLearnEStore } from "@/lib/learn-e-store";
 import { useReplacePath } from "@/lib/use-replace-path";

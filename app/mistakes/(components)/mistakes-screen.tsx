@@ -4,15 +4,13 @@ import { useState, useSyncExternalStore } from "react";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
-import {
-  Button,
-  Card,
-  Input,
-  Label,
-  Loading,
-  Stack,
-  Typography,
-} from "@/components/ui";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Loading } from "@/components/ui/loading";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import {
   getLessonsReadyServerSnapshot,
   getLessonsReadySnapshot,

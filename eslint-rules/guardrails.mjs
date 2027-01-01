@@ -358,6 +358,103 @@ export const noNestedTernary = {
   },
 };
 
+function isIndexFile(filename) {
+  return /\/index\.(tsx?|jsx?)$/.test(normalize(filename));
+}
+
+function parentDirectoryName(filename) {
+  const parts = normalize(filename).split("/");
+  return parts[parts.length - 2] ?? "";
+}
+
+function sameFolderExportName(specifier) {
+  if (typeof specifier !== "string") {
+    return null;
+  }
+  if (!specifier.startsWith("./") || specifier.startsWith("../")) {
+    return null;
+  }
+  const rest = specifier.slice(2);
+  if (rest.includes("/")) {
+    return null;
+  }
+  return stripModuleExtension(rest);
+}
+
+function isAllowedComponentFolderIndex(filename, specifier) {
+  if (!isIndexFile(filename)) {
+    return false;
+  }
+  const exportName = sameFolderExportName(specifier);
+  if (!exportName) {
+    return false;
+  }
+  return parentDirectoryName(filename) === exportName;
+}
+
+function isSharedUiBarrelSpecifier(fromFile, specifier) {
+  if (typeof specifier !== "string") {
+    return false;
+  }
+  const stripped = stripModuleExtension(specifier);
+  if (
+    stripped === "@/components/ui" ||
+    stripped === "@/components/ui/index"
+  ) {
+    return true;
+  }
+  const resolved = resolveImport(fromFile, specifier);
+  if (!resolved) {
+    return false;
+  }
+  const normalized = stripModuleExtension(normalize(resolved));
+  return (
+    normalized.endsWith("/components/ui") ||
+    normalized.endsWith("/components/ui/index")
+  );
+}
+
+export const noBarrelReexport = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Ban barrel files that re-export other components",
+    },
+    messages: {
+      barrel:
+        "Barrel-реэкспорт чужих компонентов запрещён. Импортируй компонент из его собственного модуля.",
+      barrelImport:
+        "Не импортируй из общего barrel. Импортируй компонент из его собственного модуля.",
+    },
+    schema: [],
+  },
+  create(context) {
+    function reportReexport(node, specifier) {
+      if (isAllowedComponentFolderIndex(context.filename, specifier)) {
+        return;
+      }
+      context.report({ node, messageId: "barrel" });
+    }
+
+    return {
+      ExportNamedDeclaration(node) {
+        if (!node.source) {
+          return;
+        }
+        reportReexport(node, node.source.value);
+      },
+      ExportAllDeclaration(node) {
+        reportReexport(node, node.source.value);
+      },
+      ImportDeclaration(node) {
+        if (isSharedUiBarrelSpecifier(context.filename, node.source.value)) {
+          context.report({ node, messageId: "barrelImport" });
+        }
+      },
+    };
+  },
+};
+
 export const colocatePageComponents = {
   meta: {
     type: "problem",
