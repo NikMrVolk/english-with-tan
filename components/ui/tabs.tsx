@@ -1,4 +1,6 @@
 import { markupTestId } from "./markup-test-id";
+import { cx } from "./cx";
+import styles from "./tabs.module.css";
 
 export function Tabs({
   items,
@@ -12,14 +14,14 @@ export function Tabs({
   onSelect?: (id: string) => void;
 }) {
   return (
-    <div className="tabs" role="tablist" {...markupTestId(testId)}>
+    <div className={styles.tabs} role="tablist" {...markupTestId(testId)}>
       {items.map((item) => (
         <button
           key={item.id}
           type="button"
           role="tab"
           aria-selected={item.id === active}
-          className={item.id === active ? "tab is-active" : "tab"}
+          className={cx(styles.tab, item.id === active && styles.active)}
           onClick={onSelect ? () => onSelect(item.id) : undefined}
         >
           {item.label}

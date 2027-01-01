@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx";
+import styles from "./label.module.css";
 
 export function Label({
   look = "default",
@@ -9,6 +10,8 @@ export function Label({
   children: ReactNode;
 }) {
   return (
-    <label className={cx(look === "search" && "search-field")}>{children}</label>
+    <label className={cx(look === "search" && styles.search)} data-look={look}>
+      {children}
+    </label>
   );
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "./markup-test-id";
+import styles from "./loading.module.css";
 
 export function Loading({
   children = "Загружаем Learn E.",
@@ -7,7 +8,7 @@ export function Loading({
   children?: ReactNode;
 }) {
   return (
-    <div className="learn-loading" {...markupTestId("learn-loading")}>
+    <div className={styles.loading} {...markupTestId("learn-loading")}>
       {children}
     </div>
   );

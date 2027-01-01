@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
+import styles from "./row.module.css";
 
 const LOOK_CLASS = {
-  onboarding: "onboarding-actions",
-  toolbar: "cards-toolbar",
-  cards: "cards-row",
-  survey: "survey-top",
-  lesson: "lesson-top",
+  onboarding: styles.onboarding,
+  toolbar: styles.toolbar,
+  cards: styles.cards,
+  survey: styles.survey,
+  lesson: styles.lesson,
 } as const;
 
 export function Row({
@@ -15,5 +16,9 @@ export function Row({
   look: keyof typeof LOOK_CLASS;
   children: ReactNode;
 }) {
-  return <div className={LOOK_CLASS[look]}>{children}</div>;
+  return (
+    <div className={LOOK_CLASS[look]} data-look={look}>
+      {children}
+    </div>
+  );
 }

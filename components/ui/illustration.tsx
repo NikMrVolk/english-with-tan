@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "./markup-test-id";
+import styles from "./illustration.module.css";
 
 export function Illustration({
   label,
@@ -12,7 +13,7 @@ export function Illustration({
 }) {
   return (
     <svg
-      className="lesson-art"
+      className={styles.art}
       viewBox="0 0 320 180"
       role="img"
       aria-label={label}

@@ -1,25 +1,26 @@
 import type { FormEventHandler, ReactNode } from "react";
 import { cx } from "./cx";
 import { markupTestId } from "./markup-test-id";
+import styles from "./card.module.css";
 
 const LOOK_CLASS = {
-  auth: "auth-card",
-  survey: "survey-card",
-  home: "home-card",
-  course: "course-card",
-  stub: "stub-card",
-  flash: "flash-card",
-  panel: "cards-panel",
-  result: "result-card",
-  confirm: "confirm-card",
-  lesson: "lesson-card",
-  complete: "lesson-complete-card",
-  count: "lesson-count",
-  empty: "empty-state",
-  feedback: "lesson-feedback",
-  form: "cards-form",
-  hero: "auth-hero",
-  lessonItem: "course-lesson-card",
+  auth: styles.auth,
+  survey: styles.survey,
+  home: styles.home,
+  course: styles.course,
+  stub: styles.stub,
+  flash: styles.flash,
+  panel: styles.panel,
+  result: styles.result,
+  confirm: styles.confirm,
+  lesson: styles.lesson,
+  complete: styles.complete,
+  count: styles.count,
+  empty: styles.empty,
+  feedback: styles.feedback,
+  form: styles.form,
+  hero: styles.hero,
+  lessonItem: styles.lessonItem,
 } as const;
 
 export function Card({
@@ -39,20 +40,25 @@ export function Card({
 }) {
   const className = cx(
     LOOK_CLASS[look],
-    tone === "correct" && "is-correct",
-    tone === "wrong" && "is-wrong",
+    tone === "correct" && styles.correct,
+    tone === "wrong" && styles.wrong,
   );
 
   if (Tag === "form") {
     return (
-      <form className={className} {...markupTestId(testId)} onSubmit={onSubmit}>
+      <form
+        className={className}
+        data-look={look}
+        {...markupTestId(testId)}
+        onSubmit={onSubmit}
+      >
         {children}
       </form>
     );
   }
 
   return (
-    <Tag className={className} {...markupTestId(testId)}>
+    <Tag className={className} data-look={look} {...markupTestId(testId)}>
       {children}
     </Tag>
   );

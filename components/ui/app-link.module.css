@@ -1,0 +1,108 @@
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+}
+
+.secondary {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.text {
+  align-self: flex-end;
+  border: 0;
+  background: none;
+  color: var(--green-dark);
+  cursor: pointer;
+  padding: 0;
+}
+
+.course {
+  background: var(--card);
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.course h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.course p {
+  margin: 0 0 8px;
+}
+
+.courseMeta,
+.course p:last-child {
+  margin: 0;
+  color: var(--muted);
+}
+
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--card);
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+}
+
+.deck h2,
+.deck h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.deck p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bottom,
+.nav {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.bottom {
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.nav {
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.bottom.active,
+.nav.active {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.nav.active {
+  background: var(--green-soft);
+}

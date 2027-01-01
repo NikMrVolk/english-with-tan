@@ -1,4 +1,5 @@
 import { markupTestId } from "./markup-test-id";
+import styles from "./skill-radar.module.css";
 
 type SkillAxis = {
   id: string;
@@ -55,9 +56,9 @@ export function SkillRadar({
   const rings = [0.25, 0.5, 0.75, 1];
 
   return (
-    <div className="skill-radar" {...markupTestId(testId)}>
+    <div className={styles.radar} {...markupTestId(testId)}>
       <svg
-        className="skill-radar-chart"
+        className={styles.chart}
         viewBox={`0 0 ${size} ${size}`}
         role="img"
         aria-label="Радар навыков"
@@ -65,7 +66,7 @@ export function SkillRadar({
         {rings.map((ring) => (
           <polygon
             key={ring}
-            className="skill-radar-ring"
+            className={styles.ring}
             points={polygonPoints(axes, radius, cx, cy, () => ring)}
           />
         ))}
@@ -74,7 +75,7 @@ export function SkillRadar({
           return (
             <line
               key={axis.id}
-              className="skill-radar-axis"
+              className={styles.axis}
               x1={cx}
               y1={cy}
               x2={edge.x}
@@ -83,7 +84,7 @@ export function SkillRadar({
           );
         })}
         <polygon
-          className="skill-radar-value"
+          className={styles.value}
           points={polygonPoints(axes, radius, cx, cy, (axis) =>
             Math.max(0, Math.min(100, axis.value)) / 100,
           )}
@@ -93,7 +94,7 @@ export function SkillRadar({
           return (
             <text
               key={`${axis.id}-label`}
-              className="skill-radar-label"
+              className={styles.label}
               x={label.x}
               y={label.y}
               textAnchor="middle"

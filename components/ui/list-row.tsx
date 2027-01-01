@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { markupTestId } from "./markup-test-id";
+import styles from "./list-row.module.css";
 
 export function ListRow({
   href,
@@ -16,14 +17,14 @@ export function ListRow({
   children: ReactNode;
 }) {
   return (
-    <Link href={href} className="list-row" {...markupTestId(testId)}>
+    <Link href={href} className={styles.row} {...markupTestId(testId)}>
       {mark ? (
-        <span className="list-row-mark" aria-hidden="true">
+        <span className={styles.mark} aria-hidden="true">
           {mark}
         </span>
       ) : null}
-      <div className="list-row-body">{children}</div>
-      {trail ? <span className="list-row-trail">{trail}</span> : null}
+      <div className={styles.body}>{children}</div>
+      {trail ? <span className={styles.trail}>{trail}</span> : null}
     </Link>
   );
 }

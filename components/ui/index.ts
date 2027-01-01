@@ -14,6 +14,7 @@ export { Page } from "./page";
 export { Progress } from "./progress";
 export { ResultBanner } from "./result-banner";
 export { Row } from "./row";
+export { Scope } from "./scope";
 export { Main, Nav, Shell, Sidebar } from "./shell";
 export { SkillRadar } from "./skill-radar";
 export { Stack } from "./stack";

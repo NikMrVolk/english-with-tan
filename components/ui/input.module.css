@@ -1,0 +1,8 @@
+.lesson {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 14px;
+  font-size: 16px;
+  background: #fbfcfb;
+}

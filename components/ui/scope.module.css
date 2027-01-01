@@ -1,0 +1,33 @@
+.cards {
+  display: contents;
+}
+
+.cards [data-variant="banner"] {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fdecec;
+  color: #9b2c2c;
+}
+
+.cards [data-look="section"] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cards [data-look="section"] h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+
+.cards [data-look="grid"] {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  .cards [data-look="grid"] {
+    grid-template-columns: 1fr 1fr;
+  }
+}
