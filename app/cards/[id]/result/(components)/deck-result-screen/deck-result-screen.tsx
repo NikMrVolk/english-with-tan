@@ -8,8 +8,11 @@ import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
 import { AppLink } from "@/components/ui/app-link";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Stack } from "@/components/ui/stack";
+import { DeckResultActions } from "@/components/ui/deck-result-actions";
+import { DeckResultArt } from "@/components/ui/deck-result-art";
+import { DeckResultCard } from "@/components/ui/deck-result-card";
+import { DeckResultCopy } from "@/components/ui/deck-result-copy";
+import { DeckResultLayout } from "@/components/ui/deck-result-layout";
 import { Typography } from "@/components/ui/typography";
 import {
   deckProgress,
@@ -37,11 +40,11 @@ export function DeckResultScreen({
   if (!ready) {
     return (
       <AppShell>
-        <Stack testId="deck-result-screen">
+        <DeckResultLayout testId="deck-result-screen">
           <Typography variant="note">
             <FormattedMessage id="cards.loadingResult" />
           </Typography>
-        </Stack>
+        </DeckResultLayout>
       </AppShell>
     );
   }
@@ -49,7 +52,7 @@ export function DeckResultScreen({
   if (!deck) {
     return (
       <AppShell>
-        <Stack testId="deck-missing-screen">
+        <DeckResultLayout testId="deck-missing-screen">
           <EmptyState
             title={intl.formatMessage({ id: "cards.missingTitle" })}
             text={intl.formatMessage({ id: "cards.missingText" })}
@@ -59,7 +62,7 @@ export function DeckResultScreen({
               </AppLink>
             }
           />
-        </Stack>
+        </DeckResultLayout>
       </AppShell>
     );
   }
@@ -67,6 +70,8 @@ export function DeckResultScreen({
   const currentDeck = deck;
   const progress = deckProgress(state, currentDeck.id);
   const learned = learnedCount(currentDeck, progress);
+  const remaining = currentDeck.cards.length - learned;
+  const currentNumber = Math.min(progress.index + 1, currentDeck.cards.length);
 
   function openDeck() {
     router.push(`/cards/${currentDeck.id}`);
@@ -92,37 +97,64 @@ export function DeckResultScreen({
 
   return (
     <AppShell>
-      <Stack testId="deck-result-screen">
-        <AppLink
-          href={`/cards/${deck.id}`}
-          variant="text"
-          testId="result-back"
-        >
-          <FormattedMessage id="cards.backDeck" />
-        </AppLink>
-        <Typography as="h1" variant="title">
-          <FormattedMessage id="cards.result" />
-        </Typography>
+      <DeckResultLayout
+        testId="deck-result-screen"
+        back={
+          <AppLink
+            href={`/cards/${deck.id}`}
+            variant="plain"
+            testId="result-back"
+          >
+            <span aria-hidden="true">←</span>
+            <span>
+              <FormattedMessage id="cards.backDeck" />
+            </span>
+          </AppLink>
+        }
+      >
         <LearnECardsSaveBanner visible={saveFailed} />
-        <Card look="result" as="section">
-          <Typography as="h2">{deck.title}</Typography>
+        <DeckResultArt
+          label={intl.formatMessage({ id: "cards.resultArt" })}
+          testId="result-art"
+        />
+        <DeckResultCopy
+          kicker={<FormattedMessage id="cards.result" />}
+          title={deck.title}
+        />
+        <DeckResultCard>
           <Typography testId="result-learned">
             <FormattedMessage
               id="cards.learnedCount"
               values={{ learned, total: deck.cards.length }}
             />
           </Typography>
-        </Card>
-        <Stack look="actions">
-          <Button variant="primary" testId="result-repeat" onClick={repeatDeck}>
-            <FormattedMessage id="cards.repeat" />
-          </Button>
+          <Typography variant="note">
+            <FormattedMessage
+              id="cards.remaining"
+              values={{ remaining }}
+            />
+          </Typography>
+          <Typography variant="note">
+            <FormattedMessage
+              id="cards.currentCard"
+              values={{ current: currentNumber, total: deck.cards.length }}
+            />
+          </Typography>
+        </DeckResultCard>
+        <DeckResultActions>
           <Button
-            variant="secondary"
+            variant="primary"
             testId="result-continue"
             onClick={continueDeck}
           >
             <FormattedMessage id="common.continue" />
+          </Button>
+          <Button
+            variant="secondary"
+            testId="result-repeat"
+            onClick={repeatDeck}
+          >
+            <FormattedMessage id="cards.repeat" />
           </Button>
           <Button
             variant="secondary"
@@ -131,8 +163,8 @@ export function DeckResultScreen({
           >
             <FormattedMessage id="cards.restart" />
           </Button>
-        </Stack>
-      </Stack>
+        </DeckResultActions>
+      </DeckResultLayout>
     </AppShell>
   );
 }
