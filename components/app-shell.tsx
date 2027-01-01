@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { FormattedMessage } from "react-intl";
 import { AppLink } from "@/components/ui/app-link";
 import { Loading } from "@/components/ui/loading";
 import { Main } from "@/components/ui/main";
@@ -11,11 +12,11 @@ import { Sidebar } from "@/components/ui/sidebar";
 import { Typography } from "@/components/ui/typography";
 
 const LINKS = [
-  { href: "/home", label: "Главная", icon: "home" },
-  { href: "/courses", label: "Курсы", icon: "courses" },
-  { href: "/cards", label: "Карточки", icon: "cards" },
-  { href: "/mistakes", label: "Ошибки", icon: "mistakes" },
-  { href: "/profile", label: "Профиль", icon: "profile" },
+  { href: "/home", labelId: "nav.home", icon: "home" },
+  { href: "/courses", labelId: "nav.courses", icon: "courses" },
+  { href: "/cards", labelId: "nav.cards", icon: "cards" },
+  { href: "/mistakes", labelId: "nav.mistakes", icon: "mistakes" },
+  { href: "/profile", labelId: "nav.profile", icon: "profile" },
 ] as const;
 
 function hidesBottomNav(pathname: string) {
@@ -110,7 +111,7 @@ function AppShellInner({ children }: { children: ReactNode }) {
                 testId={`nav-${link.href.slice(1)}`}
               >
                 <NavIcon name={link.icon} />
-                {link.label}
+                <FormattedMessage id={link.labelId} />
               </AppLink>
             );
           })}
@@ -132,7 +133,9 @@ function AppShellInner({ children }: { children: ReactNode }) {
                 testId={`nav-mobile-${link.href.slice(1)}`}
               >
                 <NavIcon name={link.icon} />
-                <span>{link.label}</span>
+                <span>
+                  <FormattedMessage id={link.labelId} />
+                </span>
               </AppLink>
             );
           })}

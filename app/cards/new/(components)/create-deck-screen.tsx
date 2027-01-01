@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
 import { AppLink } from "@/components/ui/app-link";
@@ -18,6 +19,7 @@ import { createOwnDeck, useLearnECards } from "@/lib/learn-e-cards-storage";
 import type { LearnECardDraft } from "@/lib/learn-e-cards-types";
 
 export function CreateDeckScreen() {
+  const intl = useIntl();
   const router = useRouter();
   const { saveFailed } = useLearnECards();
   const [title, setTitle] = useState("");
@@ -49,7 +51,7 @@ export function CreateDeckScreen() {
     }
     const deckId = createOwnDeck(draft);
     if (!deckId) {
-      setError("Набор не сохранён. Браузер не дал записать данные.");
+      setError("cards.saveFailed");
       return;
     }
     router.push(`/cards/${deckId}`);
@@ -64,19 +66,18 @@ export function CreateDeckScreen() {
     <AppShell>
       <Stack testId="create-deck-screen">
         <AppLink href="/cards" variant="text" testId="create-deck-back">
-          К наборам
+          <FormattedMessage id="cards.back" />
         </AppLink>
         <Typography as="h1" variant="title">
-          Новый набор
+          <FormattedMessage id="cards.newTitle" />
         </Typography>
         <Typography variant="lead">
-          Название и описание можно писать по-русски. Термин — на английском,
-          определение — перевод на русский.
+          <FormattedMessage id="cards.newLead" />
         </Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
         <Card look="form" as="form" onSubmit={handleSubmit}>
           <Label>
-            Название
+            <FormattedMessage id="cards.fieldTitle" />
             <Input
               testId="deck-title"
               value={title}
@@ -84,7 +85,7 @@ export function CreateDeckScreen() {
             />
           </Label>
           <Label>
-            Описание
+            <FormattedMessage id="cards.fieldDescription" />
             <Textarea
               testId="deck-description"
               value={description}
@@ -92,7 +93,7 @@ export function CreateDeckScreen() {
             />
           </Label>
           <Label>
-            Термин
+            <FormattedMessage id="cards.fieldTerm" />
             <Input
               testId="card-term-input"
               value={term}
@@ -100,7 +101,7 @@ export function CreateDeckScreen() {
             />
           </Label>
           <Label>
-            Определение
+            <FormattedMessage id="cards.fieldDefinition" />
             <Input
               testId="card-definition-input"
               value={definition}
@@ -108,7 +109,7 @@ export function CreateDeckScreen() {
             />
           </Label>
           <Button variant="secondary" testId="add-card" onClick={addCard}>
-            Добавить карточку
+            <FormattedMessage id="cards.addCard" />
           </Button>
           {cards.length > 0 ? (
             <List testId="draft-card-list">
@@ -120,15 +121,17 @@ export function CreateDeckScreen() {
               ))}
             </List>
           ) : (
-            <Typography variant="note">Карточек пока нет.</Typography>
+            <Typography variant="note">
+              <FormattedMessage id="cards.noCards" />
+            </Typography>
           )}
           {error ? (
             <Typography variant="error" testId="create-deck-error">
-              {error}
+              {intl.formatMessage({ id: error })}
             </Typography>
           ) : null}
           <Button type="submit" variant="primary" testId="save-deck">
-            Сохранить
+            <FormattedMessage id="cards.save" />
           </Button>
         </Card>
       </Stack>

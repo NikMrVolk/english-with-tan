@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { FormattedMessage } from "react-intl";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Page } from "@/components/ui/page";
@@ -17,46 +18,35 @@ import type {
   SurveyTopic,
 } from "@/lib/learn-e-types";
 
-const LEVELS: { id: SurveyLevel; label: string }[] = [
-  { id: "starter", label: "Только начинаю" },
-  { id: "basic", label: "Знаю простые фразы" },
-  { id: "middle", label: "Могу поддержать разговор" },
-  { id: "upper", label: "Читаю и пишу уверенно" },
-  { id: "fluent", label: "Свободно пользуюсь языком" },
+const LEVELS: SurveyLevel[] = [
+  "starter",
+  "basic",
+  "middle",
+  "upper",
+  "fluent",
 ];
 
-const GOALS: { id: SurveyGoal; label: string }[] = [
-  { id: "talk", label: "Общение" },
-  { id: "work", label: "Работа" },
-  { id: "study", label: "Учёба" },
-  { id: "travel", label: "Поездки" },
-  { id: "other", label: "Другое" },
-];
+const GOALS: SurveyGoal[] = ["talk", "work", "study", "travel", "other"];
 
-const MINUTES: { id: SurveyMinutes; label: string }[] = [
-  { id: 5, label: "5 минут в день" },
-  { id: 15, label: "15 минут в день" },
-  { id: 30, label: "30 минут в день" },
-  { id: 60, label: "60 минут в день" },
-];
+const MINUTES: SurveyMinutes[] = [5, 15, 30, 60];
 
-const TOPICS: { id: SurveyTopic; label: string }[] = [
-  { id: "travel", label: "Поездки" },
-  { id: "work", label: "Работа" },
-  { id: "study", label: "Учёба" },
-  { id: "health", label: "Здоровье" },
-  { id: "tech", label: "Технологии" },
-  { id: "sport", label: "Спорт" },
-  { id: "music", label: "Музыка" },
-  { id: "film", label: "Кино" },
+const TOPICS: SurveyTopic[] = [
+  "travel",
+  "work",
+  "study",
+  "health",
+  "tech",
+  "sport",
+  "music",
+  "film",
 ];
 
 const PROMPTS = [
-  "С какого уровня тебе удобно начать?",
-  "Зачем тебе английский сейчас?",
-  "Сколько минут в день готов заниматься?",
-  "Какие темы хочешь учить в первую очередь? Можно выбрать несколько.",
-];
+  "survey.prompt.level",
+  "survey.prompt.goal",
+  "survey.prompt.minutes",
+  "survey.prompt.topics",
+] as const;
 
 export function SurveyScreen() {
   const router = useRouter();
@@ -101,63 +91,65 @@ export function SurveyScreen() {
       </Row>
       <Card look="survey">
         <Typography variant="surveyLead">{step + 1}</Typography>
-        <Typography as="h1">{PROMPTS[step]}</Typography>
+        <Typography as="h1">
+          <FormattedMessage id={PROMPTS[step]} />
+        </Typography>
         {step === 0 ? (
           <Stack look="choices">
-            {LEVELS.map((item) => (
+            {LEVELS.map((id) => (
               <Button
-                key={item.id}
+                key={id}
                 variant="chip"
-                selected={state.survey.level === item.id}
-                testId={`survey-level-${item.id}`}
-                onClick={() => setLevel(item.id)}
+                selected={state.survey.level === id}
+                testId={`survey-level-${id}`}
+                onClick={() => setLevel(id)}
               >
-                {item.label}
+                <FormattedMessage id={`survey.level.${id}`} />
               </Button>
             ))}
           </Stack>
         ) : null}
         {step === 1 ? (
           <Stack look="choices">
-            {GOALS.map((item) => (
+            {GOALS.map((id) => (
               <Button
-                key={item.id}
+                key={id}
                 variant="chip"
-                selected={state.survey.goal === item.id}
-                testId={`survey-goal-${item.id}`}
-                onClick={() => setGoal(item.id)}
+                selected={state.survey.goal === id}
+                testId={`survey-goal-${id}`}
+                onClick={() => setGoal(id)}
               >
-                {item.label}
+                <FormattedMessage id={`survey.goal.${id}`} />
               </Button>
             ))}
           </Stack>
         ) : null}
         {step === 2 ? (
           <Stack look="choices">
-            {MINUTES.map((item) => (
+            {MINUTES.map((id) => (
               <Button
-                key={item.id}
+                key={id}
                 variant="chip"
-                selected={state.survey.minutes === item.id}
-                testId={`survey-minutes-${item.id}`}
-                onClick={() => setMinutes(item.id)}
+                selected={state.survey.minutes === id}
+                testId={`survey-minutes-${id}`}
+                onClick={() => setMinutes(id)}
               >
-                {item.label}
+                <FormattedMessage id="survey.minutes" values={{ count: id }} />
               </Button>
             ))}
           </Stack>
         ) : null}
         {step === 3 ? (
           <Stack look="choices">
-            {TOPICS.map((item) => (
+            {TOPICS.map((id) => (
               <Button
-                key={item.id}
+                key={id}
                 variant="chip"
-                selected={state.survey.topics.includes(item.id)}
-                testId={`survey-topic-${item.id}`}
-                onClick={() => toggleTopic(item.id)}
+                selected={state.survey.topics.includes(id)}
+                testId={`survey-topic-${id}`}
+                onClick={() => toggleTopic(id)}
               >
-                {item.label}
+                <FormattedMessage id={`survey.topic.${id}`} />
               </Button>
             ))}
           </Stack>
@@ -168,7 +160,7 @@ export function SurveyScreen() {
           disabled={!canContinue}
           onClick={goNext}
         >
-          {step === 3 ? "Готово" : "Продолжить"}
+          <FormattedMessage id={step === 3 ? "survey.done" : "common.continue"} />
         </Button>
       </Card>
     </Page>

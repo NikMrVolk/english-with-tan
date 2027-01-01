@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { FormattedMessage } from "react-intl";
 import { Button } from "@/components/ui/button";
 import { Dots } from "@/components/ui/dots";
 import { Page } from "@/components/ui/page";
@@ -12,24 +13,24 @@ import { useLearnEStore } from "@/lib/learn-e-store";
 
 const SLIDES = [
   {
-    titleLead: "Учёба",
-    titleAccent: "в своём ритме",
-    text: "Короткий урок встаёт между делами. Дневной нормы нет: можно остановиться и вернуться позже.",
+    leadId: "onboarding.slide1.lead",
+    accentId: "onboarding.slide1.accent",
+    textId: "onboarding.slide1.text",
   },
   {
-    titleLead: "Занятие",
-    titleAccent: "где удобно",
-    text: "Телефон или компьютер — прогресс остаётся в этом браузере, и можно продолжить с того же места.",
+    leadId: "onboarding.slide2.lead",
+    accentId: "onboarding.slide2.accent",
+    textId: "onboarding.slide2.text",
   },
   {
-    titleLead: "Темы",
-    titleAccent: "под свои дни",
-    text: "Работа, дорога, кино и разговор: выбираешь то, что пригодится именно тебе.",
+    leadId: "onboarding.slide3.lead",
+    accentId: "onboarding.slide3.accent",
+    textId: "onboarding.slide3.text",
   },
   {
-    titleLead: "Сначала",
-    titleAccent: "короткий опрос",
-    text: "Четыре ответа собирают стартовый набор. После входа разделы откроются свободно.",
+    leadId: "onboarding.slide4.lead",
+    accentId: "onboarding.slide4.accent",
+    textId: "onboarding.slide4.text",
   },
 ] as const;
 
@@ -163,10 +164,16 @@ export function OnboardingScreen() {
       </Stack>
       <Stack look="copy">
         <Typography as="h1">
-          <span>{slide.titleLead}</span>
-          <span>{slide.titleAccent}</span>
+          <span>
+            <FormattedMessage id={slide.leadId} />
+          </span>
+          <span>
+            <FormattedMessage id={slide.accentId} />
+          </span>
         </Typography>
-        <Typography>{slide.text}</Typography>
+        <Typography>
+          <FormattedMessage id={slide.textId} />
+        </Typography>
       </Stack>
       <Row look="onboarding">
         {step > 0 ? (
@@ -175,11 +182,11 @@ export function OnboardingScreen() {
             testId="onboarding-back"
             onClick={() => setStep((current) => current - 1)}
           >
-            Назад
+            <FormattedMessage id="common.back" />
           </Button>
         ) : null}
         <Button variant="primary" testId="onboarding-next" onClick={goNext}>
-          {last ? "Войти" : "Дальше"}
+          <FormattedMessage id={last ? "onboarding.signIn" : "common.next"} />
         </Button>
       </Row>
     </Page>

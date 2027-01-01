@@ -2,6 +2,7 @@
 
 import { use } from "react";
 import { useRouter } from "next/navigation";
+import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
@@ -27,6 +28,7 @@ export function DeckResultScreen({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const intl = useIntl();
   const { id: deckId } = use(params);
   const router = useRouter();
   const { ready, state, saveFailed } = useLearnECards();
@@ -36,7 +38,9 @@ export function DeckResultScreen({
     return (
       <AppShell>
         <Stack testId="deck-result-screen">
-          <Typography variant="note">Загружаем итог.</Typography>
+          <Typography variant="note">
+            <FormattedMessage id="cards.loadingResult" />
+          </Typography>
         </Stack>
       </AppShell>
     );
@@ -47,11 +51,11 @@ export function DeckResultScreen({
       <AppShell>
         <Stack testId="deck-missing-screen">
           <EmptyState
-            title="Набор не найден"
-            text="Этой колоды нет в этом браузере. Вернись к списку наборов."
+            title={intl.formatMessage({ id: "cards.missingTitle" })}
+            text={intl.formatMessage({ id: "cards.missingText" })}
             action={
               <AppLink href="/cards" variant="primary">
-                К наборам
+                <FormattedMessage id="cards.back" />
               </AppLink>
             }
           />
@@ -94,35 +98,38 @@ export function DeckResultScreen({
           variant="text"
           testId="result-back"
         >
-          К набору
+          <FormattedMessage id="cards.backDeck" />
         </AppLink>
         <Typography as="h1" variant="title">
-          Итог набора
+          <FormattedMessage id="cards.result" />
         </Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
         <Card look="result" as="section">
           <Typography as="h2">{deck.title}</Typography>
           <Typography testId="result-learned">
-            Выучено {learned} из {deck.cards.length}
+            <FormattedMessage
+              id="cards.learnedCount"
+              values={{ learned, total: deck.cards.length }}
+            />
           </Typography>
         </Card>
         <Stack look="actions">
           <Button variant="primary" testId="result-repeat" onClick={repeatDeck}>
-            Повторить
+            <FormattedMessage id="cards.repeat" />
           </Button>
           <Button
             variant="secondary"
             testId="result-continue"
             onClick={continueDeck}
           >
-            Продолжить
+            <FormattedMessage id="common.continue" />
           </Button>
           <Button
             variant="secondary"
             testId="result-restart"
             onClick={restartDeck}
           >
-            Начать сначала
+            <FormattedMessage id="cards.restart" />
           </Button>
         </Stack>
       </Stack>

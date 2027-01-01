@@ -96,7 +96,7 @@ test("quiz choices include the correct translation", () => {
 test("draft validation rejects empty title and cards", () => {
   assert.equal(
     validateDeckDraft({ title: " ", description: "", cards: [] }),
-    "Укажи название набора.",
+    "cards.error.title",
   );
   assert.equal(
     validateDeckDraft({
@@ -104,7 +104,7 @@ test("draft validation rejects empty title and cards", () => {
       description: "",
       cards: [],
     }),
-    "Добавь хотя бы одну карточку.",
+    "cards.error.empty",
   );
   assert.equal(
     validateDeckDraft({

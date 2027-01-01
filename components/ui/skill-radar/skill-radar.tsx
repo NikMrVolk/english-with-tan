@@ -1,3 +1,6 @@
+"use client";
+
+import { useIntl } from "react-intl";
 import { markupTestId } from "../markup-test-id";
 import styles from "./skill-radar.module.css";
 
@@ -49,6 +52,7 @@ export function SkillRadar({
   axes: SkillAxis[];
   testId?: string;
 }) {
+  const intl = useIntl();
   const size = 280;
   const cx = 140;
   const cy = 140;
@@ -61,7 +65,7 @@ export function SkillRadar({
         className={styles.chart}
         viewBox={`0 0 ${size} ${size}`}
         role="img"
-        aria-label="Радар навыков"
+        aria-label={intl.formatMessage({ id: "profile.radar" })}
       >
         {rings.map((ring) => (
           <polygon

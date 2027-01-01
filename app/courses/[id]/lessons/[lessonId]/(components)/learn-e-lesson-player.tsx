@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
+import { FormattedMessage, useIntl } from "react-intl";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
 import { AppLink } from "@/components/ui/app-link";
 import { Button } from "@/components/ui/button";
@@ -124,6 +125,19 @@ function expectedWithKind(task: LessonTask, kind: LessonAnswerKind): string {
   return task.acceptedRu[0] ?? task.translationRu;
 }
 
+function voiceMessageId(message: string | null) {
+  if (message === VOICE_UNAVAILABLE_TEXT) {
+    return "voice.unavailable";
+  }
+  if (message === VOICE_START_FAILED_TEXT) {
+    return "voice.startFailed";
+  }
+  if (message === VOICE_NOT_ALLOWED_TEXT) {
+    return "voice.notAllowed";
+  }
+  return "voice.failed";
+}
+
 function TaskForm({
   task,
   locked,
@@ -137,6 +151,7 @@ function TaskForm({
   onMicError: (message: string) => void;
   onSubmit: (value: string, kind: LessonAnswerKind) => void;
 }) {
+  const intl = useIntl();
   const [typed, setTyped] = useState("");
   const [choice, setChoice] = useState("");
   const [picked, setPicked] = useState<number[]>([]);
@@ -180,13 +195,13 @@ function TaskForm({
     const Ctor = speechRecognitionConstructor();
     const available = decideVoiceAvailability(Boolean(Ctor));
     if (!available.ok || !Ctor) {
-      refuseVoice(available.message ?? VOICE_UNAVAILABLE_TEXT);
+      refuseVoice(voiceMessageId(available.message ?? VOICE_UNAVAILABLE_TEXT));
       return;
     }
 
     const accessConfirmed = await confirmMicrophoneAccess();
     if (!accessConfirmed) {
-      refuseVoice(VOICE_NOT_ALLOWED_TEXT);
+      refuseVoice("voice.notAllowed");
       return;
     }
 
@@ -200,7 +215,7 @@ function TaskForm({
         const transcript = event.results[0]?.[0]?.transcript ?? "";
         settled = true;
         if (!transcript) {
-          refuseVoice(VOICE_FAILED_TEXT);
+          refuseVoice("voice.failed");
           return;
         }
         setVoiceText(transcript);
@@ -208,22 +223,22 @@ function TaskForm({
       recognition.onerror = (event) => {
         settled = true;
         const failed = decideVoiceRecognitionError(event.error);
-        refuseVoice(failed.message ?? VOICE_FAILED_TEXT);
+        refuseVoice(voiceMessageId(failed.message ?? VOICE_FAILED_TEXT));
       };
       recognition.onend = () => {
         if (!settled) {
-          refuseVoice(VOICE_FAILED_TEXT);
+          refuseVoice("voice.failed");
         }
       };
       recognition.start();
       window.setTimeout(() => {
         if (!settled) {
-          refuseVoice(VOICE_FAILED_TEXT);
+          refuseVoice("voice.failed");
         }
       }, 4000);
     } catch {
       const failed = decideVoiceStartException();
-      refuseVoice(failed.message ?? VOICE_START_FAILED_TEXT);
+      refuseVoice(voiceMessageId(failed.message ?? VOICE_START_FAILED_TEXT));
     }
   }
 
@@ -241,14 +256,14 @@ function TaskForm({
     <Card look="lesson">
       {task.kind === "type" || activeKind === "type" ? (
         <Label look="search">
-          Перевод на русский
+          <FormattedMessage id="lesson.typeLabel" />
           <Input
             look="lesson"
             testId="lesson-type-input"
             value={typed}
             disabled={locked}
             onChange={(event) => setTyped(event.target.value)}
-            placeholder="Напиши перевод"
+            placeholder={intl.formatMessage({ id: "lesson.typePlaceholder" })}
           />
         </Label>
       ) : null}
@@ -272,7 +287,9 @@ function TaskForm({
 
       {activeKind === "assemble" ? (
         <>
-          <Typography variant="hint">Собери английское слово</Typography>
+          <Typography variant="hint">
+            <FormattedMessage id="lesson.assembleHint" />
+          </Typography>
           <Stack look="built" testId="lesson-built">
             {built.map((letter, index) => (
               <Button
@@ -303,7 +320,7 @@ function TaskForm({
             })}
           </Stack>
           <Typography variant="status" testId="lesson-assemble-count">
-            Собрано букв: {used}
+            <FormattedMessage id="lesson.assembled" values={{ count: used }} />
           </Typography>
         </>
       ) : null}
@@ -316,15 +333,15 @@ function TaskForm({
             disabled={locked}
             onClick={startVoice}
           >
-            Сказать по-английски
+            <FormattedMessage id="lesson.speak" />
           </Button>
           {voiceText ? (
             <Typography variant="status" testId="lesson-voice-text">
-              Услышано: {voiceText}
+              <FormattedMessage id="lesson.heard" values={{ text: voiceText }} />
             </Typography>
           ) : (
             <Typography variant="hint">
-              Нажми кнопку и произнеси фразу.
+              <FormattedMessage id="lesson.speakHint" />
             </Typography>
           )}
         </>
@@ -332,7 +349,7 @@ function TaskForm({
 
       {micError ? (
         <Typography variant="mic" testId="lesson-mic-error">
-          {micError}
+          <FormattedMessage id={micError} />
         </Typography>
       ) : null}
 
@@ -344,7 +361,7 @@ function TaskForm({
             disabled={locked}
             onClick={() => setFallbackKind("type")}
           >
-            Ответить печатью
+            <FormattedMessage id="lesson.fallbackType" />
           </Button>
           <Button
             variant="secondary"
@@ -352,7 +369,7 @@ function TaskForm({
             disabled={locked}
             onClick={() => setFallbackKind("choice")}
           >
-            Выбрать вариант
+            <FormattedMessage id="lesson.fallbackChoice" />
           </Button>
           <Button
             variant="secondary"
@@ -360,7 +377,7 @@ function TaskForm({
             disabled={locked}
             onClick={() => setFallbackKind("assemble")}
           >
-            Собрать слово
+            <FormattedMessage id="lesson.fallbackAssemble" />
           </Button>
         </Stack>
       ) : null}
@@ -371,7 +388,7 @@ function TaskForm({
         disabled={locked}
         onClick={submitCurrent}
       >
-        Проверить
+        <FormattedMessage id="lesson.check" />
       </Button>
     </Card>
   );
@@ -395,6 +412,7 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
     getLearnEProfileSnapshot,
     getLearnEProfileServerSnapshot,
   );
+  const intl = useIntl();
   const [micError, setMicError] = useState("");
   const [audioError, setAudioError] = useState("");
   const [saveError, setSaveError] = useState(false);
@@ -414,19 +432,19 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
     return (
       <Page look="complete" testId="lesson-complete">
         <Typography as="h1" variant="title">
-          Урок завершён
+          <FormattedMessage id="lesson.completed" />
         </Typography>
         <Card look="complete">
           <Typography variant="lead">{lesson.title}</Typography>
           <Stack look="counts">
             <Card look="count">
-              Верно
+              <FormattedMessage id="common.correct" />
               <strong {...markupTestId("lesson-correct-count")}>
                 {progress.correctCount}
               </strong>
             </Card>
             <Card look="count">
-              Неверно
+              <FormattedMessage id="common.wrong" />
               <strong {...markupTestId("lesson-wrong-count")}>
                 {progress.wrongCount}
               </strong>
@@ -437,14 +455,14 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
             variant="primary"
             testId="lesson-back-course"
           >
-            К курсу
+            <FormattedMessage id="lesson.backCourse" />
           </AppLink>
           <AppLink
             href="/courses"
             variant="secondary"
             testId="lesson-back-catalog"
           >
-            В каталог
+            <FormattedMessage id="lesson.toCatalog" />
           </AppLink>
         </Card>
       </Page>
@@ -455,10 +473,10 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
     return (
       <Page look="complete" testId="lesson-complete">
         <Typography as="h1" variant="title">
-          Урок завершён
+          <FormattedMessage id="lesson.completed" />
         </Typography>
         <AppLink href="/courses" variant="primary" testId="lesson-back-catalog">
-          В каталог
+          <FormattedMessage id="lesson.toCatalog" />
         </AppLink>
       </Page>
     );
@@ -468,7 +486,9 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
 
   function playAudio() {
     const played = speakEnglish(currentTask.speakEn);
-    setAudioError(played ? "" : "Звук в этом браузере недоступен.");
+    setAudioError(
+      played ? "" : intl.formatMessage({ id: "lesson.audioUnavailable" }),
+    );
   }
 
   function goNextTask() {
@@ -530,10 +550,13 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
           variant="text"
           testId="lesson-back"
         >
-          К курсу
+          <FormattedMessage id="lesson.backCourse" />
         </AppLink>
         <Typography variant="kicker">
-          Задание {progress.currentIndex + 1} из {total}
+          <FormattedMessage
+            id="lesson.task"
+            values={{ current: progress.currentIndex + 1, total }}
+          />
         </Typography>
       </Row>
       <Progress look="lesson" value={width} />
@@ -547,9 +570,11 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
         <Typography variant="prompt" testId="lesson-prompt">
           {task.promptEn}
         </Typography>
-        <Typography variant="hint">Перевод: ответь по заданию ниже.</Typography>
+        <Typography variant="hint">
+          <FormattedMessage id="lesson.hint" />
+        </Typography>
         <Button variant="audio" testId="lesson-play-audio" onClick={playAudio}>
-          Прослушать
+          <FormattedMessage id="lesson.listen" />
         </Button>
         {audioError ? (
           <Typography variant="status" testId="lesson-audio-error">
@@ -565,15 +590,24 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
           testId="lesson-feedback"
         >
           <Typography testId="lesson-feedback-status">
-            {progress.lastCorrect ? "Верно" : "Неверно"}
+            <FormattedMessage
+              id={progress.lastCorrect ? "common.correct" : "common.wrong"}
+            />
           </Typography>
           <Typography testId="lesson-correct-text">
-            Правильный текст: {progress.lastExpected}
+            <FormattedMessage
+              id="lesson.correctText"
+              values={{ text: progress.lastExpected }}
+            />
           </Typography>
           <Button variant="primary" testId="lesson-next" onClick={goNextTask}>
-            {progress.currentIndex + 1 >= lesson.tasks.length
-              ? "Завершить урок"
-              : "Дальше"}
+            <FormattedMessage
+              id={
+                progress.currentIndex + 1 >= lesson.tasks.length
+                  ? "lesson.finish"
+                  : "common.next"
+              }
+            />
           </Button>
         </Card>
       )}

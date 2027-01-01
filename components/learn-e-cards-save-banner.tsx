@@ -1,3 +1,6 @@
+"use client";
+
+import { FormattedMessage } from "react-intl";
 import { Typography } from "@/components/ui/typography";
 
 export function LearnECardsSaveBanner({ visible }: { visible: boolean }) {
@@ -7,7 +10,7 @@ export function LearnECardsSaveBanner({ visible }: { visible: boolean }) {
 
   return (
     <Typography variant="banner" testId="cards-save-error" role="status">
-      Браузер не сохранил данные. Прогресс не записан.
+      <FormattedMessage id="save.failed" />
     </Typography>
   );
 }

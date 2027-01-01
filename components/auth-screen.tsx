@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent } from "react";
+import { FormEvent, type ReactNode } from "react";
+import { FormattedMessage, useIntl } from "react-intl";
 import { AppLink } from "@/components/ui/app-link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -13,8 +14,22 @@ function ignoreAuthAction(event?: FormEvent) {
   event?.preventDefault();
 }
 
+function AuthSwitchLink({
+  href,
+  chunks,
+}: {
+  href: string;
+  chunks: ReactNode;
+}) {
+  return <AppLink href={href}>{chunks}</AppLink>;
+}
+
 export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
+  const intl = useIntl();
   const isSignIn = mode === "signin";
+  const loginLabel = isSignIn
+    ? intl.formatMessage({ id: "auth.loginSignIn" })
+    : intl.formatMessage({ id: "auth.loginSignUp" });
 
   return (
     <Page look="auth" testId={isSignIn ? "signin-screen" : "signup-screen"}>
@@ -22,37 +37,41 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
         <Typography variant="brandLight">Learn E</Typography>
       </Card>
       <Card look="auth" as="form" onSubmit={ignoreAuthAction}>
-        <Typography as="h1">{isSignIn ? "Вход" : "Регистрация"}</Typography>
+        <Typography as="h1">
+          <FormattedMessage
+            id={isSignIn ? "auth.signInTitle" : "auth.signUpTitle"}
+          />
+        </Typography>
         <Typography>
-          {isSignIn
-            ? "Откройте уроки и продолжите с сохранённого места."
-            : "Соберите локальный профиль и перейдите к короткому опросу."}
+          <FormattedMessage
+            id={isSignIn ? "auth.signInLead" : "auth.signUpLead"}
+          />
         </Typography>
         {isSignIn ? null : (
           <Label>
-            Имя
+            <FormattedMessage id="auth.name" />
             <Input
               name="name"
               autoComplete="off"
-              placeholder="Как к вам обращаться"
+              placeholder={intl.formatMessage({ id: "auth.namePlaceholder" })}
             />
           </Label>
         )}
         <Label>
-          {isSignIn ? "Почта или телефон" : "Почта"}
+          {loginLabel}
           <Input
             name="login"
             autoComplete="off"
-            placeholder={isSignIn ? "Почта или телефон" : "Почта"}
+            placeholder={loginLabel}
           />
         </Label>
         <Label>
-          Пароль
+          <FormattedMessage id="auth.password" />
           <Input
             name="password"
             type="password"
             autoComplete="off"
-            placeholder="Пароль"
+            placeholder={intl.formatMessage({ id: "auth.password" })}
           />
         </Label>
         {isSignIn ? (
@@ -61,39 +80,48 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
             testId="forgot-password"
             onClick={() => ignoreAuthAction()}
           >
-            Забыли пароль?
+            <FormattedMessage id="auth.forgot" />
           </Button>
         ) : null}
         {isSignIn ? (
           <Button type="submit" variant="primary" testId="signin-submit">
-            Войти
+            <FormattedMessage id="auth.signInSubmit" />
           </Button>
         ) : null}
         <Typography variant="note">
-          {isSignIn ? "или продолжить с" : "Связать с"}
+          <FormattedMessage id={isSignIn ? "auth.orContinue" : "auth.linkWith"} />
         </Typography>
         <Button
           variant="google"
           testId="google-continue"
           onClick={() => ignoreAuthAction()}
         >
-          Продолжить с Google
+          <FormattedMessage id="auth.google" />
         </Button>
         {isSignIn ? null : (
           <Button type="submit" variant="primary" testId="signup-submit">
-            Зарегистрироваться
+            <FormattedMessage id="auth.signUpSubmit" />
           </Button>
         )}
         <Typography variant="switch">
           {isSignIn ? (
-            <>
-              Нет аккаунта?{" "}
-              <AppLink href="/signup">Зарегистрироваться</AppLink>
-            </>
+            <FormattedMessage
+              id="auth.noAccount"
+              values={{
+                link: (chunks) => (
+                  <AuthSwitchLink href="/signup" chunks={chunks} />
+                ),
+              }}
+            />
           ) : (
-            <>
-              Уже есть аккаунт? <AppLink href="/signin">Войти</AppLink>
-            </>
+            <FormattedMessage
+              id="auth.hasAccount"
+              values={{
+                link: (chunks) => (
+                  <AuthSwitchLink href="/signin" chunks={chunks} />
+                ),
+              }}
+            />
           )}
         </Typography>
         <AppLink
@@ -101,7 +129,7 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
           variant="text"
           testId="continue-without-account"
         >
-          Продолжить без аккаунта
+          <FormattedMessage id="auth.continueWithoutAccount" />
         </AppLink>
       </Card>
     </Page>

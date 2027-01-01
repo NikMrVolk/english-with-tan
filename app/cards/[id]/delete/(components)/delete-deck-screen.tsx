@@ -2,6 +2,7 @@
 
 import { use } from "react";
 import { useRouter } from "next/navigation";
+import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
@@ -18,6 +19,7 @@ export function DeleteDeckScreen({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const intl = useIntl();
   const { id: deckId } = use(params);
   const router = useRouter();
   const { ready, state, saveFailed } = useLearnECards();
@@ -27,7 +29,9 @@ export function DeleteDeckScreen({
     return (
       <AppShell>
         <Stack testId="delete-deck-screen">
-          <Typography variant="note">Загружаем набор.</Typography>
+          <Typography variant="note">
+            <FormattedMessage id="cards.loadingDeck" />
+          </Typography>
         </Stack>
       </AppShell>
     );
@@ -38,11 +42,11 @@ export function DeleteDeckScreen({
       <AppShell>
         <Stack testId="deck-missing-screen">
           <EmptyState
-            title="Набор не найден"
-            text="Этой колоды нет в этом браузере. Вернись к списку наборов."
+            title={intl.formatMessage({ id: "cards.missingTitle" })}
+            text={intl.formatMessage({ id: "cards.missingText" })}
             action={
               <AppLink href="/cards" variant="primary">
-                К наборам
+                <FormattedMessage id="cards.back" />
               </AppLink>
             }
           />
@@ -56,11 +60,11 @@ export function DeleteDeckScreen({
       <AppShell>
         <Stack testId="delete-deck-screen">
           <EmptyState
-            title="Готовый набор нельзя удалить"
-            text="Удалить можно только свой набор, и только в этом браузере."
+            title={intl.formatMessage({ id: "cards.readyDeleteTitle" })}
+            text={intl.formatMessage({ id: "cards.readyDeleteText" })}
             action={
               <AppLink href={`/cards/${deck.id}`} variant="primary">
-                К набору
+                <FormattedMessage id="cards.backDeck" />
               </AppLink>
             }
           />
@@ -79,14 +83,13 @@ export function DeleteDeckScreen({
     <AppShell>
       <Stack testId="delete-deck-screen">
         <Typography as="h1" variant="title">
-          Удалить набор?
+          <FormattedMessage id="cards.deleteTitle" />
         </Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
         <Card look="confirm" as="section">
           <Typography as="h2">{deck.title}</Typography>
           <Typography>
-            Набор хранится только в этом браузере. Вместе с ним удалится его
-            прогресс. Курсы и другие наборы останутся.
+            <FormattedMessage id="cards.deleteText" />
           </Typography>
         </Card>
         <Stack look="actions">
@@ -95,14 +98,14 @@ export function DeleteDeckScreen({
             testId="delete-deck-confirm"
             onClick={confirmDelete}
           >
-            Удалить набор
+            <FormattedMessage id="cards.deleteConfirm" />
           </Button>
           <AppLink
             href={`/cards/${deck.id}`}
             variant="secondary"
             testId="delete-deck-cancel"
           >
-            Отмена
+            <FormattedMessage id="cards.cancel" />
           </AppLink>
         </Stack>
       </Stack>

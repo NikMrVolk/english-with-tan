@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useState, useSyncExternalStore } from "react";
+import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
@@ -43,6 +44,7 @@ import {
 } from "@/lib/learn-e-profile";
 
 export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
+  const intl = useIntl();
   const { id: deckId } = use(params);
   const { ready, state, saveFailed } = useLearnECards();
   const mistakes = useLearnEMistakes();
@@ -87,7 +89,9 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
     return (
       <AppShell>
         <Stack testId="deck-screen">
-          <Typography variant="note">Загружаем набор.</Typography>
+          <Typography variant="note">
+            <FormattedMessage id="cards.loadingDeck" />
+          </Typography>
         </Stack>
       </AppShell>
     );
@@ -98,11 +102,11 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
       <AppShell>
         <Stack testId="deck-missing-screen">
           <EmptyState
-            title="Набор не найден"
-            text="Этой колоды нет в этом браузере. Вернись к списку наборов."
+            title={intl.formatMessage({ id: "cards.missingTitle" })}
+            text={intl.formatMessage({ id: "cards.missingText" })}
             action={
               <AppLink href="/cards" variant="primary">
-                К наборам
+                <FormattedMessage id="cards.back" />
               </AppLink>
             }
           />
@@ -165,7 +169,7 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
     <AppShell>
       <Stack testId="deck-screen">
         <AppLink href="/cards" variant="text" testId="deck-back">
-          К наборам
+          <FormattedMessage id="cards.back" />
         </AppLink>
         <Typography as="h1" variant="title">
           {deck.title}
@@ -179,11 +183,17 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
         <LearnESaveBanner
           visible={profile.saveFailed}
           testId="deck-day-save-error"
-          text="Браузер не сохранил учебный день. Серия не записана."
+          text={intl.formatMessage({ id: "save.dayFailed" })}
         />
         <Typography variant="deckMeta" testId="deck-progress">
-          Карточка {index + 1} из {deck.cards.length} · выучено{" "}
-          {learnedCount(deck, progress)} из {deck.cards.length}
+          <FormattedMessage
+            id="cards.progress"
+            values={{
+              current: index + 1,
+              total: deck.cards.length,
+              learned: learnedCount(deck, progress),
+            }}
+          />
         </Typography>
         <Card look="flash" as="section">
           <Typography variant="term" testId="card-term">
@@ -195,33 +205,38 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
             </Typography>
           ) : (
             <Typography variant="flashHint">
-              Нажми, чтобы увидеть перевод.
+              <FormattedMessage id="cards.flipHint" />
             </Typography>
           )}
           <Button variant="sound" testId="card-sound" onClick={playSound}>
-            Слушать слово
+            <FormattedMessage id="cards.listen" />
           </Button>
           {soundError ? (
             <Typography variant="error" testId="card-sound-error">
-              Браузер не смог произнести слово.
+              <FormattedMessage id="cards.soundError" />
             </Typography>
           ) : null}
         </Card>
         <Stack look="actions">
           <Button variant="secondary" testId="card-flip" onClick={toggleFlip}>
-            {flipped ? "Скрыть перевод" : "Показать перевод"}
+            <FormattedMessage
+              id={flipped ? "cards.hideTranslation" : "cards.showTranslation"}
+            />
           </Button>
           <Button variant="secondary" testId="card-know" onClick={markKnown}>
-            Знаю
+            <FormattedMessage id="cards.know" />
           </Button>
           <Button variant="primary" testId="card-check" onClick={openQuiz}>
-            Проверить перевод
+            <FormattedMessage id="cards.checkTranslation" />
           </Button>
         </Stack>
         {quizOpen && (
           <Card look="panel" as="section" testId="quiz-panel">
             <Typography variant="note">
-              Выбери перевод слова {card.term}.
+              <FormattedMessage
+                id="cards.chooseTranslation"
+                values={{ term: card.term }}
+              />
             </Typography>
             <Stack look="quiz">
               {choices.map((choice) => (
@@ -239,8 +254,17 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
             </Stack>
             {lastCheck && (
               <Typography variant="quiz" testId="quiz-result">
-                {lastCheck.correct ? "Верно." : "Неверно."} Правильный ответ:{" "}
-                {card.definition}
+                <FormattedMessage
+                  id="cards.quizResult"
+                  values={{
+                    status: intl.formatMessage({
+                      id: lastCheck.correct
+                        ? "cards.correctDot"
+                        : "cards.wrongDot",
+                    }),
+                    answer: card.definition,
+                  }}
+                />
               </Typography>
             )}
           </Card>
@@ -252,7 +276,7 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
             disabled={index === 0}
             onClick={() => goTo(index - 1)}
           >
-            Назад
+            <FormattedMessage id="common.back" />
           </Button>
           <Button
             variant="secondary"
@@ -260,7 +284,7 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
             disabled={index === deck.cards.length - 1}
             onClick={() => goTo(index + 1)}
           >
-            Дальше
+            <FormattedMessage id="common.next" />
           </Button>
         </Row>
         <AppLink
@@ -268,7 +292,7 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
           variant="primary"
           testId="deck-result-link"
         >
-          Итог набора
+          <FormattedMessage id="cards.result" />
         </AppLink>
         {canDeleteDeck(deck) ? (
           <AppLink
@@ -276,12 +300,11 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
             variant="secondary"
             testId="deck-delete-link"
           >
-            Удалить набор
+            <FormattedMessage id="cards.delete" />
           </AppLink>
         ) : (
           <Typography variant="note">
-            Готовый набор нельзя удалить. Свои наборы удаляются только в этом
-            браузере.
+            <FormattedMessage id="cards.readyLocked" />
           </Typography>
         )}
       </Stack>
