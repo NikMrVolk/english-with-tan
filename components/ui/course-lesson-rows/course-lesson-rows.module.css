@@ -1,0 +1,10 @@
+.rows {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  .rows {
+    grid-template-columns: 1fr 1fr;
+  }
+}
