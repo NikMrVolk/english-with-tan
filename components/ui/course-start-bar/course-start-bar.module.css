@@ -1,0 +1,7 @@
+.bar {
+  padding: 4px 0 8px;
+}
+
+.bar a {
+  box-shadow: var(--shadow);
+}

@@ -1,0 +1,8 @@
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: white;
+  border-radius: 28px 28px 0 0;
+  padding: 8px 4px 16px;
+}
