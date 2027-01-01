@@ -1,0 +1,10 @@
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

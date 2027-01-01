@@ -5,7 +5,7 @@ export function Progress({
   look = "survey",
 }: {
   value: number;
-  look?: "survey" | "lesson" | "deck";
+  look?: "survey" | "lesson" | "deck" | "catalog";
 }) {
   if (look === "survey") {
     return (
@@ -22,6 +22,18 @@ export function Progress({
   if (look === "deck") {
     return (
       <div className={styles.deck} data-look="deckProgress" aria-hidden="true">
+        <span style={{ width: `${value}%` }} />
+      </div>
+    );
+  }
+
+  if (look === "catalog") {
+    return (
+      <div
+        className={styles.catalog}
+        data-look="catalogProgress"
+        aria-hidden="true"
+      >
         <span style={{ width: `${value}%` }} />
       </div>
     );
