@@ -309,7 +309,7 @@ function TaskForm({
         </>
       ) : null}
 
-      {task.kind === "voice" && activeKind === "voice" ? (
+      {task.kind === "voice" && activeKind === "voice" && (
         <>
           <Button
             variant="secondary"
@@ -329,7 +329,7 @@ function TaskForm({
             </Typography>
           )}
         </>
-      ) : null}
+      )}
 
       {micError ? (
         <Typography variant="mic" testId="lesson-mic-error">
@@ -559,7 +559,7 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
         ) : null}
       </Card>
 
-      {showingFeedback ? (
+      {showingFeedback && (
         <Card
           look="feedback"
           tone={progress.lastCorrect ? "correct" : "wrong"}
@@ -577,7 +577,8 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
               : "Дальше"}
           </Button>
         </Card>
-      ) : (
+      )}
+      {!showingFeedback && (
         <TaskForm
           key={task.id}
           task={task}

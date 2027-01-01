@@ -66,11 +66,12 @@ export function CourseLessonList({ courseId }: { courseId: string }) {
       <Stack look="lessons">
         {lessons.map((lesson) => {
           const progress = readLessonProgress(state, courseId, lesson.id);
-          const status = progress.completed
-            ? "Пройден"
-            : progress.currentIndex > 0 || progress.attempts.length > 0
-              ? "Продолжить"
-              : "Открыть";
+          let status = "Открыть";
+          if (progress.completed) {
+            status = "Пройден";
+          } else if (progress.currentIndex > 0 || progress.attempts.length > 0) {
+            status = "Продолжить";
+          }
 
           return (
             <Card

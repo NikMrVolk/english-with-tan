@@ -69,6 +69,22 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
       ? progress.lastCheck
       : null;
 
+  function quizChoiceTone(
+    choice: string,
+    definition: string,
+  ): "correct" | "wrong" | undefined {
+    if (!lastCheck) {
+      return undefined;
+    }
+    if (checkTranslation(choice, definition)) {
+      return "correct";
+    }
+    if (lastCheck.choice === choice) {
+      return "wrong";
+    }
+    return undefined;
+  }
+
   if (!ready) {
     return (
       <AppShell>
@@ -204,43 +220,33 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
             Проверить перевод
           </Button>
         </Stack>
-        {quizOpen ? (
+        {quizOpen && (
           <Card look="panel" as="section" testId="quiz-panel">
             <Typography variant="note">
               Выбери перевод слова {card.term}.
             </Typography>
             <Stack look="quiz">
-              {choices.map((choice) => {
-                const selected = lastCheck?.choice === choice;
-                const correct = checkTranslation(choice, card.definition);
-                const tone =
-                  lastCheck && correct
-                    ? "correct"
-                    : lastCheck && selected && !correct
-                      ? "wrong"
-                      : undefined;
-                return (
-                  <Button
-                    key={choice}
-                    variant="quiz"
-                    tone={tone}
-                    testId={`quiz-choice-${choice}`}
-                    disabled={Boolean(lastCheck)}
-                    onClick={() => chooseTranslation(choice)}
-                  >
-                    {choice}
-                  </Button>
-                );
-              })}
+              {choices.map((choice) => (
+                <Button
+                  key={choice}
+                  variant="quiz"
+                  tone={quizChoiceTone(choice, card.definition)}
+                  testId={`quiz-choice-${choice}`}
+                  disabled={Boolean(lastCheck)}
+                  onClick={() => chooseTranslation(choice)}
+                >
+                  {choice}
+                </Button>
+              ))}
             </Stack>
-            {lastCheck ? (
+            {lastCheck && (
               <Typography variant="quiz" testId="quiz-result">
                 {lastCheck.correct ? "Верно." : "Неверно."} Правильный ответ:{" "}
                 {card.definition}
               </Typography>
-            ) : null}
+            )}
           </Card>
-        ) : null}
+        )}
         <Row look="cards">
           <Button
             variant="secondary"

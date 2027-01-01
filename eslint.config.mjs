@@ -5,6 +5,7 @@ import {
   colocatePageComponents,
   noComments,
   noEnglishForceImports,
+  noNestedTernary,
   noNextLink,
   noRawClassName,
   noRawControls,
@@ -31,6 +32,7 @@ const guardrailsPlugin = {
       "no-next-link": noNextLink,
       "simple-event-handlers": simpleEventHandlers,
       "no-raw-typography": noRawTypography,
+      "no-nested-ternary": noNestedTernary,
     },
   },
 };
@@ -38,6 +40,12 @@ const guardrailsPlugin = {
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    plugins: guardrailsPlugin,
+    rules: {
+      "guardrails/no-nested-ternary": "error",
+    },
+  },
   {
     files: productFiles,
     ignores: ["lib/use-replace-path.ts", ...uiLayerFiles],

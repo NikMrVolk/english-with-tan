@@ -42,6 +42,16 @@ function readAttempts(value: unknown): LessonAttempt[] {
   });
 }
 
+function readLastCorrect(value: unknown): boolean | null {
+  if (value === true) {
+    return true;
+  }
+  if (value === false) {
+    return false;
+  }
+  return null;
+}
+
 function readProgress(value: unknown): LessonProgress | null {
   if (!isRecord(value)) {
     return null;
@@ -58,12 +68,7 @@ function readProgress(value: unknown): LessonProgress | null {
     correctCount: readCount(value.correctCount),
     wrongCount: readCount(value.wrongCount),
     completed: value.completed === true,
-    lastCorrect:
-      value.lastCorrect === true
-        ? true
-        : value.lastCorrect === false
-          ? false
-          : null,
+    lastCorrect: readLastCorrect(value.lastCorrect),
     lastExpected: typeof value.lastExpected === "string" ? value.lastExpected : "",
     attempts: readAttempts(value.attempts),
   };

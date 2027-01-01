@@ -78,9 +78,10 @@ export function CardsScreen() {
             Создать набор
           </AppLink>
         </Row>
-        {!ready ? (
+        {!ready && (
           <Typography variant="note">Загружаем наборы.</Typography>
-        ) : searching && decks.length === 0 ? (
+        )}
+        {ready && searching && decks.length === 0 && (
           <EmptyState
             title="Ничего не нашлось"
             text="По этому запросу наборов нет. Сбрось поиск и посмотри список целиком."
@@ -94,9 +95,10 @@ export function CardsScreen() {
               </Button>
             }
           />
-        ) : (
+        )}
+        {ready && !(searching && decks.length === 0) && (
           <>
-            {readyDecks.length > 0 ? (
+            {readyDecks.length > 0 && (
               <Stack look="section" as="section">
                 <Typography as="h2">Готовые наборы</Typography>
                 <Stack look="grid">
@@ -110,8 +112,8 @@ export function CardsScreen() {
                   ))}
                 </Stack>
               </Stack>
-            ) : null}
-            {ownDecks.length > 0 || !searching ? (
+            )}
+            {(ownDecks.length > 0 || !searching) && (
               <Stack look="section" as="section">
                 <Typography as="h2">Свои наборы</Typography>
                 {ownDecks.length === 0 ? (
@@ -135,7 +137,7 @@ export function CardsScreen() {
                   </Stack>
                 )}
               </Stack>
-            ) : null}
+            )}
           </>
         )}
       </Stack>
