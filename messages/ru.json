@@ -157,6 +157,7 @@
   "cards.readyDeck": "Готовый набор",
   "cards.ownDeck": "Свой набор",
   "cards.learnedOf": "выучено {learned} из {total}",
+  "cards.cardCount": "{count, plural, one {# карточка} few {# карточки} many {# карточек} other {# карточек}}",
   "cards.back": "К наборам",
   "cards.loadingDeck": "Загружаем набор.",
   "cards.missingTitle": "Набор не найден",

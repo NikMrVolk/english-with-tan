@@ -81,10 +81,11 @@
 .deck {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  gap: 4px;
+  min-height: 136px;
+  padding: 12px 14px;
   background: var(--card);
-  border-radius: 19px;
+  border-radius: 16px;
   box-shadow: var(--shadow);
   text-decoration: none;
   color: inherit;
@@ -94,11 +95,30 @@
 .deck h3 {
   margin: 0;
   font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .deck p {
   margin: 0;
   color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.deck [data-variant="deckMeta"] {
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .deck {
+    gap: 6px;
+    min-height: 155px;
+    padding: 16px;
+  }
 }
 
 .bottom,

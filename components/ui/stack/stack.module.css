@@ -12,6 +12,21 @@
   max-width: 920px;
 }
 
+.cardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 920px;
+  padding-bottom: 12px;
+}
+
+@media (min-width: 900px) {
+  .cardsList {
+    gap: 16px;
+    padding-bottom: 0;
+  }
+}
+
 .copy {
   display: flex;
   flex-direction: column;
