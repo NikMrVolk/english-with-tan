@@ -1,0 +1,13 @@
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.links a {
+  width: 100%;
+}
+
+.links [data-variant="note"] {
+  text-align: center;
+}
