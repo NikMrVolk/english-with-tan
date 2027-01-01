@@ -11,6 +11,35 @@ export type AppLinkVariant =
   | "course"
   | "deck";
 
+function linkClassName(
+  variant: AppLinkVariant,
+  navPlace: "sidebar" | "bottom",
+  active?: boolean,
+) {
+  if (variant === "primary") {
+    return "btn-primary";
+  }
+  if (variant === "secondary") {
+    return "btn-secondary";
+  }
+  if (variant === "text") {
+    return "text-link";
+  }
+  if (variant === "course") {
+    return "course-card";
+  }
+  if (variant === "deck") {
+    return "deck-card";
+  }
+  if (variant === "nav") {
+    if (navPlace === "bottom") {
+      return cx("bottom-link", active && "is-active");
+    }
+    return cx("nav-link", active && "is-active");
+  }
+  return undefined;
+}
+
 export function AppLink({
   href,
   variant = "plain",
@@ -28,28 +57,10 @@ export function AppLink({
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   children: ReactNode;
 }) {
-  const className =
-    variant === "primary"
-      ? "btn-primary"
-      : variant === "secondary"
-        ? "btn-secondary"
-        : variant === "text"
-          ? "text-link"
-          : variant === "course"
-            ? "course-card"
-            : variant === "deck"
-              ? "deck-card"
-              : variant === "nav"
-                ? cx(
-                    navPlace === "bottom" ? "bottom-link" : "nav-link",
-                    active && "is-active",
-                  )
-                : undefined;
-
   return (
     <Link
       href={href}
-      className={className}
+      className={linkClassName(variant, navPlace, active)}
       data-testid={testId}
       onClick={onClick}
     >

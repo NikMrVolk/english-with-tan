@@ -330,6 +330,34 @@ export const noRawTypography = {
   },
 };
 
+export const noNestedTernary = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Allow only one ternary in an expression",
+    },
+    messages: {
+      nested:
+        "В выражении может быть только один тернарник. Вложенный тернарник запрещён в условии и в обеих ветках.",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      ConditionalExpression(node) {
+        let current = node.parent;
+        while (current) {
+          if (current.type === "ConditionalExpression") {
+            context.report({ node, messageId: "nested" });
+            return;
+          }
+          current = current.parent;
+        }
+      },
+    };
+  },
+};
+
 export const colocatePageComponents = {
   meta: {
     type: "problem",
