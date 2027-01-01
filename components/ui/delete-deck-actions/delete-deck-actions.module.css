@@ -1,0 +1,18 @@
+.actions,
+.back {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.actions button,
+.actions a,
+.back a {
+  width: 100%;
+}
+
+.actions button[data-variant="primary"] {
+  background: #e64f4f;
+  color: #ffffff;
+}
