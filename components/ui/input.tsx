@@ -1,6 +1,7 @@
 import type { ChangeEventHandler } from "react";
 import { cx } from "./cx";
 import { markupTestId } from "./markup-test-id";
+import styles from "./input.module.css";
 
 export function Input({
   look = "default",
@@ -25,7 +26,8 @@ export function Input({
 }) {
   return (
     <input
-      className={cx(look === "lesson" && "lesson-input")}
+      className={cx(look === "lesson" && styles.lesson)}
+      data-look={look}
       type={type}
       name={name}
       value={value}

@@ -1,0 +1,58 @@
+.lesson {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #dce8e0;
+  overflow: hidden;
+}
+
+.lesson span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+
+.survey {
+  position: relative;
+  flex: 1;
+  height: 28px;
+  overflow: visible;
+  background: transparent;
+}
+
+.survey::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ece8e8;
+}
+
+.survey span {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--green);
+}
+
+.survey::after {
+  content: "4";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #ece8e8;
+  color: #8a8793;
+  font-size: 13px;
+  font-weight: 700;
+}

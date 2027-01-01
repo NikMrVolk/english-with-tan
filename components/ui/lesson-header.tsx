@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "./markup-test-id";
 import { Progress } from "./progress";
+import styles from "./lesson-header.module.css";
 
 export function LessonHeader({
   back,
@@ -14,9 +15,9 @@ export function LessonHeader({
   testId?: string;
 }) {
   return (
-    <div className="lesson-header" {...markupTestId(testId)}>
+    <div className={styles.header} {...markupTestId(testId)}>
       {back}
-      <div className="lesson-header-progress">
+      <div className={styles.progress}>
         <Progress look="lesson" value={value} />
       </div>
       {aside}

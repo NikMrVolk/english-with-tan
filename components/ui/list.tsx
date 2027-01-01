@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "./markup-test-id";
+import styles from "./list.module.css";
 
 export function List({
   testId,
@@ -9,7 +10,7 @@ export function List({
   children: ReactNode;
 }) {
   return (
-    <ul className="draft-list" {...markupTestId(testId)}>
+    <ul className={styles.list} {...markupTestId(testId)}>
       {children}
     </ul>
   );

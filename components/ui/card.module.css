@@ -1,0 +1,294 @@
+.home,
+.course,
+.stub {
+  background: var(--card);
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.home h2,
+.stub h2,
+.course h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.course p {
+  margin: 0 0 8px;
+}
+
+.stub p,
+.home p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.auth {
+  flex: 1;
+  background: var(--card);
+  border-radius: 32px 32px 0 0;
+  margin: 0;
+  padding: 28px 24px calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: none;
+}
+
+.auth h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.auth > p:not([data-variant="switch"]):not([data-variant="note"]) {
+  margin: 0 0 8px;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 15px;
+  text-align: center;
+}
+
+.auth label {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-size: 0;
+}
+
+.auth input {
+  min-height: 54px;
+  border: 0;
+  border-radius: 16px;
+  padding: 0 16px;
+  font-size: 16px;
+  background: #f4f4f6;
+  color: var(--foreground);
+}
+
+.auth input::placeholder {
+  color: #9a97a3;
+}
+
+.auth button[data-variant="text"] {
+  align-self: flex-end;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.auth [data-variant="note"] {
+  margin: 6px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.auth button[data-variant="google"] {
+  width: auto;
+  align-self: center;
+  min-width: 220px;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  background: #f4f4f6;
+  gap: 8px;
+}
+
+.auth button[data-variant="google"]::before {
+  content: "G";
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: white;
+  color: #4285f4;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth a[data-variant="text"] {
+  align-self: center;
+  color: var(--green-dark);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero {
+  display: grid;
+  place-items: center;
+  min-height: 168px;
+  padding: 48px 24px 36px;
+  color: white;
+}
+
+.hero [data-variant="brandLight"] {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.survey {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.survey button[data-variant="primary"] {
+  margin-top: auto;
+}
+
+.panel,
+.flash {
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flash {
+  min-height: 220px;
+  justify-content: center;
+  text-align: center;
+}
+
+.result,
+.confirm,
+.form {
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.form input,
+.form textarea {
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 16px;
+  background: #fbfcfb;
+  font-family: inherit;
+}
+
+.form textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.lesson {
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.complete {
+  background: white;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.count {
+  background: var(--green-soft);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.count strong {
+  display: block;
+  font-size: 28px;
+}
+
+.empty {
+  padding: 28px 18px;
+  text-align: center;
+  background: white;
+  border-radius: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.empty h2 {
+  margin: 0;
+}
+
+.empty p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.feedback {
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.feedback.correct {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.feedback.wrong {
+  background: #fdecec;
+  color: #9b2c2c;
+}
+
+.feedback p {
+  margin: 0 0 6px;
+}
+
+.lessonItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: white;
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.lessonItem h2,
+.lessonItem p {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    min-height: 180px;
+  }
+}

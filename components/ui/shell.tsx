@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx";
 import { markupTestId } from "./markup-test-id";
+import styles from "./shell.module.css";
 
 export function Shell({
   children,
@@ -9,7 +10,9 @@ export function Shell({
   children: ReactNode;
   focus?: boolean;
 }) {
-  return <div className={cx("app-shell", focus && "is-focus")}>{children}</div>;
+  return (
+    <div className={cx(styles.shell, focus && styles.focus)}>{children}</div>
+  );
 }
 
 export function Sidebar({
@@ -20,14 +23,14 @@ export function Sidebar({
   children: ReactNode;
 }) {
   return (
-    <aside className="app-sidebar" {...markupTestId(testId)}>
+    <aside className={styles.sidebar} {...markupTestId(testId)}>
       {children}
     </aside>
   );
 }
 
 export function Main({ children }: { children: ReactNode }) {
-  return <div className="app-main">{children}</div>;
+  return <div className={styles.main}>{children}</div>;
 }
 
 export function Nav({
@@ -41,7 +44,7 @@ export function Nav({
 }) {
   return (
     <nav
-      className={look === "bottom" ? "app-bottom-nav" : "sidebar-nav"}
+      className={look === "bottom" ? styles.bottom : styles.nav}
       {...markupTestId(testId)}
     >
       {children}

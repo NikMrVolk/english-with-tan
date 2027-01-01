@@ -1,0 +1,137 @@
+.onboarding {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding: 28px 24px 32px;
+}
+
+.auth {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #49d978;
+}
+
+.survey {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding: 16px 16px 20px;
+  background: #ffffff;
+}
+
+.survey h1 {
+  position: relative;
+  margin: 4px 0 0 74px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.survey h1::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: -7px;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 8px solid var(--green);
+}
+
+.survey h1::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -74px;
+  width: 64px;
+  height: 64px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Ccircle cx='36' cy='40' r='24' fill='%23ffe4cf'/%3E%3Cpath d='M18 34c2-14 12-22 18-22s16 8 18 22c-6-6-12-8-18-8s-12 2-18 8z' fill='%233d8f4a'/%3E%3Ccircle cx='28' cy='42' r='2.4' fill='%23252525'/%3E%3Ccircle cx='44' cy='42' r='2.4' fill='%23252525'/%3E%3Cpath d='M30 50c2 3 10 3 12 0' fill='none' stroke='%23252525' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='26' y='60' width='20' height='7' rx='3' fill='%2355ba5d'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.survey [data-look="choices"] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.survey button[data-variant="chip"] {
+  min-height: 56px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #f4f3f6;
+  color: #3a3842;
+  text-align: center;
+  padding: 14px 18px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.survey button[data-variant="chip"][data-selected="true"] {
+  border-color: var(--green);
+  background: #eef8ef;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.survey:has([data-look="surveyProgress"] span[style*="25"]) [data-variant="surveyLead"] {
+  left: calc(16px + 40px + 12px + (100% - 32px - 40px - 12px) * 0.18);
+}
+
+.survey:has([data-look="surveyProgress"] span[style*="50"]) [data-variant="surveyLead"] {
+  left: calc(16px + 40px + 12px + (100% - 32px - 40px - 12px) * 0.46);
+}
+
+.survey:has([data-look="surveyProgress"] span[style*="75"]) [data-variant="surveyLead"] {
+  left: calc(16px + 40px + 12px + (100% - 32px - 40px - 12px) * 0.74);
+}
+
+.survey:has([data-look="surveyProgress"] span[style*="100"]) [data-variant="surveyLead"] {
+  left: auto;
+  right: 16px;
+  transform: none;
+}
+
+.survey:has([data-look="surveyProgress"] span[style*="100"]) [data-look="surveyProgress"]::after {
+  display: none;
+}
+
+.lesson,
+.complete {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+  padding-bottom: 24px;
+}
+
+@media (min-width: 900px) {
+  .onboarding {
+    max-width: 480px;
+    margin: 0 auto;
+    padding-top: 48px;
+  }
+
+  .auth {
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    box-shadow: var(--shadow);
+  }
+
+  .survey {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}

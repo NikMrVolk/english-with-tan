@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx";
 import { markupTestId } from "./markup-test-id";
+import styles from "./typography.module.css";
 
 export type TypographyTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
 
@@ -29,28 +30,28 @@ export type TypographyVariant =
   | "sectionTitle";
 
 const VARIANT_CLASS: Record<TypographyVariant, string | undefined> = {
-  title: "page-title",
-  lead: "page-lead",
+  title: styles.title,
+  lead: styles.lead,
   body: undefined,
-  meta: "course-meta",
-  error: "cards-error",
-  brand: "brand-mark",
-  brandLight: "brand-mark brand-mark-light",
-  surveyLead: "survey-lead",
-  note: "cards-note",
-  banner: "save-banner",
-  switch: "auth-switch",
-  kicker: "lesson-kicker",
-  prompt: "lesson-prompt",
-  term: "flash-term",
-  definition: "flash-definition",
-  hint: "lesson-hint",
-  flashHint: "flash-hint",
-  quiz: "quiz-result",
-  mic: "lesson-mic-error",
-  status: "lesson-status",
-  deckMeta: "deck-meta",
-  sectionTitle: "page-title",
+  meta: styles.meta,
+  error: styles.error,
+  brand: styles.brand,
+  brandLight: styles.brandLight,
+  surveyLead: styles.surveyLead,
+  note: styles.note,
+  banner: styles.banner,
+  switch: styles.switch,
+  kicker: styles.kicker,
+  prompt: styles.prompt,
+  term: styles.term,
+  definition: styles.definition,
+  hint: styles.hint,
+  flashHint: styles.flashHint,
+  quiz: styles.quiz,
+  mic: styles.mic,
+  status: styles.status,
+  deckMeta: styles.deckMeta,
+  sectionTitle: styles.title,
 };
 
 export function Typography({
@@ -69,6 +70,7 @@ export function Typography({
   return (
     <Tag
       className={cx(VARIANT_CLASS[variant])}
+      data-variant={variant}
       {...markupTestId(testId)}
       role={role}
       style={variant === "sectionTitle" ? { fontSize: 22 } : undefined}

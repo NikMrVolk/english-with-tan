@@ -2,6 +2,7 @@ import type { MouseEventHandler, ReactNode } from "react";
 import Link from "next/link";
 import { cx } from "./cx";
 import { markupTestId } from "./markup-test-id";
+import styles from "./app-link.module.css";
 
 export type AppLinkVariant =
   | "primary"
@@ -18,25 +19,25 @@ function linkClassName(
   active?: boolean,
 ) {
   if (variant === "primary") {
-    return "btn-primary";
+    return styles.primary;
   }
   if (variant === "secondary") {
-    return "btn-secondary";
+    return styles.secondary;
   }
   if (variant === "text") {
-    return "text-link";
+    return styles.text;
   }
   if (variant === "course") {
-    return "course-card";
+    return styles.course;
   }
   if (variant === "deck") {
-    return "deck-card";
+    return styles.deck;
   }
   if (variant === "nav") {
     if (navPlace === "bottom") {
-      return cx("bottom-link", active && "is-active");
+      return cx(styles.bottom, active && styles.active);
     }
-    return cx("nav-link", active && "is-active");
+    return cx(styles.nav, active && styles.active);
   }
   return undefined;
 }
@@ -62,6 +63,7 @@ export function AppLink({
     <Link
       href={href}
       className={linkClassName(variant, navPlace, active)}
+      data-variant={variant}
       {...markupTestId(testId)}
       onClick={onClick}
     >

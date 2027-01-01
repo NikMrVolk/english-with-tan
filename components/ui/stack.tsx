@@ -1,24 +1,25 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "./markup-test-id";
+import styles from "./stack.module.css";
 
 const LOOK_CLASS = {
-  page: "page-stack",
-  copy: "onboarding-copy",
-  hero: "home-hero",
-  art: "onboarding-art",
-  section: "cards-section",
-  grid: "cards-grid",
-  courses: "course-list",
-  lessons: "course-lesson-list",
-  choices: "choice-list",
-  topics: "topic-grid",
-  letters: "lesson-letters",
-  built: "lesson-built",
-  fallback: "lesson-fallback",
-  counts: "lesson-counts",
-  actions: "cards-actions",
-  quiz: "quiz-list",
-  lessonChoices: "lesson-choices",
+  page: styles.page,
+  copy: styles.copy,
+  hero: styles.hero,
+  art: styles.art,
+  section: styles.section,
+  grid: styles.grid,
+  courses: styles.courses,
+  lessons: styles.lessons,
+  choices: styles.choices,
+  topics: styles.topics,
+  letters: styles.letters,
+  built: styles.built,
+  fallback: styles.fallback,
+  counts: styles.counts,
+  actions: styles.actions,
+  quiz: styles.quiz,
+  lessonChoices: styles.lessonChoices,
 } as const;
 
 export function Stack({
@@ -33,7 +34,7 @@ export function Stack({
   children: ReactNode;
 }) {
   return (
-    <Tag className={LOOK_CLASS[look]} {...markupTestId(testId)}>
+    <Tag className={LOOK_CLASS[look]} data-look={look} {...markupTestId(testId)}>
       {children}
     </Tag>
   );

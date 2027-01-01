@@ -1,8 +1,10 @@
+import styles from "./dots.module.css";
+
 export function Dots({ count, active }: { count: number; active: number }) {
   return (
-    <div className="onboarding-dots" aria-hidden="true">
+    <div className={styles.dots} aria-hidden="true">
       {Array.from({ length: count }, (_, index) => (
-        <span key={index} className={index === active ? "is-active" : ""} />
+        <span key={index} className={index === active ? styles.active : ""} />
       ))}
     </div>
   );

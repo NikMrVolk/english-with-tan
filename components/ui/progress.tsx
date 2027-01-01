@@ -1,3 +1,5 @@
+import styles from "./progress.module.css";
+
 export function Progress({
   value,
   look = "survey",
@@ -5,9 +7,11 @@ export function Progress({
   value: number;
   look?: "survey" | "lesson";
 }) {
+  const survey = look === "survey";
   return (
     <div
-      className={look === "lesson" ? "lesson-progress" : "survey-progress"}
+      className={survey ? styles.survey : styles.lesson}
+      data-look={survey ? "surveyProgress" : "lessonProgress"}
       aria-hidden="true"
     >
       <span style={{ width: `${value}%` }} />

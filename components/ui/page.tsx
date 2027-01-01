@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "./markup-test-id";
+import styles from "./page.module.css";
 
 const LOOK_CLASS = {
-  onboarding: "onboarding-screen",
-  auth: "auth-screen",
-  survey: "survey-screen",
-  lesson: "lesson-screen",
-  complete: "lesson-complete",
+  onboarding: styles.onboarding,
+  auth: styles.auth,
+  survey: styles.survey,
+  lesson: styles.lesson,
+  complete: styles.complete,
 } as const;
 
 export function Page({
@@ -19,7 +20,7 @@ export function Page({
   children: ReactNode;
 }) {
   return (
-    <div className={LOOK_CLASS[look]} {...markupTestId(testId)}>
+    <div className={LOOK_CLASS[look]} data-look={look} {...markupTestId(testId)}>
       {children}
     </div>
   );

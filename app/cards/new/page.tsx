@@ -1,6 +1,10 @@
+import { Scope } from "@/components/ui";
 import { CreateDeckScreen } from "./(components)/create-deck-screen";
-import "../cards.css";
 
 export default function CreateDeckPage() {
-  return <CreateDeckScreen />;
+  return (
+    <Scope look="cards">
+      <CreateDeckScreen />
+    </Scope>
+  );
 }
