@@ -1,0 +1,53 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 920px;
+  padding-bottom: 12px;
+}
+
+.screen h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.screen [data-variant="lead"] {
+  font-size: 14px;
+}
+
+.screen [data-look="search"] {
+  gap: 0;
+  color: transparent;
+  font-size: 0;
+}
+
+.screen [data-look="search"] input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 18px 0 46px;
+  font-size: 16px;
+  color: var(--foreground);
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Ccircle cx='9' cy='9' r='5.5' stroke='%23696674' stroke-width='1.6'/%3E%3Cpath d='M13.2 13.2 17 17' stroke='%23696674' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 16px 50%;
+}
+
+.screen [data-look="search"] input::placeholder {
+  color: #9a96a3;
+}
+
+@media (min-width: 900px) {
+  .screen {
+    padding-bottom: 0;
+  }
+
+  .screen h1 {
+    font-size: 28px;
+  }
+
+  .screen [data-variant="lead"] {
+    font-size: inherit;
+  }
+}

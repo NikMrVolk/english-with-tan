@@ -28,6 +28,22 @@
   background: var(--green);
 }
 
+.catalog {
+  flex: none;
+  width: 100%;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: #dce8e0;
+  overflow: hidden;
+}
+
+.catalog span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+
 .survey {
   position: relative;
   flex: 1;
