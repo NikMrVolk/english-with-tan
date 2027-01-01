@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx";
+import { markupTestId } from "./markup-test-id";
 
 export type TypographyTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
 
@@ -68,7 +69,7 @@ export function Typography({
   return (
     <Tag
       className={cx(VARIANT_CLASS[variant])}
-      data-testid={testId}
+      {...markupTestId(testId)}
       role={role}
       style={variant === "sectionTitle" ? { fontSize: 22 } : undefined}
     >

@@ -15,6 +15,7 @@ import {
   Stack,
   Typography,
 } from "@/components/ui";
+import { markupTestId } from "@/components/ui/markup-test-id";
 import {
   checkAssembledWord,
   checkChoiceAnswer,
@@ -422,13 +423,13 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
           <Stack look="counts">
             <Card look="count">
               Верно
-              <strong data-testid="lesson-correct-count">
+              <strong {...markupTestId("lesson-correct-count")}>
                 {progress.correctCount}
               </strong>
             </Card>
             <Card look="count">
               Неверно
-              <strong data-testid="lesson-wrong-count">
+              <strong {...markupTestId("lesson-wrong-count")}>
                 {progress.wrongCount}
               </strong>
             </Card>

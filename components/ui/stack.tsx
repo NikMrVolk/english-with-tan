@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { markupTestId } from "./markup-test-id";
 
 const LOOK_CLASS = {
   page: "page-stack",
@@ -32,7 +33,7 @@ export function Stack({
   children: ReactNode;
 }) {
   return (
-    <Tag className={LOOK_CLASS[look]} data-testid={testId}>
+    <Tag className={LOOK_CLASS[look]} {...markupTestId(testId)}>
       {children}
     </Tag>
   );

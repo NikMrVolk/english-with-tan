@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx";
+import { markupTestId } from "./markup-test-id";
 
 export function ResultBanner({
   tone,
@@ -17,7 +18,7 @@ export function ResultBanner({
         tone === "correct" && "is-correct",
         tone === "wrong" && "is-wrong",
       )}
-      data-testid={testId}
+      {...markupTestId(testId)}
       role="status"
     >
       {children}

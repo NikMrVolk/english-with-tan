@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { markupTestId } from "./markup-test-id";
 
 export function Illustration({
   label,
@@ -15,7 +16,7 @@ export function Illustration({
       viewBox="0 0 320 180"
       role="img"
       aria-label={label}
-      data-testid={testId}
+      {...markupTestId(testId)}
     >
       {children}
     </svg>

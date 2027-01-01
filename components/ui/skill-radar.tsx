@@ -1,3 +1,5 @@
+import { markupTestId } from "./markup-test-id";
+
 type SkillAxis = {
   id: string;
   label: string;
@@ -53,7 +55,7 @@ export function SkillRadar({
   const rings = [0.25, 0.5, 0.75, 1];
 
   return (
-    <div className="skill-radar" data-testid={testId}>
+    <div className="skill-radar" {...markupTestId(testId)}>
       <svg
         className="skill-radar-chart"
         viewBox={`0 0 ${size} ${size}`}

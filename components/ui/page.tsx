@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { markupTestId } from "./markup-test-id";
 
 const LOOK_CLASS = {
   onboarding: "onboarding-screen",
@@ -18,7 +19,7 @@ export function Page({
   children: ReactNode;
 }) {
   return (
-    <div className={LOOK_CLASS[look]} data-testid={testId}>
+    <div className={LOOK_CLASS[look]} {...markupTestId(testId)}>
       {children}
     </div>
   );
