@@ -1,0 +1,50 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.list h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: var(--card);
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+}
+
+.item p {
+  margin: 0;
+}
+
+.item p:first-child {
+  margin-bottom: 4px;
+}
+
+.item[data-earned="true"] p:first-child {
+  font-weight: 600;
+}
+
+.mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f3f1ea;
+  color: #b9b3a4;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex: none;
+}
+
+.item[data-earned="true"] .mark {
+  background: #f8efd2;
+  color: #c7922b;
+}

@@ -1,15 +1,17 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { FormattedMessage, useIntl } from "react-intl";
+import { useState, useSyncExternalStore } from "react";
+import { useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
-import { Card } from "@/components/ui/card";
 import { Loading } from "@/components/ui/loading";
-import { Progress } from "@/components/ui/progress";
-import { SkillRadar } from "@/components/ui/skill-radar";
+import { ProfileAchievements } from "@/components/ui/profile-achievements";
+import { ProfileHero } from "@/components/ui/profile-hero";
+import { ProfileMetrics } from "@/components/ui/profile-metrics";
+import { ProfileRadarCard } from "@/components/ui/profile-radar-card";
+import { ProfileStreakCard } from "@/components/ui/profile-streak-card";
 import { Stack } from "@/components/ui/stack";
-import { Typography } from "@/components/ui/typography";
+import { Tabs } from "@/components/ui/tabs";
 import { useLearnECards } from "@/lib/learn-e-cards-storage";
 import {
   getLessonsReadyServerSnapshot,
@@ -24,13 +26,35 @@ import {
   getLearnEProfileServerSnapshot,
   getLearnEProfileSnapshot,
   minskCalendarDate,
+  shiftIsoDate,
   subscribeLearnEProfile,
 } from "@/lib/learn-e-profile";
-import { useLearnEStore } from "@/lib/learn-e-store";
+
+const WEEKDAY_IDS = [
+  "profile.weekday.mon",
+  "profile.weekday.tue",
+  "profile.weekday.wed",
+  "profile.weekday.thu",
+  "profile.weekday.fri",
+  "profile.weekday.sat",
+  "profile.weekday.sun",
+] as const;
+
+function mondayOfWeek(today: string): string {
+  const [year, month, day] = today.split("-").map(Number);
+  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  const offset = weekday === 0 ? -6 : 1 - weekday;
+  return shiftIsoDate(today, offset);
+}
+
+function weekDates(today: string): string[] {
+  const monday = mondayOfWeek(today);
+  return WEEKDAY_IDS.map((_, index) => shiftIsoDate(monday, index));
+}
 
 export function ProfileScreen() {
   const intl = useIntl();
-  const { state } = useLearnEStore();
+  const [tab, setTab] = useState("progress");
   const profile = useSyncExternalStore(
     subscribeLearnEProfile,
     getLearnEProfileSnapshot,
@@ -48,6 +72,10 @@ export function ProfileScreen() {
     getLessonsServerSnapshot,
   );
 
+  function selectTab(id: string) {
+    setTab(id);
+  }
+
   if (!cards.ready || !lessonsReady) {
     return (
       <AppShell>
@@ -56,133 +84,131 @@ export function ProfileScreen() {
     );
   }
 
+  const today = minskCalendarDate();
   const view = buildLearnEProfile({
     lessons,
     cards: cards.state,
     studyDays: profile.state.studyDays,
-    today: minskCalendarDate(),
+    today,
   });
-  const dash = intl.formatMessage({ id: "common.dash" });
-  const surveyLevel = state.survey.level
-    ? intl.formatMessage({ id: `survey.level.${state.survey.level}` })
-    : dash;
-  const surveyGoal = state.survey.goal
-    ? intl.formatMessage({ id: `survey.goal.${state.survey.goal}` })
-    : dash;
+  const studied = new Set(profile.state.studyDays);
+  const days = weekDates(today);
+  const earnedCount = view.achievements.filter((item) => item.earned).length;
+  const levelName = intl.formatMessage({
+    id: `profile.levelName.${view.level.id}`,
+  });
   const radarAxes = view.radar.map((axis) => ({
     ...axis,
     label: intl.formatMessage({ id: `profile.axis.${axis.id}` }),
   }));
+  const streakStarted = view.streakDays > 0;
+  const streakTitle = streakStarted
+    ? intl.formatMessage({ id: "profile.streakStarted" })
+    : intl.formatMessage({ id: "profile.streakEmpty" });
+  const streakLead = streakStarted
+    ? intl.formatMessage({ id: "profile.streakStartedText" })
+    : intl.formatMessage({ id: "profile.streakEmptyText" });
+  const achievementItems = view.achievements.map((item) => {
+    const status = item.earned
+      ? intl.formatMessage({ id: "profile.earned" })
+      : intl.formatMessage({ id: "profile.notEarned" });
+    const title = intl.formatMessage({
+      id: `profile.achievement.${item.id}`,
+    });
+    const lead = item.earned
+      ? intl.formatMessage({ id: "profile.achievementEarnedText" })
+      : intl.formatMessage({ id: "profile.achievementLockedText" });
+    return {
+      id: item.id,
+      title: intl.formatMessage(
+        { id: "profile.achievement" },
+        { status, title },
+      ),
+      lead,
+      earned: item.earned,
+    };
+  });
 
   return (
     <AppShell>
       <Stack testId="profile-screen">
-        <Typography as="h1" variant="title">
-          <FormattedMessage id="nav.profile" />
-        </Typography>
+        <ProfileHero
+          title={intl.formatMessage({ id: "nav.profile" })}
+          lead={intl.formatMessage({ id: "profile.lead" })}
+          level={intl.formatMessage(
+            { id: "profile.level" },
+            { level: levelName },
+          )}
+          points={view.points}
+          pointsLabel={intl.formatMessage({ id: "profile.pointsLabel" })}
+          testId="profile-progress"
+          pointsTestId="profile-points"
+          levelTestId="profile-level"
+        />
         <LearnESaveBanner
           visible={profile.saveFailed}
           testId="profile-save-error"
           text={intl.formatMessage({ id: "save.dayFailed" })}
         />
-        <Card look="stub" as="section">
-          <Typography as="h2">
-            <FormattedMessage id="profile.prototype" />
-          </Typography>
-          <Typography>
-            <FormattedMessage id="profile.prototypeText" />
-          </Typography>
-        </Card>
-        <Card look="stub" as="section" testId="profile-progress">
-          <Typography as="h2">
-            <FormattedMessage id="profile.pointsTitle" />
-          </Typography>
-          <Typography testId="profile-points">
-            <FormattedMessage
-              id="profile.points"
-              values={{ points: view.points }}
+        <ProfileMetrics
+          streakDays={view.streakDays}
+          streakLabel={intl.formatMessage({ id: "profile.streakLabel" })}
+          level={levelName}
+          levelLabel={intl.formatMessage({ id: "profile.levelLabel" })}
+          awards={intl.formatMessage(
+            { id: "profile.achievementsCount" },
+            {
+              earned: earnedCount,
+              total: view.achievements.length,
+            },
+          )}
+          awardsLabel={intl.formatMessage({ id: "profile.achievements" })}
+          testId="profile-metrics"
+          streakTestId="profile-streak"
+        />
+        <Tabs
+          items={[
+            {
+              id: "progress",
+              label: intl.formatMessage({ id: "profile.tab.progress" }),
+            },
+            {
+              id: "achievements",
+              label: intl.formatMessage({ id: "profile.tab.achievements" }),
+            },
+          ]}
+          active={tab}
+          testId="profile-tabs"
+          onSelect={selectTab}
+        />
+        {tab === "progress" ? (
+          <Stack>
+            <ProfileRadarCard
+              title={intl.formatMessage({ id: "profile.radar" })}
+              axes={radarAxes}
+              testId="profile-radar"
+              chartTestId="profile-radar-chart"
             />
-          </Typography>
-          <Typography testId="profile-streak">
-            <FormattedMessage
-              id="profile.streak"
-              values={{ days: view.streakDays }}
+            <ProfileStreakCard
+              title={streakTitle}
+              lead={streakLead}
+              streakDays={view.streakDays}
+              days={days.map((iso, index) => ({
+                iso,
+                label: intl.formatMessage({ id: WEEKDAY_IDS[index] }),
+                done: studied.has(iso),
+                today: iso === today,
+              }))}
+              testId="profile-streak-card"
             />
-          </Typography>
-          <Typography testId="profile-level">
-            <FormattedMessage
-              id="profile.level"
-              values={{
-                level: intl.formatMessage({
-                  id: `profile.levelName.${view.level.id}`,
-                }),
-              }}
-            />
-          </Typography>
-        </Card>
-        <Card look="stub" as="section" testId="profile-radar">
-          <Typography as="h2">
-            <FormattedMessage id="profile.radar" />
-          </Typography>
-          <SkillRadar axes={radarAxes} testId="profile-radar-chart" />
-          {radarAxes.map((axis) => (
-            <Stack key={axis.id} look="section">
-              <Typography testId={`profile-axis-${axis.id}`}>
-                <FormattedMessage
-                  id="profile.axis"
-                  values={{ label: axis.label, value: axis.value }}
-                />
-              </Typography>
-              <Progress value={axis.value} />
-            </Stack>
-          ))}
-        </Card>
-        <Card look="stub" as="section" testId="profile-achievements">
-          <Typography as="h2">
-            <FormattedMessage id="profile.achievements" />
-          </Typography>
-          {view.achievements.map((item) => (
-            <Typography key={item.id} testId={`profile-achievement-${item.id}`}>
-              <FormattedMessage
-                id="profile.achievement"
-                values={{
-                  status: intl.formatMessage({
-                    id: item.earned ? "profile.earned" : "profile.notEarned",
-                  }),
-                  title: intl.formatMessage({
-                    id: `profile.achievement.${item.id}`,
-                  }),
-                }}
-              />
-            </Typography>
-          ))}
-        </Card>
-        <Card look="stub" as="section">
-          <Typography as="h2">
-            <FormattedMessage id="profile.survey" />
-          </Typography>
-          <Typography>
-            <FormattedMessage
-              id="profile.surveyLevel"
-              values={{ level: surveyLevel }}
-            />
-          </Typography>
-          <Typography>
-            <FormattedMessage id="profile.goal" values={{ goal: surveyGoal }} />
-          </Typography>
-          <Typography>
-            <FormattedMessage
-              id="profile.minutes"
-              values={{ minutes: state.survey.minutes ?? dash }}
-            />
-          </Typography>
-          <Typography>
-            <FormattedMessage
-              id="profile.topics"
-              values={{ count: state.survey.topics.length }}
-            />
-          </Typography>
-        </Card>
+          </Stack>
+        ) : (
+          <ProfileAchievements
+            title={intl.formatMessage({ id: "profile.achievementsShort" })}
+            items={achievementItems}
+            testId="profile-achievements"
+          />
+        )}
       </Stack>
     </AppShell>
   );
