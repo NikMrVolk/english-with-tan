@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
-import { AppLink, Card, Stack, Typography } from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Card } from "@/components/ui/card";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import { findCourse } from "@/lib/courses";
 import { lessonsForCourse } from "@/lib/learn-e-lessons";
 import { CourseLessonList } from "./course-lesson-list";

@@ -2,19 +2,17 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
-import {
-  AppLink,
-  Button,
-  Card,
-  Input,
-  Label,
-  Loading,
-  Page,
-  Progress,
-  Row,
-  Stack,
-  Typography,
-} from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Loading } from "@/components/ui/loading";
+import { Page } from "@/components/ui/page";
+import { Progress } from "@/components/ui/progress";
+import { Row } from "@/components/ui/row";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import { markupTestId } from "@/components/ui/markup-test-id";
 import {
   checkAssembledWord,

@@ -4,7 +4,11 @@ import { useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { CourseCardLink } from "@/components/course-card-link";
 import { EmptyState } from "@/components/empty-state";
-import { Button, Input, Label, Stack, Typography } from "@/components/ui";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import { searchCourses } from "@/lib/courses";
 
 export function CoursesScreen() {

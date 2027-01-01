@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LearnEGate } from "@/components/learn-e-gate";
-import { Document } from "@/components/ui";
+import { Document } from "@/components/ui/document";
 import { LearnEStoreProvider } from "@/lib/learn-e-store";
 import "./globals.css";
 

@@ -5,14 +5,12 @@ import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
-import {
-  AppLink,
-  Button,
-  Card,
-  Row,
-  Stack,
-  Typography,
-} from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Row } from "@/components/ui/row";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import {
   canDeleteDeck,
   checkTranslation,

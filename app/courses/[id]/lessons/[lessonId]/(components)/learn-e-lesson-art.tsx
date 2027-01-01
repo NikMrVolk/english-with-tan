@@ -1,4 +1,4 @@
-import { Illustration } from "@/components/ui";
+import { Illustration } from "@/components/ui/illustration";
 import type { LessonArtId } from "@/lib/learn-e-lessons-types";
 
 const FILLS: Record<LessonArtId, string> = {

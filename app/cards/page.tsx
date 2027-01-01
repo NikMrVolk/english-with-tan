@@ -1,4 +1,4 @@
-import { Scope } from "@/components/ui";
+import { Scope } from "@/components/ui/scope";
 import { CardsScreen } from "./(components)/cards-screen";
 
 export default function CardsPage() {

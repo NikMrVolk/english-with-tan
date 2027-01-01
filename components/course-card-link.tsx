@@ -1,4 +1,5 @@
-import { ListRow, Typography } from "@/components/ui";
+import { ListRow } from "@/components/ui/list-row";
+import { Typography } from "@/components/ui/typography";
 import type { Course } from "@/lib/learn-e-types";
 
 export function CourseCardLink({ course }: { course: Course }) {

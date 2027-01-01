@@ -4,15 +4,13 @@ import { useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
-import {
-  AppLink,
-  Button,
-  Input,
-  Label,
-  Row,
-  Stack,
-  Typography,
-} from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Row } from "@/components/ui/row";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import {
   deckProgress,
   learnedCount,

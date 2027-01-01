@@ -4,15 +4,13 @@ import { useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { CourseCardLink } from "@/components/course-card-link";
 import { EmptyState } from "@/components/empty-state";
-import {
-  AppLink,
-  Button,
-  Card,
-  Input,
-  Label,
-  Stack,
-  Typography,
-} from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import { searchCourses } from "@/lib/courses";
 import { useLearnEStore } from "@/lib/learn-e-store";
 

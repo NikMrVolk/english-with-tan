@@ -3,14 +3,12 @@
 import { useSyncExternalStore } from "react";
 import { AppShell } from "@/components/app-shell";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
-import {
-  Card,
-  Loading,
-  Progress,
-  SkillRadar,
-  Stack,
-  Typography,
-} from "@/components/ui";
+import { Card } from "@/components/ui/card";
+import { Loading } from "@/components/ui/loading";
+import { Progress } from "@/components/ui/progress";
+import { SkillRadar } from "@/components/ui/skill-radar";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import { useLearnECards } from "@/lib/learn-e-cards-storage";
 import {
   getLessonsReadyServerSnapshot,

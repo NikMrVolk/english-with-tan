@@ -1,15 +1,13 @@
 "use client";
 
 import { FormEvent } from "react";
-import {
-  AppLink,
-  Button,
-  Card,
-  Input,
-  Label,
-  Page,
-  Typography,
-} from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Page } from "@/components/ui/page";
+import { Typography } from "@/components/ui/typography";
 
 function ignoreAuthAction(event?: FormEvent) {
   event?.preventDefault();

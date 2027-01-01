@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { Loading, Scope } from "@/components/ui";
+import { Loading } from "@/components/ui/loading";
+import { Scope } from "@/components/ui/scope";
 import { DeckResultScreen } from "./(components)/deck-result-screen";
 
 export default function DeckResultPage({

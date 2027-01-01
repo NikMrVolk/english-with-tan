@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { AppShell } from "@/components/app-shell";
-import { Loading } from "@/components/ui";
+import { Loading } from "@/components/ui/loading";
 import { LessonScreen } from "./(components)/lesson-screen";
 
 export default function LessonPage({

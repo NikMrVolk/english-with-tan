@@ -5,7 +5,11 @@ import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
-import { AppLink, Button, Card, Stack, Typography } from "@/components/ui";
+import { AppLink } from "@/components/ui/app-link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Stack } from "@/components/ui/stack";
+import { Typography } from "@/components/ui/typography";
 import { canDeleteDeck, findDeck } from "@/lib/learn-e-cards";
 import { deleteOwnDeck, useLearnECards } from "@/lib/learn-e-cards-storage";
 
