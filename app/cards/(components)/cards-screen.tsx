@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
@@ -37,14 +38,21 @@ function DeckLink({
       <Typography as="h3">{deck.title}</Typography>
       <Typography>{deck.description}</Typography>
       <Typography variant="deckMeta">
-        {deck.origin === "ready" ? "Готовый набор" : "Свой набор"} · выучено{" "}
-        {learned} из {total}
+        <FormattedMessage
+          id={deck.origin === "ready" ? "cards.readyDeck" : "cards.ownDeck"}
+        />{" "}
+        ·{" "}
+        <FormattedMessage
+          id="cards.learnedOf"
+          values={{ learned, total }}
+        />
       </Typography>
     </AppLink>
   );
 }
 
 export function CardsScreen() {
+  const intl = useIntl();
   const { ready, state, saveFailed } = useLearnECards();
   const [query, setQuery] = useState("");
   const decks = useMemo(() => searchDecks(state, query), [state, query]);
@@ -56,40 +64,42 @@ export function CardsScreen() {
     <AppShell>
       <Stack testId="cards-screen">
         <Typography as="h1" variant="title">
-          Карточки
+          <FormattedMessage id="nav.cards" />
         </Typography>
         <Typography variant="lead">
-          Готовые наборы и свои колоды. Прогресс хранится только в этом браузере.
+          <FormattedMessage id="cards.lead" />
         </Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
         <Row look="toolbar">
           <Label look="search">
-            Поиск по наборам
+            <FormattedMessage id="cards.search" />
             <Input
               testId="cards-search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Название или описание"
+              placeholder={intl.formatMessage({ id: "cards.searchPlaceholder" })}
             />
           </Label>
           <AppLink href="/cards/new" variant="primary" testId="cards-create">
-            Создать набор
+            <FormattedMessage id="cards.create" />
           </AppLink>
         </Row>
         {!ready && (
-          <Typography variant="note">Загружаем наборы.</Typography>
+          <Typography variant="note">
+            <FormattedMessage id="cards.loading" />
+          </Typography>
         )}
         {ready && searching && decks.length === 0 && (
           <EmptyState
-            title="Ничего не нашлось"
-            text="По этому запросу наборов нет. Сбрось поиск и посмотри список целиком."
+            title={intl.formatMessage({ id: "common.emptySearchTitle" })}
+            text={intl.formatMessage({ id: "cards.emptySearch" })}
             action={
               <Button
                 variant="primary"
                 testId="cards-search-reset"
                 onClick={() => setQuery("")}
               >
-                Сбросить поиск
+                <FormattedMessage id="common.resetSearch" />
               </Button>
             }
           />
@@ -98,7 +108,9 @@ export function CardsScreen() {
           <>
             {readyDecks.length > 0 && (
               <Stack look="section" as="section">
-                <Typography as="h2">Готовые наборы</Typography>
+                <Typography as="h2">
+                  <FormattedMessage id="cards.ready" />
+                </Typography>
                 <Stack look="grid">
                   {readyDecks.map((deck) => (
                     <DeckLink
@@ -113,11 +125,13 @@ export function CardsScreen() {
             )}
             {(ownDecks.length > 0 || !searching) && (
               <Stack look="section" as="section">
-                <Typography as="h2">Свои наборы</Typography>
+                <Typography as="h2">
+                  <FormattedMessage id="cards.own" />
+                </Typography>
                 {ownDecks.length === 0 ? (
                   <EmptyState
-                    title="Своих наборов пока нет"
-                    text="Собери колоду из своих терминов и определений."
+                    title={intl.formatMessage({ id: "cards.ownEmptyTitle" })}
+                    text={intl.formatMessage({ id: "cards.ownEmptyText" })}
                   />
                 ) : (
                   <Stack look="grid">

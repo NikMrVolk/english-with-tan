@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { IntlProviderHost } from "@/components/intl-provider";
 import { LearnEGate } from "@/components/learn-e-gate";
 import { Document } from "@/components/ui/document";
 import { LearnEStoreProvider } from "@/lib/learn-e-store";
+import ruMessages from "@/messages/ru.json";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,7 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Learn E",
-  description: "Локальный прототип курсов и карточек английского",
+  description: ruMessages["meta.description"],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,9 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ru"
       fontClassName={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <LearnEStoreProvider>
-        <LearnEGate>{children}</LearnEGate>
-      </LearnEStoreProvider>
+      <IntlProviderHost locale="ru" messages={ruMessages}>
+        <LearnEStoreProvider>
+          <LearnEGate>{children}</LearnEGate>
+        </LearnEStoreProvider>
+      </IntlProviderHost>
     </Document>
   );
 }

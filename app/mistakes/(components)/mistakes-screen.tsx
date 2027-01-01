@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
@@ -79,6 +80,7 @@ function persistVisibleMistake(mistake: LearnEMistake): boolean {
 }
 
 function MistakeRetryCard({ mistake }: { mistake: LearnEMistake }) {
+  const intl = useIntl();
   const [answer, setAnswer] = useState("");
   const [wrong, setWrong] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -119,22 +121,27 @@ function MistakeRetryCard({ mistake }: { mistake: LearnEMistake }) {
 
   const title =
     mistake.source === "lesson" ? mistake.prompt : mistake.term;
-  const given = mistake.given || "пустой ответ";
+  const given =
+    mistake.given || intl.formatMessage({ id: "mistakes.emptyAnswer" });
 
   return (
     <Card look="stub" as="section" testId={`mistake-${mistake.id}`}>
       <Typography as="h2">
-        {mistake.source === "lesson" ? "Ошибка урока" : "Ошибка карточки"}
+        <FormattedMessage
+          id={mistake.source === "lesson" ? "mistakes.lesson" : "mistakes.card"}
+        />
       </Typography>
       <Typography testId={`mistake-prompt-${mistake.id}`}>{title}</Typography>
-      <Typography variant="note">Твой ответ: {given}</Typography>
+      <Typography variant="note">
+        <FormattedMessage id="mistakes.given" values={{ answer: given }} />
+      </Typography>
       <Label look="search">
-        Повтор ответа
+        <FormattedMessage id="mistakes.retry" />
         <Input
           testId={`mistake-retry-input-${mistake.id}`}
           value={answer}
           onChange={(event) => changeAnswer(event.target.value)}
-          placeholder="Напиши ответ ещё раз"
+          placeholder={intl.formatMessage({ id: "mistakes.retryPlaceholder" })}
         />
       </Label>
       <Button
@@ -142,11 +149,14 @@ function MistakeRetryCard({ mistake }: { mistake: LearnEMistake }) {
         testId={`mistake-retry-submit-${mistake.id}`}
         onClick={submitRetry}
       >
-        Проверить повтор
+        <FormattedMessage id="mistakes.checkRetry" />
       </Button>
       {wrong ? (
         <Typography variant="error" testId={`mistake-retry-wrong-${mistake.id}`}>
-          Неверно. Правильный текст: {mistake.expected}
+          <FormattedMessage
+            id="mistakes.retryWrong"
+            values={{ text: mistake.expected }}
+          />
         </Typography>
       ) : null}
       <LearnESaveBanner
@@ -158,6 +168,7 @@ function MistakeRetryCard({ mistake }: { mistake: LearnEMistake }) {
 }
 
 export function MistakesScreen() {
+  const intl = useIntl();
   const mistakes = useLearnEMistakes();
   const profile = useSyncExternalStore(
     subscribeLearnEProfile,
@@ -189,7 +200,7 @@ export function MistakesScreen() {
     <AppShell>
       <Stack testId="mistakes-screen">
         <Typography as="h1" variant="title">
-          Ошибки
+          <FormattedMessage id="nav.mistakes" />
         </Typography>
         <LearnESaveBanner
           visible={mistakes.saveFailed}
@@ -198,12 +209,12 @@ export function MistakesScreen() {
         <LearnESaveBanner
           visible={profile.saveFailed}
           testId="mistakes-day-save-error"
-          text="Браузер не сохранил учебный день. Серия не записана."
+          text={intl.formatMessage({ id: "save.dayFailed" })}
         />
         {visible.length === 0 ? (
           <EmptyState
-            title="Ошибок пока нет"
-            text="Когда появятся неверные ответы уроков или карточек, они будут здесь."
+            title={intl.formatMessage({ id: "mistakes.emptyTitle" })}
+            text={intl.formatMessage({ id: "mistakes.emptyText" })}
           />
         ) : (
           <Stack look="section" testId="mistakes-list">

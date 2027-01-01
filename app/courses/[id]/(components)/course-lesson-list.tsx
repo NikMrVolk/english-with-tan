@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { FormattedMessage } from "react-intl";
 import { AppLink } from "@/components/ui/app-link";
 import { Card } from "@/components/ui/card";
 import { Stack } from "@/components/ui/stack";
@@ -17,6 +18,16 @@ import {
   writeLessonProgress,
   emptyLessonProgress,
 } from "@/lib/learn-e-lessons-storage";
+
+function lessonStatusId(completed: boolean, started: boolean) {
+  if (completed) {
+    return "course.completed";
+  }
+  if (started) {
+    return "course.continue";
+  }
+  return "course.open";
+}
 
 export function CourseLessonList({ courseId }: { courseId: string }) {
   const ready = useSyncExternalStore(
@@ -41,7 +52,7 @@ export function CourseLessonList({ courseId }: { courseId: string }) {
   if (!ready) {
     return (
       <Typography variant="meta" testId="course-lessons-loading">
-        Загружаем уроки.
+        <FormattedMessage id="course.loadingLessons" />
       </Typography>
     );
   }
@@ -49,7 +60,7 @@ export function CourseLessonList({ courseId }: { courseId: string }) {
   if (!first) {
     return (
       <Typography variant="meta" testId="course-lessons-empty">
-        Уроки этого курса появятся позже.
+        <FormattedMessage id="course.emptyLessons" />
       </Typography>
     );
   }
@@ -64,17 +75,15 @@ export function CourseLessonList({ courseId }: { courseId: string }) {
         testId="course-start-lesson"
         onClick={() => restartIfCompleted(first.id, firstProgress.completed)}
       >
-        Начать урок
+        <FormattedMessage id="course.startLesson" />
       </AppLink>
       <Stack look="lessons">
         {lessons.map((lesson) => {
           const progress = readLessonProgress(state, courseId, lesson.id);
-          let status = "Открыть";
-          if (progress.completed) {
-            status = "Пройден";
-          } else if (progress.currentIndex > 0 || progress.attempts.length > 0) {
-            status = "Продолжить";
-          }
+          const started =
+            progress.currentIndex > 0 || progress.attempts.length > 0;
+          const statusId = lessonStatusId(progress.completed, started);
+          const actionId = progress.completed ? "course.repeat" : statusId;
 
           return (
             <Card
@@ -85,7 +94,9 @@ export function CourseLessonList({ courseId }: { courseId: string }) {
             >
               <Typography as="h2">{lesson.title}</Typography>
               <Typography variant="meta">{lesson.summary}</Typography>
-              <Typography variant="meta">{status}</Typography>
+              <Typography variant="meta">
+                <FormattedMessage id={statusId} />
+              </Typography>
               <AppLink
                 href={`/courses/${courseId}/lessons/${lesson.id}`}
                 variant="secondary"
@@ -94,7 +105,7 @@ export function CourseLessonList({ courseId }: { courseId: string }) {
                   restartIfCompleted(lesson.id, progress.completed)
                 }
               >
-                {status === "Пройден" ? "Пройти ещё раз" : status}
+                <FormattedMessage id={actionId} />
               </AppLink>
             </Card>
           );

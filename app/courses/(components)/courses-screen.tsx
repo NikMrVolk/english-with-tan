@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { CourseCardLink } from "@/components/course-card-link";
 import { EmptyState } from "@/components/empty-state";
@@ -12,6 +13,7 @@ import { Typography } from "@/components/ui/typography";
 import { searchCourses } from "@/lib/courses";
 
 export function CoursesScreen() {
+  const intl = useIntl();
   const [query, setQuery] = useState("");
   const courses = useMemo(() => searchCourses(query), [query]);
 
@@ -19,32 +21,31 @@ export function CoursesScreen() {
     <AppShell>
       <Stack testId="courses-screen">
         <Typography as="h1" variant="title">
-          Курсы
+          <FormattedMessage id="nav.courses" />
         </Typography>
         <Typography variant="lead">
-          Несколько своих маршрутов. Выбери курс из списка и прочитай его
-          описание.
+          <FormattedMessage id="courses.lead" />
         </Typography>
         <Label look="search">
-          Поиск по каталогу
+          <FormattedMessage id="courses.search" />
           <Input
             testId="courses-search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Название или тема"
+            placeholder={intl.formatMessage({ id: "common.searchPlaceholder" })}
           />
         </Label>
         {courses.length === 0 ? (
           <EmptyState
-            title="Ничего не нашлось"
-            text="По этому запросу курсов нет. Сбрось поиск и посмотри каталог целиком."
+            title={intl.formatMessage({ id: "common.emptySearchTitle" })}
+            text={intl.formatMessage({ id: "common.emptyCourses" })}
             action={
               <Button
                 variant="primary"
                 testId="courses-search-reset"
                 onClick={() => setQuery("")}
               >
-                Сбросить поиск
+                <FormattedMessage id="common.resetSearch" />
               </Button>
             }
           />

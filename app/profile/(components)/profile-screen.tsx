@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
 import { Card } from "@/components/ui/card";
@@ -27,23 +28,8 @@ import {
 } from "@/lib/learn-e-profile";
 import { useLearnEStore } from "@/lib/learn-e-store";
 
-const LEVEL_LABEL: Record<string, string> = {
-  starter: "Только начинаю",
-  basic: "Знаю простые фразы",
-  middle: "Могу поддержать разговор",
-  upper: "Читаю и пишу уверенно",
-  fluent: "Свободно пользуюсь языком",
-};
-
-const GOAL_LABEL: Record<string, string> = {
-  talk: "Общение",
-  work: "Работа",
-  study: "Учёба",
-  travel: "Поездки",
-  other: "Другое",
-};
-
 export function ProfileScreen() {
+  const intl = useIntl();
   const { state } = useLearnEStore();
   const profile = useSyncExternalStore(
     subscribeLearnEProfile,
@@ -76,61 +62,126 @@ export function ProfileScreen() {
     studyDays: profile.state.studyDays,
     today: minskCalendarDate(),
   });
+  const dash = intl.formatMessage({ id: "common.dash" });
+  const surveyLevel = state.survey.level
+    ? intl.formatMessage({ id: `survey.level.${state.survey.level}` })
+    : dash;
+  const surveyGoal = state.survey.goal
+    ? intl.formatMessage({ id: `survey.goal.${state.survey.goal}` })
+    : dash;
+  const radarAxes = view.radar.map((axis) => ({
+    ...axis,
+    label: intl.formatMessage({ id: `profile.axis.${axis.id}` }),
+  }));
+
   return (
     <AppShell>
       <Stack testId="profile-screen">
         <Typography as="h1" variant="title">
-          Профиль
+          <FormattedMessage id="nav.profile" />
         </Typography>
         <LearnESaveBanner
           visible={profile.saveFailed}
           testId="profile-save-error"
-          text="Браузер не сохранил учебный день. Серия не записана."
+          text={intl.formatMessage({ id: "save.dayFailed" })}
         />
         <Card look="stub" as="section">
-          <Typography as="h2">Локальный прототип</Typography>
+          <Typography as="h2">
+            <FormattedMessage id="profile.prototype" />
+          </Typography>
           <Typography>
-            Аккаунта нет. Ответы опроса хранятся только в этом браузере.
+            <FormattedMessage id="profile.prototypeText" />
           </Typography>
         </Card>
         <Card look="stub" as="section" testId="profile-progress">
-          <Typography as="h2">Баллы и серия</Typography>
-          <Typography testId="profile-points">Баллы: {view.points}</Typography>
+          <Typography as="h2">
+            <FormattedMessage id="profile.pointsTitle" />
+          </Typography>
+          <Typography testId="profile-points">
+            <FormattedMessage
+              id="profile.points"
+              values={{ points: view.points }}
+            />
+          </Typography>
           <Typography testId="profile-streak">
-            Серия дней: {view.streakDays}
+            <FormattedMessage
+              id="profile.streak"
+              values={{ days: view.streakDays }}
+            />
           </Typography>
           <Typography testId="profile-level">
-            Уровень: {view.level.label}
+            <FormattedMessage
+              id="profile.level"
+              values={{
+                level: intl.formatMessage({
+                  id: `profile.levelName.${view.level.id}`,
+                }),
+              }}
+            />
           </Typography>
         </Card>
         <Card look="stub" as="section" testId="profile-radar">
-          <Typography as="h2">Радар навыков</Typography>
-          <SkillRadar axes={view.radar} testId="profile-radar-chart" />
-          {view.radar.map((axis) => (
+          <Typography as="h2">
+            <FormattedMessage id="profile.radar" />
+          </Typography>
+          <SkillRadar axes={radarAxes} testId="profile-radar-chart" />
+          {radarAxes.map((axis) => (
             <Stack key={axis.id} look="section">
               <Typography testId={`profile-axis-${axis.id}`}>
-                {axis.label}: {axis.value}
+                <FormattedMessage
+                  id="profile.axis"
+                  values={{ label: axis.label, value: axis.value }}
+                />
               </Typography>
               <Progress value={axis.value} />
             </Stack>
           ))}
         </Card>
         <Card look="stub" as="section" testId="profile-achievements">
-          <Typography as="h2">Достижения</Typography>
+          <Typography as="h2">
+            <FormattedMessage id="profile.achievements" />
+          </Typography>
           {view.achievements.map((item) => (
             <Typography key={item.id} testId={`profile-achievement-${item.id}`}>
-              {item.earned ? "Есть" : "Пока нет"}: {item.title}
+              <FormattedMessage
+                id="profile.achievement"
+                values={{
+                  status: intl.formatMessage({
+                    id: item.earned ? "profile.earned" : "profile.notEarned",
+                  }),
+                  title: intl.formatMessage({
+                    id: `profile.achievement.${item.id}`,
+                  }),
+                }}
+              />
             </Typography>
           ))}
         </Card>
         <Card look="stub" as="section">
-          <Typography as="h2">Ответы опроса</Typography>
-          <Typography>
-            Уровень: {LEVEL_LABEL[state.survey.level ?? ""] ?? "—"}
+          <Typography as="h2">
+            <FormattedMessage id="profile.survey" />
           </Typography>
-          <Typography>Цель: {GOAL_LABEL[state.survey.goal ?? ""] ?? "—"}</Typography>
-          <Typography>Минуты в день: {state.survey.minutes ?? "—"}</Typography>
-          <Typography>Темы: {state.survey.topics.length}</Typography>
+          <Typography>
+            <FormattedMessage
+              id="profile.surveyLevel"
+              values={{ level: surveyLevel }}
+            />
+          </Typography>
+          <Typography>
+            <FormattedMessage id="profile.goal" values={{ goal: surveyGoal }} />
+          </Typography>
+          <Typography>
+            <FormattedMessage
+              id="profile.minutes"
+              values={{ minutes: state.survey.minutes ?? dash }}
+            />
+          </Typography>
+          <Typography>
+            <FormattedMessage
+              id="profile.topics"
+              values={{ count: state.survey.topics.length }}
+            />
+          </Typography>
         </Card>
       </Stack>
     </AppShell>

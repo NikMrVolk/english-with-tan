@@ -209,14 +209,14 @@ export function normalizeDraftText(value: string): string {
 
 export function validateDeckDraft(draft: LearnEDeckDraft): string | null {
   if (!normalizeDraftText(draft.title)) {
-    return "Укажи название набора.";
+    return "cards.error.title";
   }
   if (draft.cards.length === 0) {
-    return "Добавь хотя бы одну карточку.";
+    return "cards.error.empty";
   }
   for (const card of draft.cards) {
     if (!normalizeDraftText(card.term) || !normalizeDraftText(card.definition)) {
-      return "У каждой карточки нужны термин и определение.";
+      return "cards.error.cardFields";
     }
   }
   return null;
@@ -224,7 +224,7 @@ export function validateDeckDraft(draft: LearnEDeckDraft): string | null {
 
 export function validateCardDraft(draft: LearnECardDraft): string | null {
   if (!normalizeDraftText(draft.term) || !normalizeDraftText(draft.definition)) {
-    return "Заполни термин и определение.";
+    return "cards.error.cardDraft";
   }
   return null;
 }
