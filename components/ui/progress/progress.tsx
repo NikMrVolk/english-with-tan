@@ -5,13 +5,32 @@ export function Progress({
   look = "survey",
 }: {
   value: number;
-  look?: "survey" | "lesson";
+  look?: "survey" | "lesson" | "deck";
 }) {
-  const survey = look === "survey";
+  if (look === "survey") {
+    return (
+      <div
+        className={styles.survey}
+        data-look="surveyProgress"
+        aria-hidden="true"
+      >
+        <span style={{ width: `${value}%` }} />
+      </div>
+    );
+  }
+
+  if (look === "deck") {
+    return (
+      <div className={styles.deck} data-look="deckProgress" aria-hidden="true">
+        <span style={{ width: `${value}%` }} />
+      </div>
+    );
+  }
+
   return (
     <div
-      className={survey ? styles.survey : styles.lesson}
-      data-look={survey ? "surveyProgress" : "lessonProgress"}
+      className={styles.lesson}
+      data-look="lessonProgress"
       aria-hidden="true"
     >
       <span style={{ width: `${value}%` }} />
