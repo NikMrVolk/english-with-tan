@@ -1,0 +1,36 @@
+const CARD_TRANSCRIPTIONS: Record<string, string> = {
+  kettle: "/ˈket.əl/",
+  skillet: "/ˈskɪl.ɪt/",
+  leftovers: "/ˈleftˌoʊ.vɚz/",
+  simmer: "/ˈsɪm.ɚ/",
+  cupboard: "/ˈkʌb.ɚd/",
+  rinse: "/rɪns/",
+  charger: "/ˈtʃɑr.dʒɚ/",
+  aisle: "/aɪl/",
+  layover: "/ˈleɪˌoʊ.vɚ/",
+  receipt: "/rɪˈsit/",
+  timetable: "/ˈtaɪmˌteɪ.bəl/",
+  platform: "/ˈplæt.fɔrm/",
+  agenda: "/əˈdʒen.də/",
+  mute: "/mjut/",
+  "follow-up": "/ˈfɑ.loʊˌʌp/",
+  deadline: "/ˈded.laɪn/",
+  recap: "/ˈri.kæp/",
+  slot: "/slɑt/",
+  dairy: "/ˈder.i/",
+  checkout: "/ˈtʃek.aʊt/",
+  basket: "/ˈbæs.kɪt/",
+  discount: "/ˈdɪs.kaʊnt/",
+  cashier: "/kæˈʃɪr/",
+  "carrier bag": "/ˈkær.i.ɚ bæɡ/",
+  pavement: "/ˈpeɪv.mənt/",
+  lantern: "/ˈlæn.tɚn/",
+  shortcut: "/ˈʃɔrt.kʌt/",
+  drizzle: "/ˈdrɪz.əl/",
+  crossing: "/ˈkrɔ.sɪŋ/",
+  bench: "/bentʃ/",
+};
+
+export function cardTranscription(term: string) {
+  return CARD_TRANSCRIPTIONS[term] ?? "";
+}

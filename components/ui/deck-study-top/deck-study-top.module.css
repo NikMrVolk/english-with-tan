@@ -1,0 +1,51 @@
+.top {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+}
+
+.back a {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: white;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: #040018;
+  box-shadow: var(--shadow);
+  position: relative;
+  font-weight: 600;
+}
+
+.back a span:first-child {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.back a span:last-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.progress {
+  min-width: 0;
+}
+
+.top [data-variant="deckMeta"] {
+  margin: 0;
+  min-width: 42px;
+  color: #373346;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
