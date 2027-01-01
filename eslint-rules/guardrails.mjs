@@ -381,8 +381,14 @@ function sameFolderExportName(specifier) {
   return stripModuleExtension(rest);
 }
 
-function isAllowedComponentFolderIndex(filename, specifier) {
+function isAllowedComponentFolderIndex(filename, specifier, node) {
   if (!isIndexFile(filename)) {
+    return false;
+  }
+  if (node?.type === "ExportAllDeclaration") {
+    return false;
+  }
+  if (!node?.specifiers || node.specifiers.length !== 1) {
     return false;
   }
   const exportName = sameFolderExportName(specifier);
@@ -429,8 +435,17 @@ export const noBarrelReexport = {
     schema: [],
   },
   create(context) {
+    let indexReexportCount = 0;
+
     function reportReexport(node, specifier) {
-      if (isAllowedComponentFolderIndex(context.filename, specifier)) {
+      if (isIndexFile(context.filename)) {
+        indexReexportCount += 1;
+        if (indexReexportCount > 1) {
+          context.report({ node, messageId: "barrel" });
+          return;
+        }
+      }
+      if (isAllowedComponentFolderIndex(context.filename, specifier, node)) {
         return;
       }
       context.report({ node, messageId: "barrel" });

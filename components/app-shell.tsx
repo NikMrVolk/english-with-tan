@@ -4,7 +4,10 @@ import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { AppLink } from "@/components/ui/app-link";
 import { Loading } from "@/components/ui/loading";
-import { Main, Nav, Shell, Sidebar } from "@/components/ui/shell";
+import { Main } from "@/components/ui/main";
+import { Nav } from "@/components/ui/nav";
+import { Shell } from "@/components/ui/shell";
+import { Sidebar } from "@/components/ui/sidebar";
 import { Typography } from "@/components/ui/typography";
 
 const LINKS = [

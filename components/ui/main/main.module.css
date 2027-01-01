@@ -1,0 +1,10 @@
+.main {
+  min-height: 100vh;
+  padding: 20px 16px var(--shell-main-padding-bottom);
+}
+
+@media (min-width: 900px) {
+  .main {
+    padding: var(--shell-main-padding);
+  }
+}
