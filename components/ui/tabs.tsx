@@ -1,3 +1,5 @@
+import { markupTestId } from "./markup-test-id";
+
 export function Tabs({
   items,
   active,
@@ -10,7 +12,7 @@ export function Tabs({
   onSelect?: (id: string) => void;
 }) {
   return (
-    <div className="tabs" role="tablist" data-testid={testId}>
+    <div className="tabs" role="tablist" {...markupTestId(testId)}>
       {items.map((item) => (
         <button
           key={item.id}

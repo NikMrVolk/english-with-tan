@@ -1,5 +1,6 @@
 import type { FormEventHandler, ReactNode } from "react";
 import { cx } from "./cx";
+import { markupTestId } from "./markup-test-id";
 
 const LOOK_CLASS = {
   auth: "auth-card",
@@ -44,14 +45,14 @@ export function Card({
 
   if (Tag === "form") {
     return (
-      <form className={className} data-testid={testId} onSubmit={onSubmit}>
+      <form className={className} {...markupTestId(testId)} onSubmit={onSubmit}>
         {children}
       </form>
     );
   }
 
   return (
-    <Tag className={className} data-testid={testId}>
+    <Tag className={className} {...markupTestId(testId)}>
       {children}
     </Tag>
   );

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { markupTestId } from "./markup-test-id";
 
 export function ListRow({
   href,
@@ -15,7 +16,7 @@ export function ListRow({
   children: ReactNode;
 }) {
   return (
-    <Link href={href} className="list-row" data-testid={testId}>
+    <Link href={href} className="list-row" {...markupTestId(testId)}>
       {mark ? (
         <span className="list-row-mark" aria-hidden="true">
           {mark}

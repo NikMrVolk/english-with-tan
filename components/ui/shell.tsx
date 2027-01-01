@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx";
+import { markupTestId } from "./markup-test-id";
 
 export function Shell({
   children,
@@ -19,7 +20,7 @@ export function Sidebar({
   children: ReactNode;
 }) {
   return (
-    <aside className="app-sidebar" data-testid={testId}>
+    <aside className="app-sidebar" {...markupTestId(testId)}>
       {children}
     </aside>
   );
@@ -41,7 +42,7 @@ export function Nav({
   return (
     <nav
       className={look === "bottom" ? "app-bottom-nav" : "sidebar-nav"}
-      data-testid={testId}
+      {...markupTestId(testId)}
     >
       {children}
     </nav>

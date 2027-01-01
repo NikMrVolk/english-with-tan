@@ -1,4 +1,5 @@
 import type { ChangeEventHandler } from "react";
+import { markupTestId } from "./markup-test-id";
 
 export function Textarea({
   value,
@@ -9,5 +10,5 @@ export function Textarea({
   testId?: string;
   onChange?: ChangeEventHandler<HTMLTextAreaElement>;
 }) {
-  return <textarea value={value} data-testid={testId} onChange={onChange} />;
+  return <textarea value={value} {...markupTestId(testId)} onChange={onChange} />;
 }

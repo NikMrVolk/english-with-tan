@@ -1,6 +1,7 @@
 import type { MouseEventHandler, ReactNode } from "react";
 import Link from "next/link";
 import { cx } from "./cx";
+import { markupTestId } from "./markup-test-id";
 
 export type AppLinkVariant =
   | "primary"
@@ -61,7 +62,7 @@ export function AppLink({
     <Link
       href={href}
       className={linkClassName(variant, navPlace, active)}
-      data-testid={testId}
+      {...markupTestId(testId)}
       onClick={onClick}
     >
       {children}

@@ -1,5 +1,6 @@
 import type { MouseEventHandler, ReactNode } from "react";
 import { cx } from "./cx";
+import { markupTestId } from "./markup-test-id";
 
 export type ButtonVariant =
   | "primary"
@@ -57,7 +58,7 @@ export function Button({
         tone === "correct" && "is-correct",
         tone === "wrong" && "is-wrong",
       )}
-      data-testid={testId}
+      {...markupTestId(testId)}
       onClick={onClick}
     >
       {children}

@@ -1,5 +1,6 @@
 import type { ChangeEventHandler } from "react";
 import { cx } from "./cx";
+import { markupTestId } from "./markup-test-id";
 
 export function Input({
   look = "default",
@@ -31,7 +32,7 @@ export function Input({
       placeholder={placeholder}
       disabled={disabled}
       autoComplete={autoComplete}
-      data-testid={testId}
+      {...markupTestId(testId)}
       onChange={onChange}
     />
   );
