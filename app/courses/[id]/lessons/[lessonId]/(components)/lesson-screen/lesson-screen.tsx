@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { findCourse } from "@/lib/courses";
 import { findLesson } from "@/lib/learn-e-lessons";
-import { LearnELessonPlayer } from "./learn-e-lesson-player";
+import { LearnELessonPlayer } from "../learn-e-lesson-player";
 
 export async function LessonScreen({
   params,
