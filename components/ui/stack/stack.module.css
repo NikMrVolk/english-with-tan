@@ -140,6 +140,34 @@
   gap: 10px;
 }
 
+.mistakes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 920px;
+  padding-bottom: 8px;
+}
+
+@media (max-width: 899px) {
+  .mistakes h1 {
+    font-size: 24px;
+  }
+
+  .mistakes [data-variant="lead"] {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .mistakes label[data-look="search"] {
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .mistakes label[data-look="search"] input {
+    min-height: 44px;
+  }
+}
+
 @media (min-width: 900px) {
   .art {
     min-height: 320px;

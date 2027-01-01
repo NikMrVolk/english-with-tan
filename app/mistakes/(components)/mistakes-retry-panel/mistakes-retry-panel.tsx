@@ -1,46 +1,34 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import { AppShell } from "@/components/app-shell";
-import { EmptyState } from "@/components/empty-state";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
+import { AppLink } from "@/components/ui/app-link";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loading } from "@/components/ui/loading";
-import { Stack } from "@/components/ui/stack";
+import { MistakesRetryCard } from "@/components/ui/mistakes-retry-card";
 import { Typography } from "@/components/ui/typography";
 import {
-  getLessonsReadyServerSnapshot,
-  getLessonsReadySnapshot,
-  getLessonsServerSnapshot,
   getLessonsSnapshot,
   readLessonProgress,
-  subscribeLessons,
-  subscribeLessonsReady,
   writeLessonProgress,
 } from "@/lib/learn-e-lessons-storage";
-import { listVisibleMistakes } from "@/lib/learn-e-mistakes";
 import {
   recordCardMistake,
   recordLessonMistake,
   retryCardMistake,
   retryLessonMistake,
-  useLearnEMistakes,
 } from "@/lib/learn-e-mistakes-storage";
 import type {
   LearnEMistake,
   LessonMistake,
 } from "@/lib/learn-e-mistakes-types";
+import { markStudyDay, minskCalendarDate } from "@/lib/learn-e-profile";
 import {
-  getLearnEProfileServerSnapshot,
-  getLearnEProfileSnapshot,
-  markStudyDay,
-  minskCalendarDate,
-  subscribeLearnEProfile,
-} from "@/lib/learn-e-profile";
+  mistakeKindMessageId,
+  mistakeTitle,
+} from "../mistakes-screen/mistakes-select";
 
 function markLessonRetryCorrect(mistake: LessonMistake, given: string) {
   const progress = readLessonProgress(
@@ -79,7 +67,15 @@ function persistVisibleMistake(mistake: LearnEMistake): boolean {
   });
 }
 
-function MistakeRetryCard({ mistake }: { mistake: LearnEMistake }) {
+export function MistakesRetryPanel({
+  mistake,
+  relatedLabel,
+  relatedHref,
+}: {
+  mistake: LearnEMistake;
+  relatedLabel: string;
+  relatedHref: string;
+}) {
   const intl = useIntl();
   const [answer, setAnswer] = useState("");
   const [wrong, setWrong] = useState(false);
@@ -119,22 +115,30 @@ function MistakeRetryCard({ mistake }: { mistake: LearnEMistake }) {
     setWrong(true);
   }
 
-  const title =
-    mistake.source === "lesson" ? mistake.prompt : mistake.term;
   const given =
     mistake.given || intl.formatMessage({ id: "mistakes.emptyAnswer" });
 
   return (
-    <Card look="stub" as="section" testId={`mistake-${mistake.id}`}>
+    <MistakesRetryCard testId={`mistake-${mistake.id}`}>
       <Typography as="h2">
-        <FormattedMessage
-          id={mistake.source === "lesson" ? "mistakes.lesson" : "mistakes.card"}
-        />
+        <FormattedMessage id="mistakes.currentRetry" />
       </Typography>
-      <Typography testId={`mistake-prompt-${mistake.id}`}>{title}</Typography>
+      <Typography variant="kicker">
+        <FormattedMessage id={mistakeKindMessageId(mistake)} />
+      </Typography>
+      <Typography testId={`mistake-prompt-${mistake.id}`} variant="prompt">
+        {mistakeTitle(mistake)}
+      </Typography>
       <Typography variant="note">
         <FormattedMessage id="mistakes.given" values={{ answer: given }} />
       </Typography>
+      <AppLink
+        href={relatedHref}
+        variant="text"
+        testId={`mistake-related-${mistake.id}`}
+      >
+        {relatedLabel}
+      </AppLink>
       <Label look="search">
         <FormattedMessage id="mistakes.retry" />
         <Input
@@ -163,67 +167,6 @@ function MistakeRetryCard({ mistake }: { mistake: LearnEMistake }) {
         visible={saveFailed}
         testId={`mistake-save-error-${mistake.id}`}
       />
-    </Card>
-  );
-}
-
-export function MistakesScreen() {
-  const intl = useIntl();
-  const mistakes = useLearnEMistakes();
-  const profile = useSyncExternalStore(
-    subscribeLearnEProfile,
-    getLearnEProfileSnapshot,
-    getLearnEProfileServerSnapshot,
-  );
-  const lessonsReady = useSyncExternalStore(
-    subscribeLessonsReady,
-    getLessonsReadySnapshot,
-    getLessonsReadyServerSnapshot,
-  );
-  const lessons = useSyncExternalStore(
-    subscribeLessons,
-    getLessonsSnapshot,
-    getLessonsServerSnapshot,
-  );
-
-  if (!mistakes.ready || !lessonsReady) {
-    return (
-      <AppShell>
-        <Loading />
-      </AppShell>
-    );
-  }
-
-  const visible = listVisibleMistakes(mistakes.state, lessons);
-
-  return (
-    <AppShell>
-      <Stack testId="mistakes-screen">
-        <Typography as="h1" variant="title">
-          <FormattedMessage id="nav.mistakes" />
-        </Typography>
-        <LearnESaveBanner
-          visible={mistakes.saveFailed}
-          testId="mistakes-save-error"
-        />
-        <LearnESaveBanner
-          visible={profile.saveFailed}
-          testId="mistakes-day-save-error"
-          text={intl.formatMessage({ id: "save.dayFailed" })}
-        />
-        {visible.length === 0 ? (
-          <EmptyState
-            title={intl.formatMessage({ id: "mistakes.emptyTitle" })}
-            text={intl.formatMessage({ id: "mistakes.emptyText" })}
-          />
-        ) : (
-          <Stack look="section" testId="mistakes-list">
-            {visible.map((mistake) => (
-              <MistakeRetryCard key={mistake.id} mistake={mistake} />
-            ))}
-          </Stack>
-        )}
-      </Stack>
-    </AppShell>
+    </MistakesRetryCard>
   );
 }

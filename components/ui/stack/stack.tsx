@@ -22,6 +22,7 @@ const LOOK_CLASS = {
   actions: styles.actions,
   quiz: styles.quiz,
   lessonChoices: styles.lessonChoices,
+  mistakes: styles.mistakes,
 } as const;
 
 export function Stack({
