@@ -12,7 +12,8 @@ export type AppLinkVariant =
   | "nav"
   | "plain"
   | "course"
-  | "deck";
+  | "deck"
+  | "back";
 
 function linkClassName(
   variant: AppLinkVariant,
@@ -30,6 +31,9 @@ function linkClassName(
   }
   if (variant === "textStart") {
     return styles.textStart;
+  }
+  if (variant === "back") {
+    return styles.back;
   }
   if (variant === "course") {
     return styles.course;

@@ -117,16 +117,23 @@
   color: var(--green-dark);
 }
 
-.audio {
+.audio,
+.audioSlow {
   align-self: flex-start;
-  min-height: 44px;
-  padding: 0 16px;
+  width: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
   border: 0;
   border-radius: 999px;
-  background: var(--green-soft);
-  color: var(--green-dark);
-  font-weight: 600;
+  background: #55ba5d;
+  color: white;
+  font-weight: 700;
   cursor: pointer;
+}
+
+.audioSlow {
+  background: #27ae60;
 }
 
 .sound {

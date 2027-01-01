@@ -14,6 +14,8 @@ const LOOK_CLASS = {
   result: styles.result,
   confirm: styles.confirm,
   lesson: styles.lesson,
+  preview: styles.preview,
+  related: styles.related,
   complete: styles.complete,
   count: styles.count,
   empty: styles.empty,

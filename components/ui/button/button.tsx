@@ -14,6 +14,7 @@ export type ButtonVariant =
   | "letter"
   | "builtLetter"
   | "audio"
+  | "audioSlow"
   | "sound";
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
@@ -27,6 +28,7 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   letter: styles.letter,
   builtLetter: styles.builtLetter,
   audio: styles.audio,
+  audioSlow: styles.audioSlow,
   sound: cx(styles.secondary, styles.sound),
 };
 
