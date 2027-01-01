@@ -1,0 +1,30 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.retry {
+  order: -1;
+  scroll-margin-bottom: calc(
+    var(--nav-height) + 28px + env(safe-area-inset-bottom)
+  );
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  .board {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    align-items: start;
+    gap: 16px;
+  }
+
+  .retry {
+    order: 0;
+  }
+}

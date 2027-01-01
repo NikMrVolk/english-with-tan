@@ -140,6 +140,14 @@
   gap: 10px;
 }
 
+.mistakes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 920px;
+  padding-bottom: 8px;
+}
+
 @media (min-width: 900px) {
   .art {
     min-height: 320px;
