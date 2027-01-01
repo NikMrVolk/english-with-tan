@@ -5,6 +5,13 @@
   max-width: 920px;
 }
 
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 920px;
+}
+
 .copy {
   display: flex;
   flex-direction: column;

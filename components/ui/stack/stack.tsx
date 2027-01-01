@@ -4,6 +4,7 @@ import styles from "./stack.module.css";
 
 const LOOK_CLASS = {
   page: styles.page,
+  home: styles.home,
   copy: styles.copy,
   hero: styles.hero,
   art: styles.art,

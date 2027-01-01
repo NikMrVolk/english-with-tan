@@ -32,6 +32,15 @@
   padding: 0;
 }
 
+.textStart {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  color: var(--green-dark);
+  cursor: pointer;
+  padding: 0;
+}
+
 .course {
   background: var(--card);
   border-radius: 19px;
