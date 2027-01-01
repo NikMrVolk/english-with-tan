@@ -8,6 +8,7 @@ export type AppLinkVariant =
   | "primary"
   | "secondary"
   | "text"
+  | "textStart"
   | "nav"
   | "plain"
   | "course"
@@ -26,6 +27,9 @@ function linkClassName(
   }
   if (variant === "text") {
     return styles.text;
+  }
+  if (variant === "textStart") {
+    return styles.textStart;
   }
   if (variant === "course") {
     return styles.course;

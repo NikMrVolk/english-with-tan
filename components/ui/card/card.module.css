@@ -7,11 +7,22 @@
   padding: 18px;
 }
 
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+}
+
 .home h2,
 .stub h2,
 .course h2 {
   margin: 0 0 8px;
   font-size: 18px;
+}
+
+.home h2 {
+  margin: 0;
 }
 
 .course p {
