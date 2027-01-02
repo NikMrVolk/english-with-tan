@@ -1,5 +1,4 @@
 import { markupTestId } from "../markup-test-id";
-import styles from "./deck-result-art.module.css";
 
 export function DeckResultArt({
   label,
@@ -9,9 +8,9 @@ export function DeckResultArt({
   testId?: string;
 }) {
   return (
-    <div className={styles.art} {...markupTestId(testId)}>
+    <div className="grid place-items-center pt-2" {...markupTestId(testId)}>
       <svg
-        className={styles.image}
+        className="h-auto w-[min(220px,70vw)]"
         viewBox="0 0 220 220"
         width="220"
         height="220"

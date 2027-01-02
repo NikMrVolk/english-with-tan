@@ -3,7 +3,6 @@ import Link from "next/link";
 import { cx } from "../cx";
 import { markupTestId } from "../markup-test-id";
 import { Typography } from "../typography";
-import styles from "./course-lesson-row.module.css";
 
 function DoneMark() {
   return (
@@ -53,22 +52,28 @@ export function CourseLessonRow({
     <Link
       href={href}
       className={cx(
-        styles.row,
-        current && styles.current,
-        completed && styles.done,
+        "flex items-center gap-3 rounded-2xl border-[1.5px] px-4 py-3.5",
+        current ? "border-green bg-white" : "border-transparent bg-background",
       )}
       {...markupTestId(testId)}
       onClick={onClick}
     >
-      <span className={styles.mark} aria-hidden="true">
+      <span
+        className="grid size-10 flex-none place-items-center rounded-full bg-white font-bold text-green-dark"
+        aria-hidden="true"
+      >
         {mark}
       </span>
-      <span className={styles.body}>
-        <Typography as="h3">{title}</Typography>
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <Typography as="h3" variant="rowTitle">
+          {title}
+        </Typography>
         <Typography variant="meta">{summary}</Typography>
         <Typography variant="meta">{taskCount}</Typography>
       </span>
-      <span className={styles.trail}>{completed ? <DoneMark /> : trail}</span>
+      <span className="ml-auto flex-none text-13 font-semibold whitespace-nowrap text-green-dark">
+        {completed ? <DoneMark /> : trail}
+      </span>
     </Link>
   );
 }

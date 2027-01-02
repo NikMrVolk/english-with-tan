@@ -1,17 +1,24 @@
 import type { ReactNode } from "react";
 import { cx } from "../cx";
-import styles from "./label.module.css";
+
+type LabelLook = "hidden" | "toolbar" | "lesson" | "mistakes" | "retry";
+
+const LOOK_CLASS: Record<LabelLook, string> = {
+  hidden: "text-[0px]",
+  toolbar: "text-[0px] desktop:flex-1",
+  lesson: "gap-1.5 text-sm",
+  mistakes: "gap-1 text-13 desktop:gap-1.5 desktop:text-sm",
+  retry: "gap-1 text-13",
+};
 
 export function Label({
-  look = "default",
+  look,
   children,
 }: {
-  look?: "default" | "search";
+  look: LabelLook;
   children: ReactNode;
 }) {
   return (
-    <label className={cx(look === "search" && styles.search)} data-look={look}>
-      {children}
-    </label>
+    <label className={cx("flex flex-col", LOOK_CLASS[look])}>{children}</label>
   );
 }

@@ -24,9 +24,11 @@ export function CatalogCourseCard({
       testId={`course-${course.id}`}
       mark={course.title.trim().slice(0, 1).toUpperCase()}
     >
-      <Typography as="h2">{course.title}</Typography>
-      <Typography>{course.summary}</Typography>
-      <Typography variant="meta">
+      <Typography as="h2" variant="rowTitle">
+        {course.title}
+      </Typography>
+      <Typography variant="rowText">{course.summary}</Typography>
+      <Typography variant="rowText">
         {course.level} ·{" "}
         <FormattedMessage
           id="course.lessonCountPlural"
@@ -35,7 +37,7 @@ export function CatalogCourseCard({
       </Typography>
       {showProgress ? (
         <>
-          <Typography variant="meta" testId={`course-progress-${course.id}`}>
+          <Typography variant="rowText" testId={`course-progress-${course.id}`}>
             <FormattedMessage
               id="courses.progress"
               values={{ completed, total }}

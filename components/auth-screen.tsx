@@ -21,7 +21,11 @@ function AuthSwitchLink({
   href: string;
   chunks: ReactNode;
 }) {
-  return <AppLink href={href}>{chunks}</AppLink>;
+  return (
+    <AppLink href={href} variant="inline">
+      {chunks}
+    </AppLink>
+  );
 }
 
 export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
@@ -37,37 +41,40 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
         <Typography variant="brandLight">Learn E</Typography>
       </Card>
       <Card look="auth" as="form" onSubmit={ignoreAuthAction}>
-        <Typography as="h1">
+        <Typography as="h1" variant="title" align="center">
           <FormattedMessage
             id={isSignIn ? "auth.signInTitle" : "auth.signUpTitle"}
           />
         </Typography>
-        <Typography>
+        <Typography variant="authLead">
           <FormattedMessage
             id={isSignIn ? "auth.signInLead" : "auth.signUpLead"}
           />
         </Typography>
         {isSignIn ? null : (
-          <Label>
+          <Label look="hidden">
             <FormattedMessage id="auth.name" />
             <Input
+              look="auth"
               name="name"
               autoComplete="off"
               placeholder={intl.formatMessage({ id: "auth.namePlaceholder" })}
             />
           </Label>
         )}
-        <Label>
+        <Label look="hidden">
           {loginLabel}
           <Input
+            look="auth"
             name="login"
             autoComplete="off"
             placeholder={loginLabel}
           />
         </Label>
-        <Label>
+        <Label look="hidden">
           <FormattedMessage id="auth.password" />
           <Input
+            look="auth"
             name="password"
             type="password"
             autoComplete="off"
@@ -76,7 +83,7 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
         </Label>
         {isSignIn ? (
           <Button
-            variant="text"
+            variant="textMuted"
             testId="forgot-password"
             onClick={() => ignoreAuthAction()}
           >
@@ -88,7 +95,7 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
             <FormattedMessage id="auth.signInSubmit" />
           </Button>
         ) : null}
-        <Typography variant="note">
+        <Typography variant="authNote">
           <FormattedMessage id={isSignIn ? "auth.orContinue" : "auth.linkWith"} />
         </Typography>
         <Button
@@ -126,7 +133,7 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
         </Typography>
         <AppLink
           href="/survey"
-          variant="text"
+          variant="textCenter"
           testId="continue-without-account"
         >
           <FormattedMessage id="auth.continueWithoutAccount" />

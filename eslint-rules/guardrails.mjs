@@ -420,6 +420,40 @@ function isSharedUiBarrelSpecifier(fromFile, specifier) {
   );
 }
 
+export const noCssModules = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Ban CSS modules",
+    },
+    messages: {
+      banned:
+        "CSS-модули запрещены. Стили пиши Tailwind-классами в components/ui.",
+    },
+    schema: [],
+  },
+  create(context) {
+    function reportIfCssModule(node, specifier) {
+      if (typeof specifier === "string" && specifier.endsWith(".module.css")) {
+        context.report({ node, messageId: "banned" });
+      }
+    }
+    return {
+      ImportDeclaration(node) {
+        reportIfCssModule(node, node.source.value);
+      },
+      ExportNamedDeclaration(node) {
+        if (node.source) {
+          reportIfCssModule(node, node.source.value);
+        }
+      },
+      ExportAllDeclaration(node) {
+        reportIfCssModule(node, node.source.value);
+      },
+    };
+  },
+};
+
 export const noBarrelReexport = {
   meta: {
     type: "problem",

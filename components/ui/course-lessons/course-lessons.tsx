@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import styles from "./course-lessons.module.css";
 
 export function CourseLessons({
   testId,
@@ -10,7 +9,7 @@ export function CourseLessons({
   children: ReactNode;
 }) {
   return (
-    <section className={styles.lessons} {...markupTestId(testId)}>
+    <section className="flex flex-col gap-2" {...markupTestId(testId)}>
       {children}
     </section>
   );

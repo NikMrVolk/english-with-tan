@@ -7,6 +7,7 @@ import { AppShell } from "@/components/app-shell";
 import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
 import { AppLink } from "@/components/ui/app-link";
+import { BackLink } from "@/components/ui/back-link";
 import { Button } from "@/components/ui/button";
 import { DeckResultActions } from "@/components/ui/deck-result-actions";
 import { DeckResultArt } from "@/components/ui/deck-result-art";
@@ -100,16 +101,13 @@ export function DeckResultScreen({
       <DeckResultLayout
         testId="deck-result-screen"
         back={
-          <AppLink
+          <BackLink
             href={`/cards/${deck.id}`}
-            variant="plain"
+            look="inline"
             testId="result-back"
           >
-            <span aria-hidden="true">←</span>
-            <span>
-              <FormattedMessage id="cards.backDeck" />
-            </span>
-          </AppLink>
+            <FormattedMessage id="cards.backDeck" />
+          </BackLink>
         }
       >
         <LearnECardsSaveBanner visible={saveFailed} />
@@ -122,7 +120,7 @@ export function DeckResultScreen({
           title={deck.title}
         />
         <DeckResultCard>
-          <Typography testId="result-learned">
+          <Typography variant="resultLead" testId="result-learned">
             <FormattedMessage
               id="cards.learnedCount"
               values={{ learned, total: deck.cards.length }}

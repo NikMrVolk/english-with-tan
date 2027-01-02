@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import styles from "./course-layout.module.css";
 
 export function CourseLayout({
   testId,
@@ -10,7 +9,10 @@ export function CourseLayout({
   children: ReactNode;
 }) {
   return (
-    <div className={styles.screen} {...markupTestId(testId)}>
+    <div
+      className="flex max-w-[720px] flex-col gap-4 pb-6 desktop:pb-2"
+      {...markupTestId(testId)}
+    >
       {children}
     </div>
   );

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Typography } from "../typography";
-import styles from "./deck-result-copy.module.css";
 
 export function DeckResultCopy({
   kicker,
@@ -10,11 +9,9 @@ export function DeckResultCopy({
   title: string;
 }) {
   return (
-    <div className={styles.copy}>
+    <div className="flex flex-col items-center gap-2 text-center">
       <Typography variant="note">{kicker}</Typography>
-      <Typography as="h1" variant="title">
-        {title}
-      </Typography>
+      <h1 className="text-26 tracking-tight">{title}</h1>
     </div>
   );
 }

@@ -1,24 +1,23 @@
 import type { ReactNode } from "react";
 import { cx } from "../cx";
-import styles from "./create-deck-field.module.css";
 
 export function CreateDeckField({
   label,
   showLabel = false,
-  invalid = false,
   children,
 }: {
   label: ReactNode;
   showLabel?: boolean;
-  invalid?: boolean;
   children: ReactNode;
 }) {
   return (
     <label
-      className={cx(styles.field, showLabel && styles.shown)}
-      data-invalid={invalid ? "true" : undefined}
+      className={cx(
+        "flex flex-col gap-1.5 text-sm",
+        showLabel && "text-muted",
+      )}
     >
-      <span className={styles.caption}>{label}</span>
+      <span className={showLabel ? undefined : "sr-only"}>{label}</span>
       {children}
     </label>
   );

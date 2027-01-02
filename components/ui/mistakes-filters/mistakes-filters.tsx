@@ -1,6 +1,5 @@
 import { markupTestId } from "../markup-test-id";
 import { MistakesFilterChip } from "../mistakes-filter-chip";
-import styles from "./mistakes-filters.module.css";
 
 export function MistakesFilters({
   items,
@@ -14,7 +13,7 @@ export function MistakesFilters({
   testId?: string;
 }) {
   return (
-    <div className={styles.filters} {...markupTestId(testId)}>
+    <div className="flex flex-wrap gap-1.5" {...markupTestId(testId)}>
       {items.map((item) => (
         <MistakesFilterChip
           key={item.id}

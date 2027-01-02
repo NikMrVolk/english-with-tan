@@ -1,6 +1,5 @@
 import { markupTestId } from "../markup-test-id";
 import { Typography } from "../typography";
-import styles from "./profile-hero.module.css";
 
 export function ProfileHero({
   title,
@@ -22,26 +21,35 @@ export function ProfileHero({
   levelTestId?: string;
 }) {
   return (
-    <section className={styles.hero} {...markupTestId(testId)}>
-      <div className={styles.main}>
-        <div className={styles.mark} aria-hidden="true">
+    <section
+      className="flex items-center justify-between gap-4 rounded-19 bg-card px-4 py-3.5 [box-shadow:0_8px_24px_rgba(37,37,37,0.06)] desktop:p-6"
+      {...markupTestId(testId)}
+    >
+      <div className="flex min-w-0 items-center gap-3">
+        <div
+          className="grid size-15 flex-none place-items-center rounded-full bg-green-soft text-2xl font-bold text-green-dark"
+          aria-hidden="true"
+        >
           E
         </div>
-        <div className={styles.copy}>
-          <Typography as="h1" variant="title">
-            {title}
-          </Typography>
+        <div className="flex min-w-0 flex-col gap-1">
+          <h1 className="text-2xl tracking-tighter">{title}</h1>
           <Typography variant="lead">{lead}</Typography>
-          <Typography testId={levelTestId}>
-            <span className={styles.level}>{level}</span>
-          </Typography>
+          <p className="font-semibold" {...markupTestId(levelTestId)}>
+            {level}
+          </p>
         </div>
       </div>
-      <div className={styles.score}>
-        <div className={styles.ring}>
-          <Typography testId={pointsTestId}>{points}</Typography>
+      <div className="flex flex-none flex-col items-center gap-1.5">
+        <div className="grid size-[79px] place-items-center rounded-full border-6 border-[#d7c8f4] text-score">
+          <p
+            className="text-22 font-bold tracking-tighter"
+            {...markupTestId(pointsTestId)}
+          >
+            {points}
+          </p>
         </div>
-        <Typography>{pointsLabel}</Typography>
+        <p className="text-xs font-semibold text-score">{pointsLabel}</p>
       </div>
     </section>
   );

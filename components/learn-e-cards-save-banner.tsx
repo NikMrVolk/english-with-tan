@@ -9,7 +9,7 @@ export function LearnECardsSaveBanner({ visible }: { visible: boolean }) {
   }
 
   return (
-    <Typography variant="banner" testId="cards-save-error" role="status">
+    <Typography variant="bannerDanger" testId="cards-save-error" role="status">
       <FormattedMessage id="save.failed" />
     </Typography>
   );

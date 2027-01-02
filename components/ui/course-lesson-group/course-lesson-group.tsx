@@ -1,6 +1,5 @@
 import { markupTestId } from "../markup-test-id";
 import { Typography } from "../typography";
-import styles from "./course-lesson-group.module.css";
 
 export function CourseLessonGroup({
   level,
@@ -12,7 +11,10 @@ export function CourseLessonGroup({
   testId?: string;
 }) {
   return (
-    <div className={styles.group} {...markupTestId(testId)}>
+    <div
+      className="flex flex-col gap-1 rounded-2xl bg-background px-4 py-3"
+      {...markupTestId(testId)}
+    >
       <Typography variant="meta">{level}</Typography>
       <Typography as="h2">{title}</Typography>
     </div>

@@ -36,7 +36,9 @@ export function HomePath({
         mark={course.title.trim().slice(0, 1).toUpperCase()}
         trail={`${completedCount}/${lessons.length}`}
       >
-        <Typography as="h2">{course.title}</Typography>
+        <Typography as="h2" variant="rowTitle">
+          {course.title}
+        </Typography>
         <Typography variant="meta">{course.summary}</Typography>
       </ListRow>
       <Stack look="lessons">

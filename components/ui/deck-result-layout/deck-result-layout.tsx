@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import styles from "./deck-result-layout.module.css";
 
 export function DeckResultLayout({
   testId,
@@ -12,9 +11,12 @@ export function DeckResultLayout({
   children: ReactNode;
 }) {
   return (
-    <div className={styles.screen} {...markupTestId(testId)}>
-      <div className={styles.inner}>
-        {back ? <div className={styles.back}>{back}</div> : null}
+    <div
+      className="-mx-4 -mt-5 -mb-7 flex min-h-screen flex-col bg-background desktop:-m-8"
+      {...markupTestId(testId)}
+    >
+      <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col gap-4 px-4 pt-4 pb-5 desktop:min-h-[calc(100vh-64px)] desktop:max-w-[480px] desktop:pt-6 desktop:pb-8">
+        {back ? <div>{back}</div> : null}
         {children}
       </div>
     </div>

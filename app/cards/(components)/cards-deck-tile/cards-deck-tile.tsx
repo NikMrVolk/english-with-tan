@@ -28,11 +28,13 @@ export function CardsDeckTile({
       variant="deck"
       testId={`deck-${deck.id}`}
     >
-      <Typography as="h3">{deck.title}</Typography>
-      <Typography>
+      <Typography as="h3" variant="tileTitle">
+        {deck.title}
+      </Typography>
+      <Typography variant="tileMeta">
         <FormattedMessage id="cards.cardCount" values={{ count: total }} />
       </Typography>
-      <Typography variant="deckMeta">
+      <Typography variant="tileProgress">
         <FormattedMessage
           id="cards.learnedOf"
           values={{ learned, total }}

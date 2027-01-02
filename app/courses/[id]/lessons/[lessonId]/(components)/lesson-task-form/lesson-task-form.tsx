@@ -197,7 +197,7 @@ export function LessonTaskForm({
     <>
       <Card look="lesson">
         {task.kind === "type" || activeKind === "type" ? (
-          <Label look="search">
+          <Label look="lesson">
             <FormattedMessage id="lesson.typeLabel" />
             <Input
               look="lesson"
@@ -215,7 +215,7 @@ export function LessonTaskForm({
             {task.choicesRu.map((item, index) => (
               <Button
                 key={item}
-                variant="chip"
+                variant="lessonChoice"
                 selected={choice === item}
                 testId={`lesson-choice-${index}`}
                 disabled={locked}
@@ -329,6 +329,7 @@ export function LessonTaskForm({
       {locked ? null : (
         <Button
           variant="primary"
+          atBottom
           testId="lesson-submit"
           disabled={!canSubmit}
           onClick={submitCurrent}

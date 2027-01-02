@@ -6,6 +6,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
 import { AppLink } from "@/components/ui/app-link";
+import { BackLink } from "@/components/ui/back-link";
 import { Button } from "@/components/ui/button";
 import { DeleteDeckActions } from "@/components/ui/delete-deck-actions";
 import { DeleteDeckArt } from "@/components/ui/delete-deck-art";
@@ -24,12 +25,9 @@ function DeleteBackLink({
   messageId: string;
 }) {
   return (
-    <AppLink href={href} variant="plain" testId="delete-deck-back">
-      <span aria-hidden="true">←</span>
-      <span>
-        <FormattedMessage id={messageId} />
-      </span>
-    </AppLink>
+    <BackLink href={href} look="inlineLight" testId="delete-deck-back">
+      <FormattedMessage id={messageId} />
+    </BackLink>
   );
 }
 
@@ -70,7 +68,7 @@ export function DeleteDeckScreen({
               title={<FormattedMessage id="cards.missingTitle" />}
               text={<FormattedMessage id="cards.missingText" />}
             />
-            <DeleteDeckActions look="back">
+            <DeleteDeckActions>
               <AppLink href="/cards" variant="primary">
                 <FormattedMessage id="cards.back" />
               </AppLink>
@@ -100,7 +98,7 @@ export function DeleteDeckScreen({
               title={<FormattedMessage id="cards.readyDeleteTitle" />}
               text={<FormattedMessage id="cards.readyDeleteText" />}
             />
-            <DeleteDeckActions look="back">
+            <DeleteDeckActions>
               <AppLink href={`/cards/${deck.id}`} variant="primary">
                 <FormattedMessage id="cards.backDeck" />
               </AppLink>
@@ -142,7 +140,7 @@ export function DeleteDeckScreen({
           />
           <DeleteDeckActions>
             <Button
-              variant="primary"
+              variant="danger"
               testId="delete-deck-confirm"
               onClick={confirmDelete}
             >

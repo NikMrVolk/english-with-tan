@@ -130,12 +130,12 @@ export function CourseScreen({ course }: { course: Course }) {
         title={intl.formatMessage({ id: "course.screenTitle" })}
         testId="course-detail-top"
         back={
-          <AppLink href="/courses" variant="plain" testId="course-back">
+          <AppLink href="/courses" variant="icon" testId="course-back">
             <BackIcon label={intl.formatMessage({ id: "course.back" })} />
           </AppLink>
         }
         about={
-          <Button variant="back" testId="course-open-about" onClick={openAbout}>
+          <Button variant="icon" testId="course-open-about" onClick={openAbout}>
             <AboutIcon label={intl.formatMessage({ id: "course.openAbout" })} />
           </Button>
         }
@@ -209,6 +209,7 @@ export function CourseScreen({ course }: { course: Course }) {
           <AppLink
             href={`/courses/${course.id}/lessons/${startLessonId}`}
             variant="primary"
+            raised
             testId="course-start-lesson"
             onClick={restartFinishedStart}
           >

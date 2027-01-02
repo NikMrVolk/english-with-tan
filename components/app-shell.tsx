@@ -94,7 +94,7 @@ function AppShellInner({ children }: { children: ReactNode }) {
   const hideBottom = hidesBottomNav(pathname);
 
   return (
-    <Shell focus={hideBottom}>
+    <Shell>
       <Sidebar testId="nav-desktop">
         <Typography variant="brand">Learn E</Typography>
         <Nav look="sidebar">
@@ -117,7 +117,7 @@ function AppShellInner({ children }: { children: ReactNode }) {
           })}
         </Nav>
       </Sidebar>
-      <Main>{children}</Main>
+      <Main focus={hideBottom}>{children}</Main>
       {hideBottom ? null : (
         <Nav look="bottom" testId="nav-mobile">
           {LINKS.map((link) => {

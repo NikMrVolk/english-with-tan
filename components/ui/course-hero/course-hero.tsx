@@ -1,7 +1,6 @@
 import { markupTestId } from "../markup-test-id";
 import { Progress } from "../progress";
 import { Typography } from "../typography";
-import styles from "./course-hero.module.css";
 
 export function CourseHero({
   mark,
@@ -31,8 +30,11 @@ export function CourseHero({
   percentTestId?: string;
 }) {
   return (
-    <section className={styles.hero} {...markupTestId(testId)}>
-      <span className={styles.icon} aria-hidden="true">
+    <section className="flex flex-col gap-2" {...markupTestId(testId)}>
+      <span
+        className="grid size-25 place-items-center rounded-20 bg-[#d7ecff] text-40 font-bold text-[#1d6fa8]"
+        aria-hidden="true"
+      >
         {mark}
       </span>
       <Typography variant="meta">{kicker}</Typography>
@@ -40,13 +42,13 @@ export function CourseHero({
         {title}
       </Typography>
       <Typography>{summary}</Typography>
-      <div className={styles.meta}>
+      <div className="flex flex-wrap gap-4 text-sm font-semibold text-green-dark">
         <span>{lessonCountLabel}</span>
         {durationLabel ? <span>{durationLabel}</span> : null}
       </div>
-      <div className={styles.progress}>
+      <div className="mt-1 flex flex-col gap-2">
         <Progress look="lesson" value={progressValue} />
-        <div className={styles.progressMeta}>
+        <div className="flex justify-between text-13 text-muted">
           <span {...markupTestId(countTestId)}>{progressCount}</span>
           <span {...markupTestId(percentTestId)}>{progressPercent}</span>
         </div>

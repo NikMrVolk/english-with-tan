@@ -6,6 +6,7 @@ import {
   noComments,
   noEnglishForceImports,
   noBarrelReexport,
+  noCssModules,
   noNestedTernary,
   noNextLink,
   noRawClassName,
@@ -35,6 +36,7 @@ const guardrailsPlugin = {
       "no-raw-typography": noRawTypography,
       "no-nested-ternary": noNestedTernary,
       "no-barrel-reexport": noBarrelReexport,
+      "no-css-modules": noCssModules,
     },
   },
 };
@@ -47,6 +49,7 @@ const eslintConfig = defineConfig([
     rules: {
       "guardrails/no-nested-ternary": "error",
       "guardrails/no-barrel-reexport": "error",
+      "guardrails/no-css-modules": "error",
     },
   },
   {

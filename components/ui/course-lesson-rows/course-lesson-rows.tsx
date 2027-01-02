@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import styles from "./course-lesson-rows.module.css";
 
 export function CourseLessonRows({
   testId,
@@ -10,7 +9,10 @@ export function CourseLessonRows({
   children: ReactNode;
 }) {
   return (
-    <div className={styles.rows} {...markupTestId(testId)}>
+    <div
+      className="grid gap-2.5 desktop:grid-cols-[1fr_1fr]"
+      {...markupTestId(testId)}
+    >
       {children}
     </div>
   );

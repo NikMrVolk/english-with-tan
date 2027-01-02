@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/empty-state";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
 import { LearnESaveBanner } from "@/components/learn-e-save-banner";
 import { AppLink } from "@/components/ui/app-link";
+import { BackLink } from "@/components/ui/back-link";
 import { Button } from "@/components/ui/button";
 import { DeckStudyActions } from "@/components/ui/deck-study-actions";
 import { DeckStudyCard } from "@/components/ui/deck-study-card";
@@ -245,7 +246,7 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
   function deleteLink() {
     if (!canDeleteDeck(currentDeck)) {
       return (
-        <Typography variant="note">
+        <Typography variant="note" align="center">
           <FormattedMessage id="cards.readyLocked" />
         </Typography>
       );
@@ -262,12 +263,9 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
   }
 
   const back = (
-    <AppLink href="/cards" variant="plain" testId="deck-back">
-      <span aria-hidden="true">←</span>
-      <span>
-        <FormattedMessage id="cards.back" />
-      </span>
-    </AppLink>
+    <BackLink href="/cards" look="square" testId="deck-back">
+      <FormattedMessage id="cards.back" />
+    </BackLink>
   );
 
   const banners = (
@@ -276,11 +274,13 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
       <LearnESaveBanner
         visible={mistakes.saveFailed}
         testId="deck-mistakes-save-error"
+        look="bannerDanger"
       />
       <LearnESaveBanner
         visible={profile.saveFailed}
         testId="deck-day-save-error"
         text={intl.formatMessage({ id: "save.dayFailed" })}
+        look="bannerDanger"
       />
     </>
   );
@@ -297,7 +297,7 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
           />
           {banners}
           <DeckStudyCard look="quiz">
-            <Typography variant="note">
+            <Typography variant="flashHint">
               <FormattedMessage id="cards.chooseWord" />
             </Typography>
             <Typography variant="term" testId="card-term">
@@ -366,7 +366,7 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
         />
         {banners}
         <DeckStudyCard look="study" testId="study-card">
-          <Typography variant="term" testId="card-term">
+          <Typography variant="studyTerm" testId="card-term">
             {card.term}
           </Typography>
           {transcription ? (
@@ -404,7 +404,7 @@ export function DeckScreen({ params }: { params: Promise<{ id: string }> }) {
         <DeckStudyLinks>
           <AppLink
             href={`/cards/${deck.id}/result`}
-            variant="text"
+            variant="textWide"
             testId="deck-result-link"
           >
             <FormattedMessage id="cards.result" />

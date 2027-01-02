@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import styles from "./course-sheet.module.css";
 
 export function CourseSheet({
   testId,
@@ -10,7 +9,10 @@ export function CourseSheet({
   children: ReactNode;
 }) {
   return (
-    <section className={styles.sheet} {...markupTestId(testId)}>
+    <section
+      className="flex flex-col gap-4 rounded-t-28 bg-white px-1 pt-2 pb-4"
+      {...markupTestId(testId)}
+    >
       {children}
     </section>
   );

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./deck-study-tools.module.css";
 
 export function DeckStudyTools({ children }: { children: ReactNode }) {
-  return <div className={styles.tools}>{children}</div>;
+  return <div className="mt-auto mb-2 flex justify-center gap-4">{children}</div>;
 }

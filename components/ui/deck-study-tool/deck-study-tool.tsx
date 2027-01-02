@@ -1,7 +1,13 @@
 import type { MouseEventHandler, ReactNode } from "react";
 import { cx } from "../cx";
 import { markupTestId } from "../markup-test-id";
-import styles from "./deck-study-tool.module.css";
+
+type DeckStudyToolLook = "sound" | "flip";
+
+const LOOK_CLASS: Record<DeckStudyToolLook, string> = {
+  sound: "icon-deck-sound",
+  flip: "icon-deck-flip",
+};
 
 export function DeckStudyTool({
   look,
@@ -9,7 +15,7 @@ export function DeckStudyTool({
   onClick,
   children,
 }: {
-  look: "sound" | "flip";
+  look: DeckStudyToolLook;
   testId?: string;
   onClick?: MouseEventHandler<HTMLButtonElement>;
   children: ReactNode;
@@ -18,15 +24,15 @@ export function DeckStudyTool({
     <button
       type="button"
       className={cx(
-        styles.tool,
-        look === "sound" && styles.sound,
-        look === "flip" && styles.flip,
+        "relative size-14 min-h-14 min-w-14 flex-none cursor-pointer rounded-[999px] border-none bg-[#2f80ed]",
+        LOOK_CLASS[look],
       )}
-      data-look={look}
       {...markupTestId(testId)}
       onClick={onClick}
     >
-      <span className={styles.label}>{children}</span>
+      <span className="absolute size-px overflow-hidden [clip:rect(0,0,0,0)]">
+        {children}
+      </span>
     </button>
   );
 }

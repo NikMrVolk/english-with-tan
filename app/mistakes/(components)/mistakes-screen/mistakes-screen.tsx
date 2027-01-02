@@ -134,7 +134,7 @@ export function MistakesScreen() {
     return (
       <AppShell>
         <Stack look="mistakes" testId="mistakes-screen">
-          <Typography as="h1" variant="title">
+          <Typography as="h1" variant="mistakesTitle">
             <FormattedMessage id="nav.mistakes" />
           </Typography>
           {banners}
@@ -155,9 +155,10 @@ export function MistakesScreen() {
 
   const searchAndFilters = (
     <>
-      <Label look="search">
+      <Label look="mistakes">
         <FormattedMessage id="mistakes.search" />
         <Input
+          look="mistakes"
           testId="mistakes-search"
           value={query}
           onChange={(event) => changeQuery(event.target.value)}
@@ -179,10 +180,10 @@ export function MistakesScreen() {
     return (
       <AppShell>
         <Stack look="mistakes" testId="mistakes-screen">
-          <Typography as="h1" variant="title">
+          <Typography as="h1" variant="mistakesTitle">
             <FormattedMessage id="nav.mistakes" />
           </Typography>
-          <Typography variant="lead">
+          <Typography variant="mistakesLead">
             <FormattedMessage id="mistakes.lead" />
           </Typography>
           {banners}
@@ -212,10 +213,10 @@ export function MistakesScreen() {
   return (
     <AppShell>
       <Stack look="mistakes" testId="mistakes-screen">
-        <Typography as="h1" variant="title">
+        <Typography as="h1" variant="mistakesTitle">
           <FormattedMessage id="nav.mistakes" />
         </Typography>
-        <Typography variant="lead">
+        <Typography variant="mistakesLead">
           <FormattedMessage id="mistakes.lead" />
         </Typography>
         {banners}

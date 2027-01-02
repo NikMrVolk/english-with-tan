@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import { Typography } from "../typography";
-import styles from "./delete-deck-copy.module.css";
 
 export function DeleteDeckCopy({
   title,
@@ -10,11 +8,9 @@ export function DeleteDeckCopy({
   text: ReactNode;
 }) {
   return (
-    <div className={styles.copy}>
-      <Typography as="h1" variant="title">
-        {title}
-      </Typography>
-      <Typography variant="lead">{text}</Typography>
+    <div className="flex w-full flex-col items-center gap-2 text-center">
+      <h1 className="text-28 font-bold tracking-tighter text-ink">{title}</h1>
+      <p className="max-w-[332px] text-sm font-medium text-muted">{text}</p>
     </div>
   );
 }

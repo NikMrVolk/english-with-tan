@@ -37,8 +37,10 @@ export function HomeContinueCard({
       <Typography variant="kicker">
         <FormattedMessage id="home.nextLesson" />
       </Typography>
-      <Typography as="h2">{lesson.title}</Typography>
-      <Typography>{lesson.summary}</Typography>
+      <Typography as="h2" variant="cardTitle">
+        {lesson.title}
+      </Typography>
+      <Typography variant="meta">{lesson.summary}</Typography>
       <Typography variant="meta">
         <FormattedMessage
           id="home.taskCountLevel"
@@ -48,7 +50,9 @@ export function HomeContinueCard({
       <Typography variant="meta">
         <FormattedMessage id="home.currentCourse" />
       </Typography>
-      <Typography as="h2">{course.title}</Typography>
+      <Typography as="h2" variant="cardTitle">
+        {course.title}
+      </Typography>
       <Typography variant="meta" testId="home-course-progress">
         <FormattedMessage
           id="home.courseProgress"
@@ -63,7 +67,7 @@ export function HomeContinueCard({
           />
         </Typography>
       ) : null}
-      <Typography testId="home-progress">
+      <Typography variant="meta" testId="home-progress">
         <FormattedMessage
           id="home.fraction"
           values={{ completed: completedCount, total: lessonCount }}

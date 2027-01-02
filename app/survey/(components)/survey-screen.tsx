@@ -9,7 +9,8 @@ import { Page } from "@/components/ui/page";
 import { Progress } from "@/components/ui/progress";
 import { Row } from "@/components/ui/row";
 import { Stack } from "@/components/ui/stack";
-import { Typography } from "@/components/ui/typography";
+import { SurveyPrompt } from "@/components/ui/survey-prompt";
+import { SurveyStep } from "@/components/ui/survey-step";
 import { useLearnEStore } from "@/lib/learn-e-store";
 import type {
   SurveyGoal,
@@ -89,17 +90,17 @@ export function SurveyScreen() {
         </Button>
         <Progress value={((step + 1) / 4) * 100} />
       </Row>
+      <SurveyStep step={step} />
       <Card look="survey">
-        <Typography variant="surveyLead">{step + 1}</Typography>
-        <Typography as="h1">
+        <SurveyPrompt>
           <FormattedMessage id={PROMPTS[step]} />
-        </Typography>
+        </SurveyPrompt>
         {step === 0 ? (
           <Stack look="choices">
             {LEVELS.map((id) => (
               <Button
                 key={id}
-                variant="chip"
+                variant="surveyOption"
                 selected={state.survey.level === id}
                 testId={`survey-level-${id}`}
                 onClick={() => setLevel(id)}
@@ -114,7 +115,7 @@ export function SurveyScreen() {
             {GOALS.map((id) => (
               <Button
                 key={id}
-                variant="chip"
+                variant="surveyOption"
                 selected={state.survey.goal === id}
                 testId={`survey-goal-${id}`}
                 onClick={() => setGoal(id)}
@@ -129,7 +130,7 @@ export function SurveyScreen() {
             {MINUTES.map((id) => (
               <Button
                 key={id}
-                variant="chip"
+                variant="surveyOption"
                 selected={state.survey.minutes === id}
                 testId={`survey-minutes-${id}`}
                 onClick={() => setMinutes(id)}
@@ -144,7 +145,7 @@ export function SurveyScreen() {
             {TOPICS.map((id) => (
               <Button
                 key={id}
-                variant="chip"
+                variant="surveyOption"
                 selected={state.survey.topics.includes(id)}
                 testId={`survey-topic-${id}`}
                 onClick={() => toggleTopic(id)}
@@ -156,6 +157,7 @@ export function SurveyScreen() {
         ) : null}
         <Button
           variant="primary"
+          atBottom
           testId="survey-next"
           disabled={!canContinue}
           onClick={goNext}

@@ -2,13 +2,14 @@
 
 import { useIntl } from "react-intl";
 import { markupTestId } from "../markup-test-id";
-import styles from "./skill-radar.module.css";
 
 type SkillAxis = {
   id: string;
   label: string;
   value: number;
 };
+
+const GRID_CLASS = "fill-none stroke-[#d5e3da] stroke-1";
 
 function pointOnAxis(
   index: number,
@@ -60,9 +61,9 @@ export function SkillRadar({
   const rings = [0.25, 0.5, 0.75, 1];
 
   return (
-    <div className={styles.radar} {...markupTestId(testId)}>
+    <div className="flex justify-center" {...markupTestId(testId)}>
       <svg
-        className={styles.chart}
+        className="h-auto w-[min(100%,196px)] overflow-visible desktop:w-[min(100%,280px)]"
         viewBox={`0 0 ${size} ${size}`}
         role="img"
         aria-label={intl.formatMessage({ id: "profile.radar" })}
@@ -70,7 +71,7 @@ export function SkillRadar({
         {rings.map((ring) => (
           <polygon
             key={ring}
-            className={styles.ring}
+            className={GRID_CLASS}
             points={polygonPoints(axes, radius, cx, cy, () => ring)}
           />
         ))}
@@ -79,7 +80,7 @@ export function SkillRadar({
           return (
             <line
               key={axis.id}
-              className={styles.axis}
+              className={GRID_CLASS}
               x1={cx}
               y1={cy}
               x2={edge.x}
@@ -88,7 +89,7 @@ export function SkillRadar({
           );
         })}
         <polygon
-          className={styles.value}
+          className="fill-green/28 stroke-green-dark stroke-2"
           points={polygonPoints(axes, radius, cx, cy, (axis) =>
             Math.max(0, Math.min(100, axis.value)) / 100,
           )}
@@ -98,7 +99,7 @@ export function SkillRadar({
           return (
             <text
               key={`${axis.id}-label`}
-              className={styles.label}
+              className="fill-muted text-11"
               x={label.x}
               y={label.y}
               textAnchor="middle"

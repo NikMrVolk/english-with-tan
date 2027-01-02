@@ -40,15 +40,16 @@ export function CoursesScreen() {
   return (
     <AppShell>
       <CatalogScreen testId="courses-screen">
-        <Typography as="h1" variant="title">
+        <Typography as="h1" variant="catalogTitle">
           <FormattedMessage id="nav.courses" />
         </Typography>
-        <Typography variant="lead">
+        <Typography variant="catalogLead">
           <FormattedMessage id="courses.lead" />
         </Typography>
-        <Label look="search">
+        <Label look="hidden">
           <FormattedMessage id="courses.search" />
           <Input
+            look="catalogSearch"
             testId="courses-search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}

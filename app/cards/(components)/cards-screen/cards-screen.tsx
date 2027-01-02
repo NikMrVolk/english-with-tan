@@ -34,21 +34,27 @@ export function CardsScreen() {
         <Typography as="h1" variant="title">
           <FormattedMessage id="nav.cards" />
         </Typography>
-        <Typography variant="lead">
+        <Typography variant="cardsLead">
           <FormattedMessage id="cards.lead" />
         </Typography>
         <LearnECardsSaveBanner visible={saveFailed} />
         <Row look="toolbar">
-          <Label look="search">
+          <Label look="toolbar">
             <FormattedMessage id="cards.search" />
             <Input
+              look="cardsSearch"
               testId="cards-search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={intl.formatMessage({ id: "cards.searchPlaceholder" })}
             />
           </Label>
-          <AppLink href="/cards/new" variant="primary" testId="cards-create">
+          <AppLink
+            href="/cards/new"
+            variant="primary"
+            size="toolbar"
+            testId="cards-create"
+          >
             <FormattedMessage id="cards.create" />
           </AppLink>
         </Row>

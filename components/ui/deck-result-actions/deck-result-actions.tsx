@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./deck-result-actions.module.css";
 
 export function DeckResultActions({ children }: { children: ReactNode }) {
-  return <div className={styles.actions}>{children}</div>;
+  return <div className="mt-auto flex flex-col gap-2.5 pt-3">{children}</div>;
 }

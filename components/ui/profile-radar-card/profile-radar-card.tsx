@@ -1,7 +1,6 @@
 import { markupTestId } from "../markup-test-id";
 import { SkillRadar } from "../skill-radar";
 import { Typography } from "../typography";
-import styles from "./profile-radar-card.module.css";
 
 type ProfileRadarAxis = {
   id: string;
@@ -21,18 +20,25 @@ export function ProfileRadarCard({
   chartTestId?: string;
 }) {
   return (
-    <section className={styles.card} {...markupTestId(testId)}>
+    <section
+      className="flex flex-col gap-2.5 rounded-19 bg-card p-4 [box-shadow:0_8px_24px_rgba(37,37,37,0.06)]"
+      {...markupTestId(testId)}
+    >
       <Typography as="h2" variant="sectionTitle">
         {title}
       </Typography>
-      <div className={styles.radar}>
+      <div className="flex justify-center">
         <SkillRadar axes={axes} testId={chartTestId} />
       </div>
-      <div className={styles.axes}>
+      <div className="grid grid-cols-[1fr_1fr] gap-2">
         {axes.map((axis) => (
-          <Typography key={axis.id} testId={`profile-axis-${axis.id}`}>
+          <p
+            key={axis.id}
+            className="rounded-14 bg-[#f6f7f8] px-3 py-2 text-sm"
+            {...markupTestId(`profile-axis-${axis.id}`)}
+          >
             {axis.label}: {axis.value}
-          </Typography>
+          </p>
         ))}
       </div>
     </section>

@@ -14,12 +14,14 @@ const FILLS: Record<LessonArtId, string> = {
 export function LearnELessonArt({
   art,
   title,
+  look,
 }: {
   art: LessonArtId;
   title: string;
+  look: "lesson" | "complete";
 }) {
   return (
-    <Illustration label={title} testId="lesson-image">
+    <Illustration label={title} look={look} testId="lesson-image">
       <rect width="320" height="180" rx="28" fill={FILLS[art]} />
       <ellipse cx="160" cy="158" rx="92" ry="10" fill="#ffffff" opacity="0.7" />
       {art === "counter" ? (

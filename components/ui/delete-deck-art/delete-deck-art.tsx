@@ -1,5 +1,4 @@
 import { markupTestId } from "../markup-test-id";
-import styles from "./delete-deck-art.module.css";
 
 export function DeleteDeckArt({
   label,
@@ -9,9 +8,12 @@ export function DeleteDeckArt({
   testId?: string;
 }) {
   return (
-    <div className={styles.art} {...markupTestId(testId)}>
+    <div
+      className="grid w-full max-w-[220px] place-items-center"
+      {...markupTestId(testId)}
+    >
       <svg
-        className={styles.image}
+        className="h-auto w-full"
         viewBox="0 0 320 180"
         width="220"
         height="124"

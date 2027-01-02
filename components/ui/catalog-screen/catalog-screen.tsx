@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import styles from "./catalog-screen.module.css";
 
 export function CatalogScreen({
   testId,
@@ -10,7 +9,10 @@ export function CatalogScreen({
   children: ReactNode;
 }) {
   return (
-    <div className={styles.screen} data-look="catalog" {...markupTestId(testId)}>
+    <div
+      className="flex max-w-page flex-col gap-3.5 pb-3 desktop:pb-0"
+      {...markupTestId(testId)}
+    >
       {children}
     </div>
   );

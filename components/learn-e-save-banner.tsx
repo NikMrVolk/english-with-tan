@@ -7,10 +7,14 @@ export function LearnESaveBanner({
   visible,
   testId,
   text,
+  look = "banner",
+  atBottom,
 }: {
   visible: boolean;
   testId: string;
   text?: string;
+  look?: "banner" | "bannerDanger";
+  atBottom?: boolean;
 }) {
   const intl = useIntl();
 
@@ -19,7 +23,7 @@ export function LearnESaveBanner({
   }
 
   return (
-    <Typography variant="banner" testId={testId} role="status">
+    <Typography variant={look} testId={testId} role="status" atBottom={atBottom}>
       {text ?? intl.formatMessage({ id: "save.failed" })}
     </Typography>
   );

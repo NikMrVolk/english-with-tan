@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
-import styles from "./create-deck-fields.module.css";
 
 export function CreateDeckFields({ children }: { children: ReactNode }) {
   return (
-    <div className={styles.fields} data-look="createFields">
+    <div className="flex flex-1 flex-col gap-3 px-4 pt-2 pb-4 desktop:mx-auto desktop:w-full desktop:max-w-[420px]">
       {children}
     </div>
   );

@@ -1,15 +1,9 @@
 import type { ReactNode } from "react";
-import { cx } from "../cx";
-import styles from "./shell.module.css";
 
-export function Shell({
-  children,
-  focus,
-}: {
-  children: ReactNode;
-  focus?: boolean;
-}) {
+export function Shell({ children }: { children: ReactNode }) {
   return (
-    <div className={cx(styles.shell, focus && styles.focus)}>{children}</div>
+    <div className="min-h-screen desktop:grid desktop:grid-cols-[240px_1fr]">
+      {children}
+    </div>
   );
 }

@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
-import styles from "./deck-study-links.module.css";
 
 export function DeckStudyLinks({ children }: { children: ReactNode }) {
-  return <div className={styles.links}>{children}</div>;
+  return (
+    <div className="flex flex-col gap-2 [&>a]:w-full [&>p]:text-center">
+      {children}
+    </div>
+  );
 }

@@ -1,6 +1,6 @@
+import { cx } from "../cx";
 import { markupTestId } from "../markup-test-id";
 import { Typography } from "../typography";
-import styles from "./profile-achievements.module.css";
 
 type ProfileAchievementItem = {
   id: string;
@@ -19,24 +19,34 @@ export function ProfileAchievements({
   testId?: string;
 }) {
   return (
-    <section className={styles.list} {...markupTestId(testId)}>
+    <section className="flex flex-col gap-3" {...markupTestId(testId)}>
       <Typography as="h2" variant="sectionTitle">
         {title}
       </Typography>
       {items.map((item) => (
         <article
           key={item.id}
-          className={styles.item}
-          data-earned={item.earned ? "true" : "false"}
+          className="flex items-center justify-between gap-3 rounded-19 bg-card p-4 [box-shadow:0_8px_24px_rgba(37,37,37,0.06)]"
           {...markupTestId(`profile-achievement-card-${item.id}`)}
         >
           <div>
-            <Typography testId={`profile-achievement-${item.id}`}>
+            <p
+              className={cx("mb-1", item.earned && "font-semibold")}
+              {...markupTestId(`profile-achievement-${item.id}`)}
+            >
               {item.title}
-            </Typography>
+            </p>
             <Typography variant="lead">{item.lead}</Typography>
           </div>
-          <span className={styles.mark} aria-hidden="true">
+          <span
+            className={cx(
+              "grid size-14 flex-none place-items-center rounded-full text-2xl",
+              item.earned
+                ? "bg-[#f8efd2] text-[#c7922b]"
+                : "bg-[#f3f1ea] text-[#b9b3a4]",
+            )}
+            aria-hidden="true"
+          >
             {item.earned ? "★" : "☆"}
           </span>
         </article>

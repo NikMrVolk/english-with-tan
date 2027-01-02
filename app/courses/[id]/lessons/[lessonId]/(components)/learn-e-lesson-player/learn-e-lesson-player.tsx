@@ -267,7 +267,7 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
       back={<LessonBack courseId={lesson.courseId} />}
       value={width}
       aside={
-        <Typography variant="status" testId="lesson-step">
+        <Typography variant="step" testId="lesson-step">
           <FormattedMessage
             id="lesson.step"
             values={{ current: progress.currentIndex + 1, total }}
@@ -280,9 +280,12 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
     <LearnESaveBanner
       visible={saveError || mistakes.saveFailed || profile.saveFailed}
       testId="lesson-save-error"
+      atBottom
     />
   );
-  const art = <LearnELessonArt art={lesson.art} title={lesson.title} />;
+  const art = (
+    <LearnELessonArt art={lesson.art} title={lesson.title} look="lesson" />
+  );
 
   if (!showingQuiz) {
     return (
@@ -310,7 +313,7 @@ export function LearnELessonPlayer({ lesson }: { lesson: Lesson }) {
         <FormattedMessage id={quizPromptId(currentTask.kind)} />
       </Typography>
       <Card look="lesson">
-        <Typography variant="prompt" testId="lesson-prompt">
+        <Typography variant="lessonPrompt" testId="lesson-prompt">
           {quizPromptText(currentTask)}
         </Typography>
         <Typography variant="hint">

@@ -2,6 +2,7 @@ import { FormattedMessage } from "react-intl";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Stack } from "@/components/ui/stack";
+import { Tag } from "@/components/ui/tag";
 import { Typography } from "@/components/ui/typography";
 import type { LessonWordPreview as LessonWordPreviewData } from "@/lib/learn-e-lessons-types";
 
@@ -21,11 +22,11 @@ export function LessonWordPreview({
   return (
     <>
       <Card look="preview" testId="lesson-preview">
-        <Stack look="fallback">
-          <Typography variant="kicker">{preview.level}</Typography>
-          <Typography variant="kicker">{preview.partOfSpeechRu}</Typography>
+        <Stack look="tags">
+          <Tag tone="amber">{preview.level}</Tag>
+          <Tag tone="green">{preview.partOfSpeechRu}</Tag>
         </Stack>
-        <Typography variant="prompt" testId="lesson-word">
+        <Typography variant="lessonPrompt" testId="lesson-word">
           {preview.wordEn}
         </Typography>
         <Typography variant="hint" testId="lesson-transcription">
@@ -37,7 +38,7 @@ export function LessonWordPreview({
             }}
           />
         </Typography>
-        <Stack look="fallback">
+        <Stack look="audio">
           <Button variant="audio" testId="lesson-play-audio" onClick={onPlay}>
             <FormattedMessage id="lesson.play" />
           </Button>
@@ -62,7 +63,7 @@ export function LessonWordPreview({
             <FormattedMessage id="lesson.related" />
           </Typography>
           {preview.relatedWords.map((item) => (
-            <Stack key={item.wordEn} look="page">
+            <Stack key={item.wordEn} look="pair">
               <Typography>
                 <FormattedMessage
                   id="lesson.relatedPair"
@@ -79,6 +80,7 @@ export function LessonWordPreview({
       </Card>
       <Button
         variant="primary"
+        atBottom
         testId="lesson-start-quiz"
         onClick={onStartQuiz}
       >

@@ -1,6 +1,5 @@
 import { markupTestId } from "../markup-test-id";
 import { cx } from "../cx";
-import styles from "./tabs.module.css";
 
 export function Tabs({
   items,
@@ -14,14 +13,23 @@ export function Tabs({
   onSelect?: (id: string) => void;
 }) {
   return (
-    <div className={styles.tabs} role="tablist" {...markupTestId(testId)}>
+    <div
+      className="flex gap-2 border-b border-line"
+      role="tablist"
+      {...markupTestId(testId)}
+    >
       {items.map((item) => (
         <button
           key={item.id}
           type="button"
           role="tab"
           aria-selected={item.id === active}
-          className={cx(styles.tab, item.id === active && styles.active)}
+          className={cx(
+            "min-h-11 flex-1 cursor-pointer border-none bg-transparent text-sm",
+            item.id === active
+              ? "font-semibold text-green shadow-[inset_0_-2px_0_var(--color-green)]"
+              : "font-medium text-[#b9b9b9]",
+          )}
           onClick={onSelect ? () => onSelect(item.id) : undefined}
         >
           {item.label}

@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import { Typography } from "../typography";
-import styles from "./course-top.module.css";
 
 export function CourseTop({
   title,
@@ -15,12 +13,10 @@ export function CourseTop({
   testId?: string;
 }) {
   return (
-    <div className={styles.top} {...markupTestId(testId)}>
-      <div className={styles.back}>{back}</div>
-      <Typography as="h1" variant="sectionTitle">
-        {title}
-      </Typography>
-      <div className={styles.about}>{about}</div>
+    <div className="flex items-center gap-3" {...markupTestId(testId)}>
+      <div className="flex-none">{back}</div>
+      <h1 className="flex-1 text-center text-22 tracking-tighter">{title}</h1>
+      <div className="flex-none">{about}</div>
     </div>
   );
 }

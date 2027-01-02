@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
 import { Progress } from "../progress";
-import { Typography } from "../typography";
-import styles from "./deck-study-top.module.css";
 
 export function DeckStudyTop({
   back,
@@ -16,14 +14,20 @@ export function DeckStudyTop({
   testId?: string;
 }) {
   return (
-    <header className={styles.top} {...markupTestId(testId)}>
-      <div className={styles.back}>{back}</div>
-      <div className={styles.progress}>
+    <header
+      className="grid min-h-10.5 grid-cols-[42px_1fr_auto] items-center gap-3"
+      {...markupTestId(testId)}
+    >
+      {back}
+      <div className="min-w-0">
         <Progress look="lesson" value={value} />
       </div>
-      <Typography variant="deckMeta" testId="deck-progress">
+      <p
+        className="min-w-10.5 text-right text-base font-semibold tracking-snug text-ink"
+        {...markupTestId("deck-progress")}
+      >
         {step}
-      </Typography>
+      </p>
     </header>
   );
 }

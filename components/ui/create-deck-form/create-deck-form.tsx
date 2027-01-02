@@ -1,6 +1,5 @@
 import type { FormEventHandler, ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import styles from "./create-deck-form.module.css";
 
 export function CreateDeckForm({
   onSubmit,
@@ -12,7 +11,11 @@ export function CreateDeckForm({
   children: ReactNode;
 }) {
   return (
-    <form className={styles.form} onSubmit={onSubmit} {...markupTestId(testId)}>
+    <form
+      className="flex min-h-0 flex-1 flex-col"
+      onSubmit={onSubmit}
+      {...markupTestId(testId)}
+    >
       {children}
     </form>
   );

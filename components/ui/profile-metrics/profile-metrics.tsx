@@ -1,6 +1,27 @@
+import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import { Typography } from "../typography";
-import styles from "./profile-metrics.module.css";
+
+function Metric({
+  value,
+  label,
+  testId,
+}: {
+  value: ReactNode;
+  label: string;
+  testId?: string;
+}) {
+  return (
+    <article className="flex min-w-0 flex-col gap-1 rounded-19 bg-card p-2.5 [box-shadow:0_8px_24px_rgba(37,37,37,0.06)] desktop:px-4.5 desktop:py-4">
+      <p
+        className="text-lg font-bold tracking-tight wrap-anywhere"
+        {...markupTestId(testId)}
+      >
+        {value}
+      </p>
+      <p className="text-xs text-muted">{label}</p>
+    </article>
+  );
+}
 
 export function ProfileMetrics({
   streakDays,
@@ -22,19 +43,13 @@ export function ProfileMetrics({
   streakTestId?: string;
 }) {
   return (
-    <div className={styles.metrics} {...markupTestId(testId)}>
-      <article className={styles.metric}>
-        <Typography testId={streakTestId}>{streakDays}</Typography>
-        <Typography>{streakLabel}</Typography>
-      </article>
-      <article className={styles.metric}>
-        <Typography>{level}</Typography>
-        <Typography>{levelLabel}</Typography>
-      </article>
-      <article className={styles.metric}>
-        <Typography>{awards}</Typography>
-        <Typography>{awardsLabel}</Typography>
-      </article>
+    <div
+      className="grid grid-cols-3 gap-2.5 desktop:gap-4"
+      {...markupTestId(testId)}
+    >
+      <Metric value={streakDays} label={streakLabel} testId={streakTestId} />
+      <Metric value={level} label={levelLabel} />
+      <Metric value={awards} label={awardsLabel} />
     </div>
   );
 }

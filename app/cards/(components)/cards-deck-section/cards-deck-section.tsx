@@ -24,7 +24,7 @@ export function CardsDeckSection({
 
   return (
     <Stack look="section" as="section">
-      <Typography as="h2">
+      <Typography as="h2" variant="sectionHeading">
         <FormattedMessage id={titleId} />
       </Typography>
       {decks.length === 0 ? (
@@ -35,6 +35,7 @@ export function CardsDeckSection({
           text={intl.formatMessage({
             id: emptyTextId ?? "cards.ownEmptyText",
           })}
+          titleVariant="sectionHeading"
         />
       ) : (
         <CardsDeckGrid decks={decks} state={state} />

@@ -3,9 +3,8 @@ import { AppLink } from "@/components/ui/app-link";
 import { Card } from "@/components/ui/card";
 import { LessonHeader } from "@/components/ui/lesson-header";
 import { Page } from "@/components/ui/page";
-import { Stack } from "@/components/ui/stack";
+import { ResultCount } from "@/components/ui/result-count";
 import { Typography } from "@/components/ui/typography";
-import { markupTestId } from "@/components/ui/markup-test-id";
 import type { Lesson } from "@/lib/learn-e-lessons-types";
 import { LearnELessonArt } from "../learn-e-lesson-art";
 import { LessonBack } from "../lesson-back";
@@ -20,12 +19,16 @@ export function LessonComplete({
   wrongCount: number;
 }) {
   return (
-    <Page look="complete" testId="lesson-complete">
+    <Page look="lesson" testId="lesson-complete">
       <LessonHeader
         back={<LessonBack courseId={lesson.courseId} />}
         value={100}
       />
-      <LearnELessonArt art={lesson.art} title={lesson.title} />
+      <LearnELessonArt
+        art={lesson.art}
+        title={lesson.title}
+        look="complete"
+      />
       <Typography variant="kicker">
         <FormattedMessage id="lesson.completed" />
       </Typography>
@@ -33,32 +36,21 @@ export function LessonComplete({
         {lesson.title}
       </Typography>
       <Card look="complete">
-        <Stack look="counts">
-          <Card look="count">
-            <Typography variant="hint">
-              <FormattedMessage id="common.correct" />
-            </Typography>
-            <Typography>
-              <strong {...markupTestId("lesson-correct-count")}>
-                {String(correctCount)}
-              </strong>
-            </Typography>
-          </Card>
-          <Card look="count">
-            <Typography variant="hint">
-              <FormattedMessage id="common.wrong" />
-            </Typography>
-            <Typography>
-              <strong {...markupTestId("lesson-wrong-count")}>
-                {String(wrongCount)}
-              </strong>
-            </Typography>
-          </Card>
-        </Stack>
+        <ResultCount
+          label={<FormattedMessage id="common.correct" />}
+          value={correctCount}
+          testId="lesson-correct-count"
+        />
+        <ResultCount
+          label={<FormattedMessage id="common.wrong" />}
+          value={wrongCount}
+          testId="lesson-wrong-count"
+        />
       </Card>
       <AppLink
         href={`/courses/${lesson.courseId}`}
         variant="primary"
+        atBottom
         testId="lesson-back-course"
       >
         <FormattedMessage id="common.continue" />

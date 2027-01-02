@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { markupTestId } from "../markup-test-id";
-import styles from "./sidebar.module.css";
 
 export function Sidebar({
   testId,
@@ -10,7 +9,10 @@ export function Sidebar({
   children: ReactNode;
 }) {
   return (
-    <aside className={styles.sidebar} {...markupTestId(testId)}>
+    <aside
+      className="hidden min-h-screen flex-col gap-6 border-r border-line bg-white px-4.5 py-7 desktop:flex"
+      {...markupTestId(testId)}
+    >
       {children}
     </aside>
   );

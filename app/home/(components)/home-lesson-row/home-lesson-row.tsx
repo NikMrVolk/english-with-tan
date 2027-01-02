@@ -33,7 +33,9 @@ export function HomeLessonRow({
       mark={String(index + 1)}
       trail={trail}
     >
-      <Typography as="h2">{lesson.title}</Typography>
+      <Typography as="h2" variant="rowTitle">
+        {lesson.title}
+      </Typography>
       <Typography variant="meta">
         <FormattedMessage
           id="home.taskCount"

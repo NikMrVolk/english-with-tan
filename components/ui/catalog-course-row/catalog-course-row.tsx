@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { markupTestId } from "../markup-test-id";
-import styles from "./catalog-course-row.module.css";
 
 export function CatalogCourseRow({
   href,
@@ -15,13 +14,20 @@ export function CatalogCourseRow({
   children: ReactNode;
 }) {
   return (
-    <Link href={href} className={styles.row} {...markupTestId(testId)}>
+    <Link
+      href={href}
+      className="flex min-h-22 items-start gap-3 rounded-19 bg-card px-4 py-3.5 [box-shadow:0_8px_24px_rgba(37,37,37,0.06)]"
+      {...markupTestId(testId)}
+    >
       {mark ? (
-        <span className={styles.mark} aria-hidden="true">
+        <span
+          className="mt-0.5 grid size-11 flex-none place-items-center rounded-14 bg-green-soft font-bold text-green-dark"
+          aria-hidden="true"
+        >
           {mark}
         </span>
       ) : null}
-      <div className={styles.body}>{children}</div>
+      <div className="flex min-w-0 flex-1 flex-col gap-1">{children}</div>
     </Link>
   );
 }

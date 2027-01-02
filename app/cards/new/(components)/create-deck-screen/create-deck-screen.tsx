@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { FormattedMessage, useIntl } from "react-intl";
 import { AppShell } from "@/components/app-shell";
 import { LearnECardsSaveBanner } from "@/components/learn-e-cards-save-banner";
-import { AppLink } from "@/components/ui/app-link";
+import { BackLink } from "@/components/ui/back-link";
 import { Button } from "@/components/ui/button";
+import { CreateDeckBanner } from "@/components/ui/create-deck-banner";
 import { CreateDeckDraft } from "@/components/ui/create-deck-draft";
 import { CreateDeckField } from "@/components/ui/create-deck-field";
 import { CreateDeckFields } from "@/components/ui/create-deck-fields";
@@ -170,22 +171,25 @@ export function CreateDeckScreen() {
             { count: cards.length },
           )}
           back={
-            <AppLink href="/cards" variant="plain" testId="create-deck-back">
-              <span aria-hidden="true">×</span>
-              <span>
-                <FormattedMessage id="cards.back" />
-              </span>
-            </AppLink>
+            <BackLink
+              href="/cards"
+              look="round"
+              icon="×"
+              testId="create-deck-back"
+            >
+              <FormattedMessage id="cards.back" />
+            </BackLink>
           }
         />
-        <LearnECardsSaveBanner visible={saveFailed} />
+        <CreateDeckBanner>
+          <LearnECardsSaveBanner visible={saveFailed} />
+        </CreateDeckBanner>
         <CreateDeckForm onSubmit={handleSubmit}>
           <CreateDeckFields>
-            <CreateDeckField
-              label={<FormattedMessage id="cards.fieldTitle" />}
-              invalid={Boolean(fieldErrors.title)}
-            >
+            <CreateDeckField label={<FormattedMessage id="cards.fieldTitle" />}>
               <Input
+                look="deck"
+                invalid={Boolean(fieldErrors.title)}
                 testId="deck-title"
                 value={title}
                 placeholder={intl.formatMessage({
@@ -209,11 +213,10 @@ export function CreateDeckScreen() {
               <FormattedMessage id="cards.newHint" />
             </Typography>
             <CreateDeckPanel>
-              <CreateDeckField
-                label={<FormattedMessage id="cards.fieldTerm" />}
-                invalid={Boolean(fieldErrors.term)}
-              >
+              <CreateDeckField label={<FormattedMessage id="cards.fieldTerm" />}>
                 <Input
+                  look="deckPanel"
+                  invalid={Boolean(fieldErrors.term)}
                   testId="card-term-input"
                   value={term}
                   placeholder={intl.formatMessage({
@@ -225,9 +228,10 @@ export function CreateDeckScreen() {
               <FieldError messageId={fieldErrors.term} testId="card-term-error" />
               <CreateDeckField
                 label={<FormattedMessage id="cards.fieldDefinition" />}
-                invalid={Boolean(fieldErrors.definition)}
               >
                 <Input
+                  look="deckPanel"
+                  invalid={Boolean(fieldErrors.definition)}
                   testId="card-definition-input"
                   value={definition}
                   placeholder={intl.formatMessage({
@@ -241,7 +245,7 @@ export function CreateDeckScreen() {
                 testId="card-definition-error"
               />
             </CreateDeckPanel>
-            <Button variant="text" testId="add-card" onClick={addCard}>
+            <Button variant="textStrong" testId="add-card" onClick={addCard}>
               <FormattedMessage id="cards.addCard" />
             </Button>
             {cards.length > 0 ? (

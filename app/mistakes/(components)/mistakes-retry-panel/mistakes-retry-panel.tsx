@@ -123,25 +123,26 @@ export function MistakesRetryPanel({
       <Typography as="h2">
         <FormattedMessage id="mistakes.currentRetry" />
       </Typography>
-      <Typography variant="kicker">
+      <Typography variant="retryKicker">
         <FormattedMessage id={mistakeKindMessageId(mistake)} />
       </Typography>
-      <Typography testId={`mistake-prompt-${mistake.id}`} variant="prompt">
+      <Typography testId={`mistake-prompt-${mistake.id}`} variant="retryPrompt">
         {mistakeTitle(mistake)}
       </Typography>
-      <Typography variant="note">
+      <Typography variant="retryNote">
         <FormattedMessage id="mistakes.given" values={{ answer: given }} />
       </Typography>
       <AppLink
         href={relatedHref}
-        variant="text"
+        variant="textSmall"
         testId={`mistake-related-${mistake.id}`}
       >
         {relatedLabel}
       </AppLink>
-      <Label look="search">
+      <Label look="retry">
         <FormattedMessage id="mistakes.retry" />
         <Input
+          look="retry"
           testId={`mistake-retry-input-${mistake.id}`}
           value={answer}
           onChange={(event) => changeAnswer(event.target.value)}
@@ -150,13 +151,17 @@ export function MistakesRetryPanel({
       </Label>
       <Button
         variant="primary"
+        size="short"
         testId={`mistake-retry-submit-${mistake.id}`}
         onClick={submitRetry}
       >
         <FormattedMessage id="mistakes.checkRetry" />
       </Button>
       {wrong ? (
-        <Typography variant="error" testId={`mistake-retry-wrong-${mistake.id}`}>
+        <Typography
+          variant="retryError"
+          testId={`mistake-retry-wrong-${mistake.id}`}
+        >
           <FormattedMessage
             id="mistakes.retryWrong"
             values={{ text: mistake.expected }}

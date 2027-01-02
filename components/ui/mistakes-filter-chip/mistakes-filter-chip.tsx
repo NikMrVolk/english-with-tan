@@ -19,7 +19,7 @@ export function MistakesFilterChip({
 
   return (
     <Button
-      variant="chip"
+      variant="filter"
       selected={selected}
       testId={testId}
       onClick={selectFilter}
